@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>경기도 중개수수료 계산기 · 토박이부동산</title>
+  <meta name="description" content="경기도 조례·공인중개사법 시행규칙 기준으로 매매·전세·월세 중개수수료를 1초 만에 계산해 드려요.">
+  <meta property="og:title" content="경기도 중개수수료 계산기 · 토박이부동산">
+  <meta property="og:description" content="경기도 조례·공인중개사법 시행규칙 기준으로 매매·전세·월세 중개수수료를 1초 만에 계산해 드려요.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="토박이부동산">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://anmisz01-ctrl.github.io/brokerage-fee/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --green: #15803D;
+      --amber: #B45309;
+      --red: #B91C1C;
+      --radius-card: 20px;
+      --radius-inner: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --green: #4ADE80;
+        --amber: #FBBF24;
+        --red: #F87171;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .wrap {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+      .header-row {
+        grid-column: 1 / -1;
+      }
+      .rate-table-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--quiet);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      margin: 0 0 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 14px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 150ms ease-out;
+    }
+
+    .chip:active { transform: scale(.97); }
+
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .chip:disabled {
+      opacity: .38;
+      cursor: not-allowed;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--fill);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background-color 150ms ease-out;
+    }
+
+    .seg button:active { transform: scale(.97); }
+
+    .seg button.active {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .seg button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .field-top label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+
+    .field-korean {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--fill);
+      border-radius: var(--radius-inner);
+      padding: 0 14px;
+      min-height: 50px;
+      transition: box-shadow 120ms ease-out;
+    }
+
+    .input-box:focus-within {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+
+    .input-box input {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      width: 100%;
+      outline: none;
+      padding: 10px 0;
+      min-width: 0;
+    }
+
+    .input-box input::placeholder {
+      color: var(--faint);
+      font-weight: 500;
+    }
+
+    .unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--quiet);
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .quick-btn:active { transform: scale(.97); }
+
+    .quick-btn.reset {
+      color: var(--quiet);
+      margin-left: auto;
+    }
+
+    .rate-control {
+      margin-top: 16px;
+      padding-top: 4px;
+    }
+
+    .rate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .rate-head span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+
+    .rate-val-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rate-input {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      width: 74px;
+      min-height: 38px;
+      border-radius: 10px;
+      text-align: right;
+      padding: 0 10px;
+      outline: none;
+    }
+
+    .rate-input:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+
+    input[type="range"] {
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--fill);
+      outline: none;
+      margin: 10px 0 4px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--key);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-top: 12px;
+      gap: 12px;
+    }
+
+    .toggle-row .t-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .toggle-row .t-sub {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .switch {
+      appearance: none;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--fill);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 150ms ease-out;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--card);
+      transition: transform 150ms ease-out;
+    }
+
+    .switch:checked {
+      background: var(--key);
+    }
+
+    .switch:checked::after {
+      transform: translateX(20px);
+      background: var(--on-key);
+    }
+
+    /* 결과 카드 (Backdrop 적용) */
+    .result-card {
+      background: linear-gradient(135deg, #162238 0%, #1E3A5F 55%, #134E5E 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-card);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .result-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgb(255 255 255 / .78);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .14);
+      color: #FFFFFF;
+    }
+
+    .big-fee {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 6px 0 4px;
+    }
+
+    .big-fee .won {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgb(255 255 255 / .75);
+      margin-left: 3px;
+    }
+
+    .fee-sub {
+      font-size: 13px;
+      color: rgb(255 255 255 / .75);
+      margin-bottom: 18px;
+    }
+
+    .result-rows {
+      background: rgb(255 255 255 / .1);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .r-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .r-row .k {
+      color: rgb(255 255 255 / .72);
+    }
+
+    .r-row .v {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-white {
+      appearance: none;
+      border: 0;
+      background: #FFFFFF;
+      color: #111214;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 0 16px;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .btn-white:active { transform: scale(.97); }
+
+    .btn-ghost {
+      appearance: none;
+      border: 0;
+      background: rgb(255 255 255 / .14);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .btn-ghost:active { transform: scale(.97); }
+
+    .note-box {
+      background: var(--fill);
+      border-radius: var(--radius-inner);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--quiet);
+      margin-top: 12px;
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .history-item {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      border-radius: var(--radius-inner);
+      padding: 11px 13px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+
+    .history-item:active { transform: scale(.98); }
+
+    .history-item .h-left {
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .history-item .h-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+
+    .history-item .h-right {
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 요율표 */
+    .table-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      min-height: 44px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+    }
+
+    .table-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .rate-tables {
+      margin-top: 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .rate-tables.hidden {
+      display: none;
+    }
+
+    .r-table-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--quiet);
+      margin: 0 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--quiet);
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    td {
+      padding: 8px;
+      color: var(--text);
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    .glyph {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease-out, transform 180ms ease-out;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .foot-brand {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--quiet);
+      padding: 6px 4px 18px;
+    }
+    .foot-brand a {
+      color: inherit;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-row">
+      <div class="header-title">
+        <span aria-hidden="true" style="font-size:28px;line-height:1;flex-shrink:0;">🧮</span>
+        <div>
+          <h1>경기도 중개수수료 계산기</h1>
+          <p class="sub">경기도 조례 · 공인중개사법 시행규칙 기준 (토박이부동산)</p>
+        </div>
+      </div>
+      <a id="downloadHtmlBtn" download="경기도_중개수수료_계산기.html" href="#" class="quick-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 12px; flex-shrink:0;">
+        <svg class="glyph" aria-hidden="true" style="width:16px;height:16px;"><use href="#glyph-download"></use></svg>
+        파일 저장
+      </a>
+    </div>
+
+    <!-- 입력 카드 -->
+    <div class="card">
+      <p class="section-label">물건 종류</p>
+      <div class="chips" id="propChips">
+        <button type="button" class="chip active" data-prop="house">주택</button>
+        <button type="button" class="chip" data-prop="officetel">주거용 오피스텔</button>
+        <button type="button" class="chip" data-prop="commercial">상가·공장·토지</button>
+        <button type="button" class="chip" data-prop="presale">분양권</button>
+      </div>
+
+      <p class="section-label">거래 유형</p>
+      <div class="seg" id="txSeg">
+        <button type="button" class="active" data-tx="sale">매매·교환</button>
+        <button type="button" data-tx="jeonse">전세</button>
+        <button type="button" data-tx="wolse">월세</button>
+      </div>
+
+      <!-- 일반 금액 입력 (매매/전세) -->
+      <div id="singleAmountArea">
+        <div class="field-group">
+          <div class="field-top">
+            <label for="mainAmount" id="mainAmountLabel">매매 금액</label>
+            <span class="field-korean" id="mainAmountKo">0원</span>
+          </div>
+          <div class="input-box">
+            <input id="mainAmount" type="text" inputmode="numeric" placeholder="예: 35000" value="35,000" />
+            <span class="unit">만 원</span>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="quick-btn" data-add="1000" data-target="mainAmount">+1천만</button>
+            <button type="button" class="quick-btn" data-add="5000" data-target="mainAmount">+5천만</button>
+            <button type="button" class="quick-btn" data-add="10000" data-target="mainAmount">+1억</button>
+            <button type="button" class="quick-btn" data-add="50000" data-target="mainAmount">+5억</button>
+            <button type="button" class="quick-btn reset" data-reset="mainAmount">초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 월세 입력 -->
+      <div id="wolseArea" style="display:none;">
+        <div class="field-group">
+          <div class="field-top">
+            <label for="depositAmount">보증금</label>
+            <span class="field-korean" id="depositKo">0원</span>
+          </div>
+          <div class="input-box">
+            <input id="depositAmount" type="text" inputmode="numeric" placeholder="예: 2500" value="2,500" />
+            <span class="unit">만 원</span>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="quick-btn" data-add="500" data-target="depositAmount">+500만</button>
+            <button type="button" class="quick-btn" data-add="1000" data-target="depositAmount">+1천만</button>
+            <button type="button" class="quick-btn" data-add="5000" data-target="depositAmount">+5천만</button>
+            <button type="button" class="quick-btn reset" data-reset="depositAmount">초기화</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-top">
+            <label for="rentAmount">월세 (차임)</label>
+            <span class="field-korean" id="rentKo">0원</span>
+          </div>
+          <div class="input-box">
+            <input id="rentAmount" type="text" inputmode="numeric" placeholder="예: 250" value="250" />
+            <span class="unit">만 원</span>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="quick-btn" data-add="10" data-target="rentAmount">+10만</button>
+            <button type="button" class="quick-btn" data-add="50" data-target="rentAmount">+50만</button>
+            <button type="button" class="quick-btn" data-add="100" data-target="rentAmount">+100만</button>
+            <button type="button" class="quick-btn reset" data-reset="rentAmount">초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 분양권 입력 -->
+      <div id="presaleArea" style="display:none;">
+        <div class="field-group">
+          <div class="field-top">
+            <label for="paidAmount">불입금액 (계약금·중도금·융자 포함)</label>
+            <span class="field-korean" id="paidKo">0원</span>
+          </div>
+          <div class="input-box">
+            <input id="paidAmount" type="text" inputmode="numeric" placeholder="예: 20000" value="20,000" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-top">
+            <label for="premiumAmount">프리미엄 (P)</label>
+            <span class="field-korean" id="premiumKo">0원</span>
+          </div>
+          <div class="input-box">
+            <input id="premiumAmount" type="text" inputmode="numeric" placeholder="예: 5000" value="5,000" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 협의 요율 조절 -->
+      <div class="rate-control">
+        <div class="rate-head">
+          <span>적용 요율 (상한 <strong id="maxRateLabel">0.4</strong>% 이내)</span>
+          <div class="rate-val-wrap">
+            <button type="button" class="quick-btn" id="resetRateBtn">상한 맞춤</button>
+            <input type="number" step="0.05" min="0" max="0.9" class="rate-input" id="rateInput" value="0.4" />
+            <span style="font-size:13px;font-weight:600;color:var(--quiet);">%</span>
+          </div>
+        </div>
+        <input type="range" id="rateSlider" min="0" max="0.4" step="0.05" value="0.4" />
+      </div>
+
+      <!-- 부가세 토글 -->
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">부가세 10% 별도 합산</div>
+          <div class="t-sub">일반과세자 기준 (간이·미포함은 끄기)</div>
+        </div>
+        <input type="checkbox" class="switch" id="vatSwitch" checked />
+      </div>
+
+      <div class="note-box" id="ruleNote">
+        주택(부속토지 포함) 2억~9억 미만 매매는 상한요율 0.4%가 적용됩니다.
+      </div>
+    </div>
+
+    <!-- 결과 & 기록 컬럼 -->
+    <div style="display:grid; gap:14px;">
+      <div class="result-card">
+        <div class="result-top">
+          <span class="result-tag" id="resultTitle">일방 중개보수 (부가세 포함)</span>
+          <span class="badge" id="limitBadge" style="display:none;">한도액 적용</span>
+        </div>
+
+        <div class="big-fee" id="totalFeeText">1,540,000<span class="won">원</span></div>
+        <div class="fee-sub" id="feeSubText">공급가액 1,400,000원 + 부가세 140,000원</div>
+
+        <div class="result-rows">
+          <div class="r-row">
+            <span class="k">환산 거래금액</span>
+            <span class="v" id="txAmountText">3억 5,000만 원</span>
+          </div>
+          <div class="r-row">
+            <span class="k">적용 요율</span>
+            <span class="v" id="appliedRateText">0.4% (상한 0.4%)</span>
+          </div>
+          <div class="r-row">
+            <span class="k">한도액</span>
+            <span class="v" id="limitAmountText">없음</span>
+          </div>
+          <div class="r-row">
+            <span class="k">쌍방(양타) 합계</span>
+            <span class="v" id="bothFeeText">3,080,000원</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-white" id="copyBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+            손님 안내 문구
+          </button>
+          <button type="button" class="btn-ghost" id="saveHistoryBtn">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
+            저장
+          </button>
+        </div>
+        <a class="btn-ghost" style="display:flex; width:100%; margin-top:8px; text-decoration:none;" href="tel:031-765-0777">📞 토박이부동산 상담 031-765-0777</a>
+
+        <div id="guideBox" style="display:none; margin-top:12px; background:rgb(255 255 255 / .12); border-radius:12px; padding:12px; font-size:13px; line-height:1.55; user-select:text; -webkit-user-select:text;">
+          <div style="font-size:11.5px; color:rgb(255 255 255 / .72); margin-bottom:4px;">길게 눌러 복사해서 카톡·문자로 보내세요</div>
+          <div id="guideText" style="white-space:pre-line; font-weight:500;"></div>
+        </div>
+      </div>
+
+      <!-- 최근 계산 기록 -->
+      <div class="card" id="historyCard" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <p class="section-label" style="margin:0;">저장한 계산 기록</p>
+          <button type="button" class="quick-btn reset" id="clearHistoryBtn" style="min-height:30px;">비우기</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+
+    <!-- 경기도 공식 요율표 -->
+    <div class="card rate-table-card">
+      <button type="button" class="table-head" id="toggleTableBtn">
+        <h2>경기도 공식 중개보수 요율표</h2>
+        <svg class="glyph" id="tableChevron" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+      </button>
+
+      <div class="rate-tables hidden" id="rateTables">
+        <div>
+          <p class="r-table-title">1. 주택 (부속토지 포함) · 매매·교환</p>
+          <table>
+            <thead>
+              <tr><th>거래금액</th><th class="num">상한요율</th><th class="num">한도액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5천만 원 미만</td><td class="num">0.6%</td><td class="num">25만 원</td></tr>
+              <tr><td>5천만 ~ 2억 미만</td><td class="num">0.5%</td><td class="num">80만 원</td></tr>
+              <tr><td>2억 ~ 9억 미만</td><td class="num">0.4%</td><td class="num">-</td></tr>
+              <tr><td>9억 ~ 12억 미만</td><td class="num">0.5%</td><td class="num">-</td></tr>
+              <tr><td>12억 ~ 15억 미만</td><td class="num">0.6%</td><td class="num">-</td></tr>
+              <tr><td>15억 원 이상</td><td class="num">0.7%</td><td class="num">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="r-table-title">2. 주택 (부속토지 포함) · 임대차 등</p>
+          <table>
+            <thead>
+              <tr><th>거래금액</th><th class="num">상한요율</th><th class="num">한도액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5천만 원 미만</td><td class="num">0.5%</td><td class="num">20만 원</td></tr>
+              <tr><td>5천만 ~ 1억 미만</td><td class="num">0.4%</td><td class="num">30만 원</td></tr>
+              <tr><td>1억 ~ 6억 미만</td><td class="num">0.3%</td><td class="num">-</td></tr>
+              <tr><td>6억 ~ 12억 미만</td><td class="num">0.4%</td><td class="num">-</td></tr>
+              <tr><td>12억 ~ 15억 미만</td><td class="num">0.5%</td><td class="num">-</td></tr>
+              <tr><td>15억 원 이상</td><td class="num">0.6%</td><td class="num">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="r-table-title">3. 오피스텔 · 그 외(상가·공장·창고·토지)</p>
+          <table>
+            <thead>
+              <tr><th>구분</th><th class="num">상한요율</th><th class="num">비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>오피스텔 (85㎡ 이하) 매매</td><td class="num">0.5%</td><td class="num">부엌·욕실 구비</td></tr>
+              <tr><td>오피스텔 (85㎡ 이하) 임대차</td><td class="num">0.4%</td><td class="num">부가세 별도</td></tr>
+              <tr><td>상가·공장·창고·토지 등</td><td class="num">0.9% 이내</td><td class="num">쌍방 협의</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-brand">
+      토박이부동산공인중개사사무소 · 경기도 용인시 처인구 모현읍 문형동림로 53 · ☎ <a href="tel:031-765-0777">031-765-0777</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">복사했어요</div>
+
+  <script>
+    const state = {
+      prop: 'house',
+      tx: 'sale',
+      rate: 0.4,
+      rateAuto: true,
+      vat: true
+    };
+
+    const HISTORY_KEY = 'gg_fee_history_v1';
+
+    function parseNum(el) {
+      const raw = String(el.value || '').replace(/[^\d]/g, '');
+      return raw ? parseInt(raw, 10) : 0;
+    }
+
+    function formatComma(num) {
+      return Number(num || 0).toLocaleString('ko-KR');
+    }
+
+    function formatManToKorean(man) {
+      if (!man) return '0원';
+      const eok = Math.floor(man / 10000);
+      const rest = man % 10000;
+      let out = '';
+      if (eok > 0) out += formatComma(eok) + '억';
+      if (rest > 0) out += (out ? ' ' : '') + formatComma(rest) + '만';
+      return out + ' 원';
+    }
+
+    function getRateRule(prop, tx, amountWon) {
+      if (prop === 'commercial') {
+        return {
+          maxRate: 0.9,
+          limit: null,
+          note: '상가·공장·창고·토지 등 주택 외 중개대상물은 거래금액의 0.9% 이내에서 의뢰인과 협의해 결정합니다.'
+        };
+      }
+      if (prop === 'officetel') {
+        if (tx === 'sale') {
+          return {
+            maxRate: 0.5,
+            limit: null,
+            note: '전용 85㎡ 이하·부엌·욕실 등을 갖춘 주거용 오피스텔 매매는 상한 0.5%입니다. (85㎡ 초과는 상가·토지 등 0.9% 이내 적용)'
+          };
+        }
+        return {
+          maxRate: 0.4,
+          limit: null,
+          note: '전용 85㎡ 이하·부엌·욕실 등을 갖춘 주거용 오피스텔 임대차는 상한 0.4%입니다. (85㎡ 초과는 0.9% 이내 적용)'
+        };
+      }
+      // 주택 또는 분양권
+      if (prop === 'presale' || tx === 'sale') {
+        if (amountWon < 50_000_000) return { maxRate: 0.6, limit: 250_000, note: '주택 매매 5천만 원 미만: 상한 0.6%, 한도액 25만 원' };
+        if (amountWon < 200_000_000) return { maxRate: 0.5, limit: 800_000, note: '주택 매매 5천만~2억 미만: 상한 0.5%, 한도액 80만 원' };
+        if (amountWon < 900_000_000) return { maxRate: 0.4, limit: null, note: '주택 매매 2억~9억 미만: 상한 0.4% (한도 없음)' };
+        if (amountWon < 1_200_000_000) return { maxRate: 0.5, limit: null, note: '주택 매매 9억~12억 미만: 상한 0.5% (한도 없음)' };
+        if (amountWon < 1_500_000_000) return { maxRate: 0.6, limit: null, note: '주택 매매 12억~15억 미만: 상한 0.6% (한도 없음)' };
+        return { maxRate: 0.7, limit: null, note: '주택 매매 15억 원 이상: 상한 0.7% (한도 없음)' };
+      } else {
+        if (amountWon < 50_000_000) return { maxRate: 0.5, limit: 200_000, note: '주택 임대차 5천만 원 미만: 상한 0.5%, 한도액 20만 원' };
+        if (amountWon < 100_000_000) return { maxRate: 0.4, limit: 300_000, note: '주택 임대차 5천만~1억 미만: 상한 0.4%, 한도액 30만 원' };
+        if (amountWon < 600_000_000) return { maxRate: 0.3, limit: null, note: '주택 임대차 1억~6억 미만: 상한 0.3% (한도 없음)' };
+        if (amountWon < 1_200_000_000) return { maxRate: 0.4, limit: null, note: '주택 임대차 6억~12억 미만: 상한 0.4% (한도 없음)' };
+        if (amountWon < 1_500_000_000) return { maxRate: 0.5, limit: null, note: '주택 임대차 12억~15억 미만: 상한 0.5% (한도 없음)' };
+        return { maxRate: 0.6, limit: null, note: '주택 임대차 15억 원 이상: 상한 0.6% (한도 없음)' };
+      }
+    }
+
+    function getTxAmountMan() {
+      if (state.prop === 'presale') {
+        const paid = parseNum(document.getElementById('paidAmount'));
+        const prem = parseNum(document.getElementById('premiumAmount'));
+        return { man: paid + prem, wolseRule70: false };
+      }
+      if (state.tx === 'wolse') {
+        const dep = parseNum(document.getElementById('depositAmount'));
+        const rent = parseNum(document.getElementById('rentAmount'));
+        const temp = dep + rent * 100;
+        if (temp < 5000 && rent > 0) {
+          return { man: dep + rent * 70, wolseRule70: true };
+        }
+        return { man: temp, wolseRule70: false };
+      }
+      return { man: parseNum(document.getElementById('mainAmount')), wolseRule70: false };
+    }
+
+    function updateKoreanHelpers() {
+      document.getElementById('mainAmountKo').textContent = formatManToKorean(parseNum(document.getElementById('mainAmount')));
+      document.getElementById('depositKo').textContent = formatManToKorean(parseNum(document.getElementById('depositAmount')));
+      document.getElementById('rentKo').textContent = formatManToKorean(parseNum(document.getElementById('rentAmount')));
+      document.getElementById('paidKo').textContent = formatManToKorean(parseNum(document.getElementById('paidAmount')));
+      document.getElementById('premiumKo').textContent = formatManToKorean(parseNum(document.getElementById('premiumAmount')));
+    }
+
+    function calculate() {
+      updateKoreanHelpers();
+      const { man, wolseRule70 } = getTxAmountMan();
+      const amountWon = man * 10000;
+      const rule = getRateRule(state.prop, state.tx, amountWon);
+
+      const slider = document.getElementById('rateSlider');
+      const rateInput = document.getElementById('rateInput');
+      slider.max = String(rule.maxRate);
+      rateInput.max = String(rule.maxRate);
+      document.getElementById('maxRateLabel').textContent = String(rule.maxRate);
+
+      if (state.rateAuto || state.rate > rule.maxRate) {
+        state.rate = rule.maxRate;
+      }
+      slider.value = String(state.rate);
+      rateInput.value = String(state.rate);
+
+      let rawFee = Math.floor(amountWon * (state.rate / 100));
+      let limitApplied = false;
+      if (rule.limit !== null && rawFee > rule.limit) {
+        rawFee = rule.limit;
+        limitApplied = true;
+      }
+
+      const vat = state.vat ? Math.floor(rawFee * 0.1) : 0;
+      const total = rawFee + vat;
+      const bothTotal = total * 2;
+
+      document.getElementById('resultTitle').textContent = state.vat
+        ? '일방 중개보수 (부가세 포함)'
+        : '일방 중개보수 (부가세 미포함)';
+
+      document.getElementById('totalFeeText').innerHTML = `${formatComma(total)}<span class="won">원</span>`;
+      document.getElementById('feeSubText').textContent = state.vat
+        ? `공급가액 ${formatComma(rawFee)}원 + 부가세 ${formatComma(vat)}원`
+        : `공급가액 ${formatComma(rawFee)}원 (부가세 별도)`;
+
+      document.getElementById('txAmountText').textContent = formatManToKorean(man) + (wolseRule70 ? ' (×70 적용)' : '');
+      document.getElementById('appliedRateText').textContent = `${state.rate}% (상한 ${rule.maxRate}%)`;
+      document.getElementById('limitAmountText').textContent = rule.limit ? `${formatComma(rule.limit)}원` : '없음';
+      document.getElementById('bothFeeText').textContent = `${formatComma(bothTotal)}원`;
+
+      document.getElementById('limitBadge').style.display = limitApplied ? 'inline-block' : 'none';
+
+      let noteHtml = `<strong>적용 기준:</strong> ${rule.note}`;
+      if (wolseRule70) {
+        noteHtml += `<br>보증금+(월세×100)이 5천만 원 미만이어서 <strong>보증금+(월세×70)</strong>으로 재계산했어요.`;
+      }
+      document.getElementById('ruleNote').innerHTML = noteHtml;
+
+      const label = `${propNames[state.prop]} ${txNames[state.tx]}`;
+      document.getElementById('guideText').textContent = [
+        `[중개보수 안내 · ${label}]`,
+        `• 거래금액: ${formatManToKorean(man)}`,
+        `• 적용요율: ${state.rate}% (경기도 상한 ${rule.maxRate}%)`,
+        state.vat
+          ? `• 중개보수: ${formatComma(total)}원 (공급가액 ${formatComma(rawFee)}원 + 부가세 ${formatComma(vat)}원)`
+          : `• 중개보수: ${formatComma(rawFee)}원 (부가세 별도)`
+      ].join('\n');
+
+      return { man, rawFee, vat, total, rule, wolseRule70 };
+    }
+
+    function syncVisibility() {
+      const isPresale = state.prop === 'presale';
+      const isWolse = !isPresale && state.tx === 'wolse';
+      document.getElementById('singleAmountArea').style.display = (!isPresale && !isWolse) ? 'block' : 'none';
+      document.getElementById('wolseArea').style.display = isWolse ? 'block' : 'none';
+      document.getElementById('presaleArea').style.display = isPresale ? 'block' : 'none';
+
+      const segBtns = document.querySelectorAll('#txSeg button');
+      segBtns.forEach(btn => {
+        if (isPresale && btn.dataset.tx !== 'sale') {
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+        }
+      });
+      if (isPresale && state.tx !== 'sale') {
+        state.tx = 'sale';
+        segBtns.forEach(b => b.classList.toggle('active', b.dataset.tx === 'sale'));
+      }
+
+      document.getElementById('mainAmountLabel').textContent =
+        state.tx === 'jeonse' ? '전세 보증금' : '매매 금액';
+    }
+
+    // 이벤트 바인딩
+    document.querySelectorAll('#propChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#propChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.prop = chip.dataset.prop;
+        state.rateAuto = true;
+        syncVisibility();
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('#txSeg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        document.querySelectorAll('#txSeg button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tx = btn.dataset.tx;
+        state.rateAuto = true;
+        syncVisibility();
+        calculate();
+      });
+    });
+
+    ['mainAmount', 'depositAmount', 'rentAmount', 'paidAmount', 'premiumAmount'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        const n = parseNum(el);
+        el.value = n ? formatComma(n) : '';
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('.quick-btn[data-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const cur = parseNum(target);
+        const add = parseInt(btn.dataset.add, 10);
+        target.value = formatComma(cur + add);
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('.quick-btn[data-reset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.reset);
+        target.value = '';
+        calculate();
+      });
+    });
+
+    document.getElementById('rateSlider').addEventListener('input', (e) => {
+      state.rateAuto = false;
+      state.rate = parseFloat(e.target.value) || 0;
+      calculate();
+    });
+
+    document.getElementById('rateInput').addEventListener('input', (e) => {
+      state.rateAuto = false;
+      let v = parseFloat(e.target.value);
+      if (isNaN(v) || v < 0) v = 0;
+      state.rate = v;
+      calculate();
+    });
+
+    document.getElementById('resetRateBtn').addEventListener('click', () => {
+      state.rateAuto = true;
+      calculate();
+    });
+
+    document.getElementById('vatSwitch').addEventListener('change', (e) => {
+      state.vat = e.target.checked;
+      calculate();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    const propNames = {
+      house: '주택',
+      officetel: '주거용 오피스텔',
+      commercial: '상가·공장·토지',
+      presale: '분양권'
+    };
+    const txNames = {
+      sale: '매매·교환',
+      jeonse: '전세',
+      wolse: '월세'
+    };
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const box = document.getElementById('guideBox');
+      const isOpen = box.style.display === 'block';
+      box.style.display = isOpen ? 'none' : 'block';
+      if (!isOpen) {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('guideText'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+
+    // 기록 저장/불러오기
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      const card = document.getElementById('historyCard');
+      const wrap = document.getElementById('historyList');
+      if (!list.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      wrap.innerHTML = '';
+      list.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-item';
+        btn.innerHTML = `
+          <div class="h-left">
+            <div>${item.title}</div>
+            <div class="h-sub">${item.sub}</div>
+          </div>
+          <div class="h-right">${formatComma(item.total)}원</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.prop = item.prop;
+          state.tx = item.tx;
+          state.rate = item.rate;
+          state.rateAuto = false;
+          state.vat = item.vat;
+          document.querySelectorAll('#propChips .chip').forEach(c => c.classList.toggle('active', c.dataset.prop === state.prop));
+          document.querySelectorAll('#txSeg button').forEach(b => b.classList.toggle('active', b.dataset.tx === state.tx));
+          document.getElementById('vatSwitch').checked = state.vat;
+          if (item.inputs) {
+            Object.entries(item.inputs).forEach(([k, v]) => {
+              const el = document.getElementById(k);
+              if (el) el.value = v ? formatComma(v) : '';
+            });
+          }
+          syncVisibility();
+          calculate();
+          showToast('기록을 불러왔어요');
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById('saveHistoryBtn').addEventListener('click', () => {
+      const res = calculate();
+      const list = loadHistory();
+      const entry = {
+        prop: state.prop,
+        tx: state.tx,
+        rate: state.rate,
+        vat: state.vat,
+        total: res.total,
+        title: `${propNames[state.prop]} ${txNames[state.tx]} · ${formatManToKorean(res.man)}`,
+        sub: `요율 ${state.rate}% · ${state.vat ? '부가세 포함' : '부가세 별도'}`,
+        inputs: {
+          mainAmount: parseNum(document.getElementById('mainAmount')),
+          depositAmount: parseNum(document.getElementById('depositAmount')),
+          rentAmount: parseNum(document.getElementById('rentAmount')),
+          paidAmount: parseNum(document.getElementById('paidAmount')),
+          premiumAmount: parseNum(document.getElementById('premiumAmount'))
+        }
+      };
+      const next = [entry, ...list].slice(0, 5);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      renderHistory();
+      showToast('계산 기록을 저장했어요');
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      showToast('기록을 비웠어요');
+    });
+
+    // 요율표 펼치기/접기
+    document.getElementById('toggleTableBtn').addEventListener('click', () => {
+      const tables = document.getElementById('rateTables');
+      const hidden = tables.classList.toggle('hidden');
+      const useEl = document.querySelector('#tableChevron use');
+      useEl.setAttribute('href', hidden ? '#glyph-chevron-down' : '#glyph-chevron-up');
+    });
+
+    // 단독 HTML 파일 저장
+    document.getElementById('downloadHtmlBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      let docHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+      docHtml = docHtml
+        .replace(/<a id="downloadHtmlBtn"[\s\S]*?<\/a>/g, '');
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      btn.href = URL.createObjectURL(blob);
+    });
+
+    syncVisibility();
+    calculate();
+    renderHistory();
+  </script>
+</body>
+</html>

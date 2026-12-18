@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>대출 이자 계산기 · 토박이부동산</title>
+<meta property="og:title" content="대출 이자 계산기 · 토박이부동산">
+<meta property="og:description" content="대출 금액·금리·기간만 고르면 원리금균등·원금균등·만기일시 월 납입액과 총 이자를 1초 만에 비교해 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="토박이부동산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://anmisz01-ctrl.github.io/loan-calculator/">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1e3a5f;
+    --primary-soft: #eef3f9;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --surface: #19222c;
+      --surface-sub: #131b23;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a3644;
+      --primary: #60a5fa;
+      --primary-soft: #1e2d3d;
+      --accent: #34d399;
+      --accent-soft: #0f2e24;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16324f 0%, #1e4b73 60%, #0f766e 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+  header.hero p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .span-2 { grid-column: span 2; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-title span:first-child {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .card-title .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    min-height: 40px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip.active { color: #0f1419; }
+  }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .input-row input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .helper {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .compare-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .method-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--surface-sub);
+  }
+  .method-box.best {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .method-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .method-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .badge { color: #0f1419; }
+  }
+  .big-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 2px 0 8px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-top: 1px dashed var(--border);
+  }
+  .kv span:first-child { color: var(--text-muted); }
+  .kv span:last-child { font-weight: 700; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--primary-soft);
+    color: var(--primary);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn.call {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn.call { color: #0f1419; }
+  }
+  .copy-box {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    font-size: 13px;
+    white-space: pre-wrap;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .copy-box.show { display: block; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  th, td {
+    padding: 8px 6px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-muted); font-weight: 700; }
+  .foot-brand {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🏦 대출 이자 계산기</h1>
+    <p>원리금균등 · 원금균등 · 만기일시상환의 월 납입액과 총 이자를 한눈에 비교해 보세요.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-title">
+        <span>1. 대출 금액</span>
+        <span class="sub" id="amtKorean">3억 원</span>
+      </div>
+      <div class="chips" id="amtChips"></div>
+      <div class="input-row">
+        <input type="number" id="amtInput" value="30000" min="100" step="1000" inputmode="numeric">
+        <span class="unit">만 원</span>
+      </div>
+      <div class="helper">예: 1억 = 10000, 3억 5천 = 35000</div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>2. 연 이자율</span>
+        <span class="sub" id="rateLabel">연 4.20%</span>
+      </div>
+      <div class="chips" id="rateChips"></div>
+      <div class="input-row">
+        <input type="number" id="rateInput" value="4.2" min="0.1" max="25" step="0.1" inputmode="decimal">
+        <span class="unit">%</span>
+      </div>
+      <div class="helper">소수점 둘째 자리까지 입력할 수 있어요.</div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-title">
+        <span>3. 대출 기간 &amp; 거치 기간</span>
+        <span class="sub" id="termLabel">30년 (360개월) · 거치 없음</span>
+      </div>
+      <div class="chips" id="yearChips"></div>
+      <div class="grid" style="gap:10px;">
+        <div>
+          <div class="input-row">
+            <input type="number" id="yearInput" value="30" min="1" max="50" step="1" inputmode="numeric">
+            <span class="unit">년</span>
+          </div>
+        </div>
+        <div>
+          <div class="chips" id="graceChips" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-title">
+        <span>4. 상환 방식별 비교 결과</span>
+        <span class="sub">원금 + 이자 기준</span>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="btnToggleCopy">📋 계산 결과 요약 보기</button>
+        <a class="btn call" href="tel:031-765-0777">📞 토박이부동산 상담</a>
+      </div>
+      <div id="copyBox" class="copy-box"></div>
+      <div style="margin-top:14px; padding:10px 12px; border-radius:10px; background:var(--surface-sub); border:1px solid var(--border); font-size:11.5px; color:var(--text-muted); line-height:1.5;">
+        ※ 본 계산 결과는 참고용 추정치이며, 실제 대출 한도·중도상환수수료·우대금리 및 금융기관 약정에 따라 달라질 수 있으므로 정확한 조건은 해당 금융기관 확인을 거치시기 바랍니다.
+      </div>
+    </section>
+
+    <section class="card span-2">
+      <div class="card-title">
+        <span>5. 연도별 상환 흐름 (원리금균등 기준)</span>
+        <span class="sub">초반 이자 비중 확인용</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>회차</th>
+              <th>연 납입원금</th>
+              <th>연 이자</th>
+              <th>남은 원금</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot-brand">
+    토박이부동산공인중개사사무소 · 경기도 용인시 처인구 모현읍 · ☎ 031-765-0777
+  </div>
+</div>
+
+<script>
+const AMT_PRESETS = [
+  { label: "5천만", val: 5000 },
+  { label: "1억", val: 10000 },
+  { label: "2억", val: 20000 },
+  { label: "3억", val: 30000 },
+  { label: "5억", val: 50000 },
+  { label: "10억", val: 100000 }
+];
+const RATE_PRESETS = [3.5, 4.0, 4.2, 4.5, 5.0, 6.0];
+const YEAR_PRESETS = [5, 10, 15, 20, 30, 40];
+const GRACE_PRESETS = [
+  { label: "거치 없음", val: 0 },
+  { label: "거치 1년", val: 1 },
+  { label: "거치 2년", val: 2 },
+  { label: "거치 3년", val: 3 }
+];
+
+const KEY = "loan_calc_v1";
+let st = { amt: 30000, rate: 4.2, years: 30, grace: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && saved.amt) st = saved;
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+}
+
+function fmtWon(n) {
+  return Math.round(n).toLocaleString("ko-KR") + "원";
+}
+
+function fmtManKor(man) {
+  const n = Math.round(man);
+  if (n >= 10000) {
+    const eok = Math.floor(n / 10000);
+    const rest = n % 10000;
+    return rest ? `${eok}억 ${rest.toLocaleString()}만 원` : `${eok}억 원`;
+  }
+  return `${n.toLocaleString()}만 원`;
+}
+
+function renderChips() {
+  const aWrap = document.getElementById("amtChips");
+  aWrap.innerHTML = AMT_PRESETS.map(p =>
+    `<button type="button" class="chip ${st.amt === p.val ? 'active' : ''}" data-amt="${p.val}">${p.label}</button>`
+  ).join("");
+  aWrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    st.amt = Number(b.dataset.amt);
+    document.getElementById("amtInput").value = st.amt;
+    save(); update();
+  });
+
+  const rWrap = document.getElementById("rateChips");
+  rWrap.innerHTML = RATE_PRESETS.map(r =>
+    `<button type="button" class="chip ${Number(st.rate) === r ? 'active' : ''}" data-rate="${r}">${r}%</button>`
+  ).join("");
+  rWrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    st.rate = Number(b.dataset.rate);
+    document.getElementById("rateInput").value = st.rate;
+    save(); update();
+  });
+
+  const yWrap = document.getElementById("yearChips");
+  yWrap.innerHTML = YEAR_PRESETS.map(y =>
+    `<button type="button" class="chip ${st.years === y ? 'active' : ''}" data-yr="${y}">${y}년</button>`
+  ).join("");
+  yWrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    st.years = Number(b.dataset.yr);
+    if (st.grace >= st.years) st.grace = 0;
+    document.getElementById("yearInput").value = st.years;
+    save(); update();
+  });
+
+  const gWrap = document.getElementById("graceChips");
+  gWrap.innerHTML = GRACE_PRESETS.map(g =>
+    `<button type="button" class="chip ${st.grace === g.val ? 'active' : ''}" data-gr="${g.val}">${g.label}</button>`
+  ).join("");
+  gWrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const gv = Number(b.dataset.gr);
+    st.grace = gv < st.years ? gv : 0;
+    save(); update();
+  });
+}
+
+function calc() {
+  const P = Math.max(0, st.amt) * 10000;
+  const r = Math.max(0, st.rate) / 100 / 12;
+  const totalM = Math.max(1, st.years) * 12;
+  const graceM = Math.min(Math.max(0, st.grace) * 12, totalM - 1);
+  const repayM = totalM - graceM;
+
+  // 1. 원리금균등
+  const graceMonthly = P * r;
+  let equalMonthly = 0;
+  if (r === 0) {
+    equalMonthly = P / repayM;
+  } else {
+    const pow = Math.pow(1 + r, repayM);
+    equalMonthly = P * r * pow / (pow - 1);
+  }
+  const equalTotalInterest = graceMonthly * graceM + (equalMonthly * repayM - P);
+
+  // 2. 원금균등
+  const prinPerM = P / repayM;
+  const prinFirst = prinPerM + P * r;
+  const prinLast = prinPerM + prinPerM * r;
+  const prinRepayInterest = r * (P * (repayM + 1) / 2);
+  const prinTotalInterest = graceMonthly * graceM + prinRepayInterest;
+
+  // 3. 만기일시
+  const bulletMonthly = P * r;
+  const bulletTotalInterest = bulletMonthly * totalM;
+
+  // 연도별 원리금균등 요약
+  let bal = P;
+  const yearly = [];
+  for (let y = 1; y <= st.years; y++) {
+    let yPrin = 0, yInt = 0;
+    for (let m = 1; m <= 12; m++) {
+      const idx = (y - 1) * 12 + m;
+      const interest = bal * r;
+      let principal = 0;
+      if (idx > graceM) {
+        principal = Math.min(bal, equalMonthly - interest);
+      }
+      bal = Math.max(0, bal - principal);
+      yPrin += principal;
+      yInt += interest;
+    }
+    if (y <= 5 || y === 10 || y === 15 || y === 20 || y === st.years) {
+      yearly.push({ year: y, prin: yPrin, interest: yInt, bal });
+    }
+  }
+
+  return {
+    P, totalM, graceM,
+    equal: { monthly: equalMonthly, graceMonthly, totalInterest: equalTotalInterest, total: P + equalTotalInterest },
+    prin: { first: prinFirst, last: prinLast, totalInterest: prinTotalInterest, total: P + prinTotalInterest },
+    bullet: { monthly: bulletMonthly, totalInterest: bulletTotalInterest, total: P + bulletTotalInterest },
+    yearly
+  };
+}
+
+function update() {
+  renderChips();
+  document.getElementById("amtKorean").textContent = fmtManKor(st.amt);
+  document.getElementById("rateLabel").textContent = `연 ${Number(st.rate).toFixed(2)}%`;
+  document.getElementById("termLabel").textContent = `${st.years}년 (${st.years * 12}개월) · ${st.grace ? '거치 ' + st.grace + '년' : '거치 없음'}`;
+
+  const res = calc();
+  document.getElementById("compareGrid").innerHTML = `
+    <div class="method-box">
+      <div class="method-head">
+        <span class="method-name">원리금균등상환</span>
+      </div>
+      <div class="big-val">${fmtWon(res.equal.monthly)}<span style="font-size:12px;font-weight:600;"> /월</span></div>
+      ${res.graceM ? `<div class="kv"><span>거치기간 월 이자</span><span>${fmtWon(res.equal.graceMonthly)}</span></div>` : ''}
+      <div class="kv"><span>총 이자</span><span>${fmtWon(res.equal.totalInterest)}</span></div>
+      <div class="kv"><span>총 상환금액</span><span>${fmtWon(res.equal.total)}</span></div>
+    </div>
+    <div class="method-box best">
+      <div class="method-head">
+        <span class="method-name">원금균등상환</span>
+        <span class="badge">이자 최소</span>
+      </div>
+      <div class="big-val">${fmtWon(res.prin.first)}<span style="font-size:12px;font-weight:600;"> (첫 달)</span></div>
+      <div class="kv"><span>마지막 달 납입</span><span>${fmtWon(res.prin.last)}</span></div>
+      <div class="kv"><span>총 이자</span><span>${fmtWon(res.prin.totalInterest)}</span></div>
+      <div class="kv"><span>총 상환금액</span><span>${fmtWon(res.prin.total)}</span></div>
+    </div>
+    <div class="method-box">
+      <div class="method-head">
+        <span class="method-name">만기일시상환</span>
+      </div>
+      <div class="big-val">${fmtWon(res.bullet.monthly)}<span style="font-size:12px;font-weight:600;"> /월(이자)</span></div>
+      <div class="kv"><span>만기 시 원금</span><span>${fmtManKor(st.amt)}</span></div>
+      <div class="kv"><span>총 이자</span><span>${fmtWon(res.bullet.totalInterest)}</span></div>
+      <div class="kv"><span>총 상환금액</span><span>${fmtWon(res.bullet.total)}</span></div>
+    </div>
+  `;
+
+  document.getElementById("scheduleBody").innerHTML = res.yearly.map(r => `
+    <tr>
+      <td>${r.year}년차</td>
+      <td>${fmtWon(r.prin)}</td>
+      <td>${fmtWon(r.interest)}</td>
+      <td>${fmtWon(r.bal)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("copyBox").textContent =
+`[대출 이자 계산 결과 · 토박이부동산]
+• 대출금: ${fmtManKor(st.amt)} / 금리: 연 ${Number(st.rate).toFixed(2)}% / 기간: ${st.years}년${st.grace ? ` (거치 ${st.grace}년)` : ''}
+• 원리금균등: 월 ${fmtWon(res.equal.monthly)} (총 이자 ${fmtWon(res.equal.totalInterest)})
+• 원금균등: 첫 달 ${fmtWon(res.prin.first)} → 마지막 달 ${fmtWon(res.prin.last)} (총 이자 ${fmtWon(res.prin.totalInterest)})
+• 만기일시: 월 이자 ${fmtWon(res.bullet.monthly)} (총 이자 ${fmtWon(res.bullet.totalInterest)})`;
+}
+
+document.getElementById("amtInput").oninput = (e) => {
+  st.amt = Math.max(0, Number(e.target.value) || 0);
+  save(); update();
+};
+document.getElementById("rateInput").oninput = (e) => {
+  st.rate = Math.max(0, Number(e.target.value) || 0);
+  save(); update();
+};
+document.getElementById("yearInput").oninput = (e) => {
+  st.years = Math.max(1, Math.min(50, Number(e.target.value) || 1));
+  if (st.grace >= st.years) st.grace = 0;
+  save(); update();
+};
+document.getElementById("btnToggleCopy").onclick = () => {
+  document.getElementById("copyBox").classList.toggle("show");
+};
+
+document.getElementById("amtInput").value = st.amt;
+document.getElementById("rateInput").value = st.rate;
+document.getElementById("yearInput").value = st.years;
+update();
+</script>
+</body>
+</html>

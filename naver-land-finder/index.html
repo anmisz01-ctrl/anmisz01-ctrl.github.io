@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>네이버 부동산 조건 검색기 · 토박이부동산</title>
+<meta name="description" content="지역·매물종류·가격·면적 조건을 고르면 네이버 부동산 매물 화면이 바로 열립니다.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<!-- Open Graph: 카카오톡·블로그·리틀리 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="토박이부동산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="네이버 부동산 조건 검색기 · 토박이부동산">
+<meta property="og:description" content="지역·매물종류·가격·면적 조건을 고르면 네이버 부동산 매물 화면이 바로 열립니다.">
+<meta property="og:url" content="https://anmisz01-ctrl.github.io/naver-land-finder/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="네이버 부동산 조건 검색기 · 토박이부동산">
+<meta name="twitter:description" content="지역·매물종류·가격·면적 조건을 고르면 네이버 부동산 매물 화면이 바로 열립니다.">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --naver: #03c75a;
+    --naver-dark: #02a84b;
+    --navy: #1e3a5f;
+    --navy-soft: #eef3f9;
+    --accent-bg: #ecfdf3;
+    --accent-border: #86efac;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --surface: #19222c;
+      --surface-sub: #131b23;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a3644;
+      --naver: #03c75a;
+      --naver-dark: #05b352;
+      --navy: #93c5fd;
+      --navy-soft: #1e2d3d;
+      --accent-bg: #0f2e1d;
+      --accent-border: #15803d;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #16324f 0%, #1f4b73 65%, #0c7a4b 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 18px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+  }
+  .hero-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .summary-bar {
+    margin-top: 12px;
+    background: rgba(0,0,0,0.24);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .summary-chip {
+    background: rgba(255,255,255,0.16);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .span-2 { grid-column: span 2; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card-title span.sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button.chip {
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  button.chip.active {
+    background: var(--accent-bg);
+    border-color: var(--naver);
+    color: var(--naver-dark);
+  }
+  @media (prefers-color-scheme: dark) {
+    button.chip.active { color: #4ade80; }
+  }
+  .row-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+  }
+  select:focus, input:focus {
+    border-color: var(--naver);
+  }
+  .search-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .search-box a.btn-search {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0 14px;
+    border-radius: 11px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  @media (prefers-color-scheme: dark) {
+    .search-box a.btn-search { background: #2563eb; }
+  }
+  .range-group {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .range-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .range-label span.val {
+    color: var(--naver-dark);
+    font-weight: 700;
+  }
+  @media (prefers-color-scheme: dark) {
+    .range-label span.val { color: #4ade80; }
+  }
+  .inputs-2 {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .inputs-2 .tilde { color: var(--text-muted); font-weight: 700; }
+  .preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .preset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+  }
+  .preset-info {
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+  }
+  .preset-name {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preset-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preset-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-mini {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+  }
+  .btn-mini.go {
+    background: var(--naver);
+    border-color: var(--naver);
+    color: #fff;
+  }
+  .btn-mini.del { color: #ef4444; }
+  .save-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .save-row button {
+    white-space: nowrap;
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1.5px solid var(--naver);
+    background: var(--accent-bg);
+    color: var(--naver-dark);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  @media (prefers-color-scheme: dark) {
+    .save-row button { color: #4ade80; }
+  }
+  .tip-box {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .bottom-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    z-index: 50;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .dock-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 8px;
+  }
+  .btn-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 13px 14px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-naver {
+    background: var(--naver);
+    color: #fff;
+  }
+  .btn-call, .btn-copy {
+    background: var(--navy-soft);
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-call { font-size: 13px; line-height: 1.3; padding: 12px 8px; text-decoration: none; }
+  .btn-copy { font-size: 13px; line-height: 1.3; padding: 12px 8px; }
+  .btn-call:active, .btn-copy:active { opacity: 0.8; }
+  .site-foot {
+    margin-top: 18px;
+    padding: 14px 6px 4px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.65;
+  }
+  .site-foot strong { color: var(--text); font-size: 13px; }
+  .site-foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.9);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    max-width: 92vw;
+    text-align: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="toast" class="toast">저장되었어요</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <h1>🏠 네이버 부동산 조건 검색기</h1>
+      <span class="hero-badge">누구나 사용 가능</span>
+    </div>
+    <p>원하는 조건만 콕콕 누르면 네이버 부동산 해당 조건 화면이 바로 열려요.</p>
+    <div id="summaryBar" class="summary-bar"></div>
+    <div style="margin-top:12px; display:grid; grid-template-columns:1.3fr 1fr; gap:8px;">
+      <a id="btnOpenNaverTop" class="btn-main btn-naver" href="https://m.land.naver.com">
+        🟢 네이버 부동산 바로 보기
+      </a>
+      <a class="btn-main btn-call" href="tel:031-765-0777">
+        📞 토박이부동산 매물 문의
+      </a>
+    </div>
+    <div id="urlPreviewBox" style="margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(0,0,0,0.22); font-size:11px; color:rgba(255,255,255,0.85); word-break:break-all; user-select:all; -webkit-user-select:all;"></div>
+  </header>
+
+  <div class="grid">
+    <!-- 1. 지역 선택 -->
+    <section class="card span-2">
+      <div class="card-title">
+        <span>1. 어디서 찾을까요?</span>
+        <span class="sub">지역 고르기 또는 동네 이름 입력</span>
+      </div>
+      <div class="row-select">
+        <select id="citySelect" aria-label="시/도 또는 권역"></select>
+        <select id="areaSelect" aria-label="시/군/구 및 읍/면/동"></select>
+      </div>
+      <div class="search-box">
+        <input id="customLoc" type="text" placeholder="목록에 없는 동네명 직접 입력 (예: 판교동, 송도동, 해운대구)">
+        <a id="btnSearchLoc" class="btn-search" href="https://m.land.naver.com">동네 바로열기</a>
+      </div>
+      <div class="tip-box">※ 목록에서 고르면 가격·면적 조건까지 한 번에 적용되고, 동네명을 직접 입력하면 해당 지역 네이버 부동산으로 바로 이동해요.</div>
+    </section>
+
+    <!-- 2. 매물 종류 -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. 매물 종류</span>
+        <span class="sub">여러 개 선택 가능</span>
+      </div>
+      <div class="chips" id="typeChips"></div>
+    </section>
+
+    <!-- 3. 거래 방식 -->
+    <section class="card">
+      <div class="card-title">
+        <span>3. 거래 방식</span>
+        <span class="sub">여러 개 선택 가능</span>
+      </div>
+      <div class="chips" id="tradeChips"></div>
+      <div class="range-group">
+        <div class="range-label">
+          <span>정렬 순서</span>
+        </div>
+        <div class="chips" id="sortChips"></div>
+      </div>
+    </section>
+
+    <!-- 4. 가격 조건 -->
+    <section class="card">
+      <div class="card-title">
+        <span>4. 가격대 (만원 단위)</span>
+        <span class="sub" id="priceHint">전체</span>
+      </div>
+      <div class="chips" id="pricePresets"></div>
+      <div class="inputs-2">
+        <input type="number" id="priceMin" placeholder="최소 (만원)" min="0" step="1000">
+        <span class="tilde">~</span>
+        <input type="number" id="priceMax" placeholder="최대 (만원)" min="0" step="1000">
+      </div>
+      <div class="tip-box" id="priceHelper">예: 3억 = 30000, 10억 = 100000 (비워두면 전체)</div>
+    </section>
+
+    <!-- 5. 면적 조건 -->
+    <section class="card">
+      <div class="card-title">
+        <span>5. 전용면적 (평 기준)</span>
+        <span class="sub" id="areaHint">전체</span>
+      </div>
+      <div class="chips" id="areaPresets"></div>
+      <div class="inputs-2">
+        <input type="number" id="spcMinPyeong" placeholder="최소 평" min="0" step="5">
+        <span class="tilde">~</span>
+        <input type="number" id="spcMaxPyeong" placeholder="최대 평" min="0" step="5">
+      </div>
+      <div class="tip-box" id="spcHelper">평을 입력하면 ㎡로 자동 환산해 네이버 부동산에 적용돼요.</div>
+    </section>
+
+    <!-- 6. 자주 쓰는 조건 저장 -->
+    <section class="card span-2">
+      <div class="card-title">
+        <span>⭐ 자주 찾는 조건 저장함</span>
+        <span class="sub">한 번 누르면 조건이 바로 불러와져요</span>
+      </div>
+      <div id="presetList" class="preset-list"></div>
+      <div class="save-row">
+        <input type="text" id="presetNameInput" placeholder="저장할 이름 (예: 모현읍 공장 5억 이하)">
+        <button type="button" id="btnSavePreset">+ 현재 조건 저장</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-foot">
+    <div><strong>토박이부동산공인중개사사무소</strong></div>
+    <div>경기도 용인시 처인구 모현읍 문형동림로 53 · ☎ <a href="tel:031-765-0777">031-765-0777</a></div>
+    <div>평일 10:00~17:00 (휴게 12:00~13:00) · 토·일 휴무</div>
+  </footer>
+</div>
+
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <a id="btnOpenNaver" class="btn-main btn-naver" href="https://m.land.naver.com">
+      🟢 네이버 부동산 바로 보기
+    </a>
+    <button type="button" id="btnCopyConditions" class="btn-main btn-copy">
+      📋 검색 조건 복사
+    </button>
+  </div>
+</div>
+
+<script>
+const REGIONS = [
+  { group: "용인시 (처인·기흥·수지)", items: [
+    { name: "용인시 처인구 모현읍", cortarNo: "4146125300", lat: 37.3368, lon: 127.1922, z: 13 },
+    { name: "용인시 처인구 포곡읍", cortarNo: "4146125000", lat: 37.2775, lon: 127.2314, z: 13 },
+    { name: "용인시 처인구 이동읍", cortarNo: "4146125600", lat: 37.1436, lon: 127.1969, z: 13 },
+    { name: "용인시 처인구 원삼면", cortarNo: "4146134000", lat: 37.1631, lon: 127.3114, z: 13 },
+    { name: "용인시 처인구 양지면", cortarNo: "4146133000", lat: 37.2347, lon: 127.2856, z: 13 },
+    { name: "용인시 처인구 전체", cortarNo: "4146100000", lat: 37.2343, lon: 127.2014, z: 12 },
+    { name: "용인시 기흥구 전체", cortarNo: "4146300000", lat: 37.2803, lon: 127.1146, z: 12 },
+    { name: "용인시 수지구 전체", cortarNo: "4146500000", lat: 37.3221, lon: 127.0975, z: 12 }
+  ]},
+  { group: "경기 광주시 · 성남 · 이천", items: [
+    { name: "경기 광주시 오포동(일대)", cortarNo: "4161011200", lat: 37.3672, lon: 127.2268, z: 13 },
+    { name: "경기 광주시 초월읍", cortarNo: "4161025300", lat: 37.3752, lon: 127.2981, z: 13 },
+    { name: "경기 광주시 곤지암읍", cortarNo: "4161025600", lat: 37.3502, lon: 127.3369, z: 13 },
+    { name: "경기 광주시 전체", cortarNo: "4161000000", lat: 37.4101, lon: 127.2572, z: 12 },
+    { name: "성남시 분당구", cortarNo: "4113500000", lat: 37.3827, lon: 127.1189, z: 13 },
+    { name: "성남시 수정·중원구", cortarNo: "4113100000", lat: 37.4449, lon: 127.1388, z: 12 },
+    { name: "이천시 전체", cortarNo: "4150000000", lat: 37.2723, lon: 127.4351, z: 12 },
+    { name: "화성시 동탄(일대)", cortarNo: "4159000000", lat: 37.2005, lon: 127.0768, z: 12 }
+  ]},
+  { group: "서울 주요 권역", items: [
+    { name: "서울 강남구", cortarNo: "1168000000", lat: 37.5172, lon: 127.0473, z: 13 },
+    { name: "서울 서초구", cortarNo: "1165000000", lat: 37.4837, lon: 127.0324, z: 13 },
+    { name: "서울 송파구", cortarNo: "1171000000", lat: 37.5145, lon: 127.1059, z: 13 },
+    { name: "서울 마포구", cortarNo: "1144000000", lat: 37.5663, lon: 126.9019, z: 13 },
+    { name: "서울 성동구", cortarNo: "1120000000", lat: 37.5633, lon: 127.0369, z: 13 },
+    { name: "서울 영등포구", cortarNo: "1156000000", lat: 37.5264, lon: 126.8962, z: 13 }
+  ]},
+  { group: "경기·인천·지방 광역시", items: [
+    { name: "수원시 영통구", cortarNo: "4111700000", lat: 37.2596, lon: 127.0465, z: 13 },
+    { name: "평택시 전체", cortarNo: "4122000000", lat: 36.9921, lon: 127.1129, z: 12 },
+    { name: "하남시 전체", cortarNo: "4145000000", lat: 37.5393, lon: 127.2148, z: 13 },
+    { name: "인천 연수구(송도)", cortarNo: "2818500000", lat: 37.3925, lon: 126.6401, z: 13 },
+    { name: "부산 해운대구", cortarNo: "2635000000", lat: 35.1631, lon: 129.1636, z: 13 },
+    { name: "세종특별자치시", cortarNo: "3611000000", lat: 36.4801, lon: 127.2890, z: 12 }
+  ]}
+];
+
+const PROPERTY_TYPES = [
+  { code: "APT", label: "아파트" },
+  { code: "OPST", label: "오피스텔" },
+  { code: "VL", label: "빌라·연립" },
+  { code: "DDDGG", label: "단독·다가구" },
+  { code: "SG", label: "상가" },
+  { code: "SMS", label: "사무실" },
+  { code: "GJCG", label: "공장·창고" },
+  { code: "TJ", label: "토지" }
+];
+
+const TRADE_TYPES = [
+  { code: "A1", label: "매매" },
+  { code: "B1", label: "전세" },
+  { code: "B2", label: "월세" }
+];
+
+const SORT_OPTIONS = [
+  { code: "rank", label: "추천순" },
+  { code: "dateDesc", label: "최신순" },
+  { code: "prcAsc", label: "낮은가격순" },
+  { code: "spcDesc", label: "넓은면적순" }
+];
+
+const PRICE_PRESETS = [
+  { label: "전체", min: "", max: "" },
+  { label: "3억 이하", min: "", max: "30000" },
+  { label: "3~6억", min: "30000", max: "60000" },
+  { label: "6~10억", min: "60000", max: "100000" },
+  { label: "10억 이상", min: "100000", max: "" }
+];
+
+const AREA_PRESETS = [
+  { label: "전체", min: "", max: "" },
+  { label: "10평대", min: "10", max: "20" },
+  { label: "20~30평대", min: "20", max: "40" },
+  { label: "40~60평", min: "40", max: "60" },
+  { label: "100평 이상", min: "100", max: "" }
+];
+
+const DEFAULT_PRESETS = [
+  {
+    id: "p1",
+    name: "용인 모현읍 공장·창고 매매",
+    groupIdx: 0, areaIdx: 0,
+    types: ["GJCG"], trades: ["A1"], sort: "dateDesc",
+    priceMin: "", priceMax: "", spcMin: "", spcMax: ""
+  },
+  {
+    id: "p2",
+    name: "경기 광주시 토지 매매",
+    groupIdx: 1, areaIdx: 3,
+    types: ["TJ"], trades: ["A1"], sort: "dateDesc",
+    priceMin: "", priceMax: "100000", spcMin: "100", spcMax: ""
+  },
+  {
+    id: "p3",
+    name: "분당 아파트 전세 6억 이하",
+    groupIdx: 1, areaIdx: 4,
+    types: ["APT"], trades: ["B1"], sort: "prcAsc",
+    priceMin: "", priceMax: "60000", spcMin: "20", spcMax: "40"
+  }
+];
+
+const STORAGE_STATE = "nlf_current_v1";
+const STORAGE_PRESETS = "nlf_presets_v1";
+
+let state = {
+  groupIdx: 0,
+  areaIdx: 0,
+  types: ["GJCG"],
+  trades: ["A1"],
+  sort: "dateDesc",
+  priceMin: "",
+  priceMax: "",
+  spcMin: "",
+  spcMax: ""
+};
+
+let presets = [...DEFAULT_PRESETS];
+
+function loadSaved() {
+  try {
+    const s = localStorage.getItem(STORAGE_STATE);
+    if (s) state = { ...state, ...JSON.parse(s) };
+    const p = localStorage.getItem(STORAGE_PRESETS);
+    if (p) presets = JSON.parse(p);
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_STATE, JSON.stringify(state)); } catch (e) {}
+}
+
+function savePresets() {
+  try { localStorage.setItem(STORAGE_PRESETS, JSON.stringify(presets)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function formatMan(val) {
+  if (!val) return "";
+  const n = Number(val);
+  if (isNaN(n) || n <= 0) return "";
+  if (n >= 10000) {
+    const eok = Math.floor(n / 10000);
+    const man = n % 10000;
+    return man ? `${eok}억 ${man.toLocaleString()}만` : `${eok}억`;
+  }
+  return `${n.toLocaleString()}만`;
+}
+
+function buildNaverUrl(st) {
+  const g = REGIONS[st.groupIdx] || REGIONS[0];
+  const a = g.items[st.areaIdx] || g.items[0];
+  const rlet = st.types.length ? st.types.join(":") : "APT";
+  const trad = st.trades.length ? st.trades.join(":") : "A1";
+  const base = `https://m.land.naver.com/map/${a.lat}:${a.lon}:${a.z}:${a.cortarNo}/${rlet}/${trad}`;
+  const params = new URLSearchParams();
+  if (st.sort) params.set("sort", st.sort);
+
+  const isOnlyJeonseOrWolse = st.trades.every(t => t === "B1" || t === "B2");
+  if (st.priceMin) params.set(isOnlyJeonseOrWolse ? "wprcMin" : "dprcMin", st.priceMin);
+  if (st.priceMax) params.set(isOnlyJeonseOrWolse ? "wprcMax" : "dprcMax", st.priceMax);
+
+  if (st.spcMin) params.set("spcMin", Math.round(Number(st.spcMin) * 3.3058));
+  if (st.spcMax) params.set("spcMax", Math.round(Number(st.spcMax) * 3.3058));
+
+  const qs = params.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
+function renderRegions() {
+  const citySel = document.getElementById("citySelect");
+  const areaSel = document.getElementById("areaSelect");
+  citySel.innerHTML = REGIONS.map((g, i) => `<option value="${i}">${g.group}</option>`).join("");
+  citySel.value = String(state.groupIdx);
+
+  const items = REGIONS[state.groupIdx]?.items || REGIONS[0].items;
+  areaSel.innerHTML = items.map((a, i) => `<option value="${i}">${a.name}</option>`).join("");
+  if (state.areaIdx >= items.length) state.areaIdx = 0;
+  areaSel.value = String(state.areaIdx);
+}
+
+function renderChips() {
+  const tWrap = document.getElementById("typeChips");
+  tWrap.innerHTML = PROPERTY_TYPES.map(t =>
+    `<button type="button" class="chip ${state.types.includes(t.code) ? 'active' : ''}" data-type="${t.code}">${t.label}</button>`
+  ).join("");
+  tWrap.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.type;
+      if (state.types.includes(code)) {
+        if (state.types.length > 1) state.types = state.types.filter(x => x !== code);
+      } else {
+        state.types.push(code);
+      }
+      saveState();
+      updateAll();
+    };
+  });
+
+  const trWrap = document.getElementById("tradeChips");
+  trWrap.innerHTML = TRADE_TYPES.map(t =>
+    `<button type="button" class="chip ${state.trades.includes(t.code) ? 'active' : ''}" data-trade="${t.code}">${t.label}</button>`
+  ).join("");
+  trWrap.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const code = btn.dataset.trade;
+      if (state.trades.includes(code)) {
+        if (state.trades.length > 1) state.trades = state.trades.filter(x => x !== code);
+      } else {
+        state.trades.push(code);
+      }
+      saveState();
+      updateAll();
+    };
+  });
+
+  const sWrap = document.getElementById("sortChips");
+  sWrap.innerHTML = SORT_OPTIONS.map(s =>
+    `<button type="button" class="chip ${state.sort === s.code ? 'active' : ''}" data-sort="${s.code}">${s.label}</button>`
+  ).join("");
+  sWrap.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      state.sort = btn.dataset.sort;
+      saveState();
+      updateAll();
+    };
+  });
+
+  const pWrap = document.getElementById("pricePresets");
+  pWrap.innerHTML = PRICE_PRESETS.map((p, idx) => {
+    const active = state.priceMin === p.min && state.priceMax === p.max;
+    return `<button type="button" class="chip ${active ? 'active' : ''}" data-pidx="${idx}">${p.label}</button>`;
+  }).join("");
+  pWrap.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const p = PRICE_PRESETS[Number(btn.dataset.pidx)];
+      state.priceMin = p.min;
+      state.priceMax = p.max;
+      document.getElementById("priceMin").value = p.min;
+      document.getElementById("priceMax").value = p.max;
+      saveState();
+      updateAll();
+    };
+  });
+
+  const aWrap = document.getElementById("areaPresets");
+  aWrap.innerHTML = AREA_PRESETS.map((a, idx) => {
+    const active = state.spcMin === a.min && state.spcMax === a.max;
+    return `<button type="button" class="chip ${active ? 'active' : ''}" data-aidx="${idx}">${a.label}</button>`;
+  }).join("");
+  aWrap.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const a = AREA_PRESETS[Number(btn.dataset.aidx)];
+      state.spcMin = a.min;
+      state.spcMax = a.max;
+      document.getElementById("spcMinPyeong").value = a.min;
+      document.getElementById("spcMaxPyeong").value = a.max;
+      saveState();
+      updateAll();
+    };
+  });
+}
+
+function describeState(st) {
+  const g = REGIONS[st.groupIdx] || REGIONS[0];
+  const a = g.items[st.areaIdx] || g.items[0];
+  const typeNames = PROPERTY_TYPES.filter(t => st.types.includes(t.code)).map(t => t.label).join("·");
+  const tradeNames = TRADE_TYPES.filter(t => st.trades.includes(t.code)).map(t => t.label).join("·");
+
+  let priceText = "가격 전체";
+  if (st.priceMin || st.priceMax) {
+    priceText = `${formatMan(st.priceMin) || '0'} ~ ${formatMan(st.priceMax) || '제한없음'}`;
+  }
+
+  let areaText = "면적 전체";
+  if (st.spcMin || st.spcMax) {
+    areaText = `${st.spcMin || '0'}평 ~ ${st.spcMax || '제한없음'}평`;
+  }
+
+  return { areaName: a.name, typeNames, tradeNames, priceText, areaText, url: buildNaverUrl(st) };
+}
+
+function renderSummaryAndLinks() {
+  const d = describeState(state);
+  document.getElementById("priceHint").textContent = d.priceText;
+  document.getElementById("areaHint").textContent = d.areaText;
+
+  document.getElementById("summaryBar").innerHTML = `
+    <span class="summary-chip">📍 ${d.areaName}</span>
+    <span class="summary-chip">🏢 ${d.typeNames}</span>
+    <span class="summary-chip">💰 ${d.tradeNames} · ${d.priceText}</span>
+    <span class="summary-chip">📐 ${d.areaText}</span>
+  `;
+
+  const url = d.url;
+  document.getElementById("btnOpenNaver").href = url;
+  const topBtn = document.getElementById("btnOpenNaverTop");
+  if (topBtn) topBtn.href = url;
+  const previewBox = document.getElementById("urlPreviewBox");
+  if (previewBox) previewBox.textContent = "연결 주소(안 열리면 길게 눌러 복사): " + url;
+}
+
+function renderPresets() {
+  const list = document.getElementById("presetList");
+  if (!presets.length) {
+    list.innerHTML = `<div class="tip-box">저장된 조건이 없어요. 위에서 조건을 고르고 아래에 저장해 보세요.</div>`;
+    return;
+  }
+  list.innerHTML = presets.map((p, idx) => {
+    const g = REGIONS[p.groupIdx] || REGIONS[0];
+    const a = g.items[p.areaIdx] || g.items[0];
+    const tNames = PROPERTY_TYPES.filter(t => p.types.includes(t.code)).map(t => t.label).join("·");
+    const trNames = TRADE_TYPES.filter(t => p.trades.includes(t.code)).map(t => t.label).join("·");
+    const pUrl = buildNaverUrl(p);
+    return `
+      <div class="preset-item">
+        <div class="preset-info" data-load="${idx}">
+          <div class="preset-name">${p.name}</div>
+          <div class="preset-desc">${a.name} · ${tNames} · ${trNames}</div>
+        </div>
+        <div class="preset-actions">
+          <a class="btn-mini go" href="${pUrl}">열기</a>
+          <button type="button" class="btn-mini del" data-del="${idx}">삭제</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll("[data-load]").forEach(el => {
+    el.onclick = () => {
+      const p = presets[Number(el.dataset.load)];
+      state = {
+        groupIdx: p.groupIdx,
+        areaIdx: p.areaIdx,
+        types: [...p.types],
+        trades: [...p.trades],
+        sort: p.sort || "dateDesc",
+        priceMin: p.priceMin || "",
+        priceMax: p.priceMax || "",
+        spcMin: p.spcMin || "",
+        spcMax: p.spcMax || ""
+      };
+      document.getElementById("priceMin").value = state.priceMin;
+      document.getElementById("priceMax").value = state.priceMax;
+      document.getElementById("spcMinPyeong").value = state.spcMin;
+      document.getElementById("spcMaxPyeong").value = state.spcMax;
+      saveState();
+      renderRegions();
+      updateAll();
+      showToast("조건을 불러왔어요!");
+    };
+  });
+
+  list.querySelectorAll("[data-del]").forEach(btn => {
+    btn.onclick = () => {
+      presets.splice(Number(btn.dataset.del), 1);
+      savePresets();
+      renderPresets();
+      showToast("삭제했어요");
+    };
+  });
+}
+
+function updateAll() {
+  renderChips();
+  renderSummaryAndLinks();
+}
+
+loadSaved();
+renderRegions();
+document.getElementById("priceMin").value = state.priceMin;
+document.getElementById("priceMax").value = state.priceMax;
+document.getElementById("spcMinPyeong").value = state.spcMin;
+document.getElementById("spcMaxPyeong").value = state.spcMax;
+updateAll();
+renderPresets();
+
+document.getElementById("citySelect").onchange = (e) => {
+  state.groupIdx = Number(e.target.value);
+  state.areaIdx = 0;
+  saveState();
+  renderRegions();
+  updateAll();
+};
+
+document.getElementById("areaSelect").onchange = (e) => {
+  state.areaIdx = Number(e.target.value);
+  saveState();
+  updateAll();
+};
+
+["priceMin", "priceMax", "spcMinPyeong", "spcMaxPyeong"].forEach(id => {
+  document.getElementById(id).oninput = (e) => {
+    const val = e.target.value.trim();
+    if (id === "priceMin") state.priceMin = val;
+    if (id === "priceMax") state.priceMax = val;
+    if (id === "spcMinPyeong") state.spcMin = val;
+    if (id === "spcMaxPyeong") state.spcMax = val;
+    saveState();
+    updateAll();
+  };
+});
+
+document.getElementById("customLoc").oninput = (e) => {
+  const q = e.target.value.trim();
+  document.getElementById("btnSearchLoc").href = q
+    ? `https://m.land.naver.com/search/result/${encodeURIComponent(q)}`
+    : "https://m.land.naver.com";
+};
+
+document.getElementById("btnSavePreset").onclick = () => {
+  const input = document.getElementById("presetNameInput");
+  let name = input.value.trim();
+  const g = REGIONS[state.groupIdx] || REGIONS[0];
+  const a = g.items[state.areaIdx] || g.items[0];
+  if (!name) {
+    const tNames = PROPERTY_TYPES.filter(t => state.types.includes(t.code)).map(t => t.label).join("·");
+    name = `${a.name.split(" ").pop()} ${tNames}`;
+  }
+  presets.unshift({
+    id: "p_" + Date.now(),
+    name,
+    groupIdx: state.groupIdx,
+    areaIdx: state.areaIdx,
+    types: [...state.types],
+    trades: [...state.trades],
+    sort: state.sort,
+    priceMin: state.priceMin,
+    priceMax: state.priceMax,
+    spcMin: state.spcMin,
+    spcMax: state.spcMax
+  });
+  input.value = "";
+  savePresets();
+  renderPresets();
+  showToast("조건을 저장했어요!");
+};
+
+// 일반 웹사이트용: 피클 앱의 prompt: 버튼 대신 현재 조건을 복사하는 기능
+function buildCopyText() {
+  const d = describeState(state);
+  return [
+    "네이버 부동산 조건 검색기 (토박이부동산)",
+    "📍 " + d.areaName,
+    "🏢 " + d.typeNames,
+    "💰 " + d.tradeNames + " · " + d.priceText,
+    "📐 " + d.areaText,
+    d.url
+  ].join("\n");
+}
+
+async function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+document.getElementById("btnCopyConditions").onclick = async () => {
+  const ok = await copyToClipboard(buildCopyText());
+  showToast(ok ? "검색 조건과 주소를 복사했어요!" : "복사가 안 되면 화면 위 주소를 길게 눌러 복사해 주세요");
+};
+</script>
+</body>
+</html>

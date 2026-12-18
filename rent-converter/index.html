@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>전세·월세 전환 계산기 · 토박이부동산</title>
+<meta property="og:title" content="전세·월세 전환 계산기 · 토박이부동산">
+<meta property="og:description" content="보증금과 월세를 바꿀 때 얼마가 적당한지, 법정 전환율(5.25%)과 시세 기준으로 1초 만에 계산해 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="토박이부동산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://anmisz01-ctrl.github.io/rent-converter/">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1e3a5f;
+    --primary-soft: #eef3f9;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --surface: #19222c;
+      --surface-sub: #131b23;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a3644;
+      --primary: #60a5fa;
+      --primary-soft: #1e2d3d;
+      --accent: #34d399;
+      --accent-soft: #0f2e24;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
+  header.hero {
+    background: linear-gradient(135deg, #16324f 0%, #1e4b73 60%, #0f766e 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0; font-family: 'Do Hyeon', 'Pretendard', sans-serif; font-size: 24px; font-weight: 400; }
+  header.hero p { margin: 6px 0 0; font-size: 13px; opacity: 0.9; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    min-height: 46px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media (prefers-color-scheme: dark) { .tab.active { color: #0f1419; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .card-title span:first-child { font-size: 15px; font-weight: 700; }
+  .card-title .sub { font-size: 12px; color: var(--text-muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .chip {
+    min-height: 40px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-sub);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  @media (prefers-color-scheme: dark) { .chip.active { color: #0f1419; } }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  label.lbl { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+  .input-row { display: flex; align-items: center; gap: 8px; }
+  .input-row input {
+    width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface-sub);
+    color: var(--text); font-size: 16px; font-weight: 700; font-family: inherit;
+  }
+  .unit { font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .result-box {
+    background: var(--accent-soft); border: 1px solid var(--accent);
+    border-radius: 14px; padding: 16px; text-align: center;
+  }
+  .result-label { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .result-val { font-size: 26px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .result-sub { font-size: 12.5px; color: var(--text-muted); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .btn {
+    min-height: 46px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--border); background: var(--primary-soft); color: var(--primary);
+    cursor: pointer; font-family: inherit;
+  }
+  .btn.call { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .btn.call { color: #0f1419; } }
+  .copy-box {
+    display: none; margin-top: 10px; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface-sub);
+    font-size: 13px; white-space: pre-wrap; user-select: all; -webkit-user-select: all;
+  }
+  .copy-box.show { display: block; }
+  .disclaimer {
+    margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface-sub); border: 1px solid var(--border);
+    font-size: 11.5px; color: var(--text-muted); line-height: 1.5;
+  }
+  .foot-brand { margin-top: 12px; text-align: center; font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🏠 전세·월세 전환 계산기</h1>
+    <p>보증금을 올리거나 내릴 때 월세가 얼마로 바뀌는지, 법정 상한(5.25%) 기준으로 바로 확인하세요.</p>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tabDepToRent">전세·보증금 → 월세</button>
+    <button type="button" class="tab" id="tabRentToDep">월세 → 보증금</button>
+  </div>
+
+  <section class="card">
+    <div class="card-title">
+      <span>1. 전월세 전환율 (연 %)</span>
+      <span class="sub" id="rateHint">주택 법정 상한 5.25%</span>
+    </div>
+    <div class="chips" id="rateChips"></div>
+    <div class="input-row">
+      <input type="number" id="rateInput" value="5.25" min="0.5" max="20" step="0.05" inputmode="decimal">
+      <span class="unit">%</span>
+    </div>
+    <div style="margin-top:6px; font-size:12px; color:var(--text-muted);">
+      ※ 주택임대차보호법상 법정 전환율 상한은 「한국은행 기준금리(3.25%) + 2.0% = 5.25%」(2026년 11월 말 기준)입니다. 상가·실제 시세는 협의에 따라 다를 수 있어요.
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>2. 조건 입력</span>
+      <span class="sub">만 원 단위</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label class="lbl">기존 보증금 (전세금)</label>
+        <div class="input-row">
+          <input type="number" id="oldDep" value="20000" min="0" step="500" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">기존 월세</label>
+        <div class="input-row">
+          <input type="number" id="oldRent" value="0" min="0" step="5" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+      <div id="newDepWrap">
+        <label class="lbl">바꿀 보증금</label>
+        <div class="input-row">
+          <input type="number" id="newDep" value="5000" min="0" step="500" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+      <div id="newRentWrap" style="display:none;">
+        <label class="lbl">바꿀 월세</label>
+        <div class="input-row">
+          <input type="number" id="newRent" value="65" min="0" step="5" inputmode="numeric">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="result-box">
+      <div class="result-label" id="resLabel">예상 변경 후 월세</div>
+      <div class="result-val" id="resVal">65만 6,250원</div>
+      <div class="result-sub" id="resSub">보증금 1억 5,000만 원 감소분 전환</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnToggleCopy">📋 계산 결과 요약 보기</button>
+      <a class="btn call" href="tel:031-765-0777">📞 토박이부동산 상담</a>
+    </div>
+    <div id="copyBox" class="copy-box"></div>
+    <div class="disclaimer">
+      ※ 본 계산 결과는 참고용 추정치이며, 실제 계약 시 임대인·임차인 협의, 중개대상물 유형(주택·상가) 및 최신 기준금리 변동에 따라 달라질 수 있으니 반드시 계약 전 담당자 확인을 거치시기 바랍니다.
+    </div>
+  </section>
+
+  <div class="foot-brand">
+    토박이부동산공인중개사사무소 · 경기도 용인시 처인구 모현읍 · ☎ 031-765-0777
+  </div>
+</div>
+
+<script>
+const RATE_PRESETS = [
+  { label: "5.25% (주택 법정상한)", val: 5.25 },
+  { label: "4.5%", val: 4.5 },
+  { label: "5.0%", val: 5.0 },
+  { label: "6.0% (시세 참고)", val: 6.0 },
+  { label: "10% (상가 상한 참고)", val: 10.0 }
+];
+let mode = "dep2rent";
+let rate = 5.25;
+
+function fmtManKor(man) {
+  const n = Math.round(man);
+  if (n >= 10000) {
+    const eok = Math.floor(n / 10000);
+    const rest = n % 10000;
+    return rest ? `${eok}억 ${rest.toLocaleString()}만 원` : `${eok}억 원`;
+  }
+  return `${n.toLocaleString()}만 원`;
+}
+
+function fmtWon(won) {
+  return Math.round(won).toLocaleString("ko-KR") + "원";
+}
+
+function renderRates() {
+  const wrap = document.getElementById("rateChips");
+  wrap.innerHTML = RATE_PRESETS.map(p =>
+    `<button type="button" class="chip ${rate === p.val ? 'active' : ''}" data-r="${p.val}">${p.label}</button>`
+  ).join("");
+  wrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+    rate = Number(b.dataset.r);
+    document.getElementById("rateInput").value = rate;
+    calc();
+  });
+}
+
+function calc() {
+  renderRates();
+  const oldD = Math.max(0, Number(document.getElementById("oldDep").value) || 0);
+  const oldR = Math.max(0, Number(document.getElementById("oldRent").value) || 0);
+  const newD = Math.max(0, Number(document.getElementById("newDep").value) || 0);
+  const newR = Math.max(0, Number(document.getElementById("newRent").value) || 0);
+  const rRatio = Math.max(0.01, rate) / 100;
+
+  let summary = "";
+  if (mode === "dep2rent") {
+    const diffD = oldD - newD; // 만원
+    const diffRentWon = (diffD * 10000) * rRatio / 12;
+    const resultRentWon = Math.max(0, oldR * 10000 + diffRentWon);
+    document.getElementById("resLabel").textContent = "예상 변경 후 월세";
+    document.getElementById("resVal").textContent = fmtWon(resultRentWon) + " / 월";
+    document.getElementById("resSub").textContent = diffD >= 0
+      ? `보증금 ${fmtManKor(diffD)} 감액 → 월세 +${fmtWon(diffRentWon)}`
+      : `보증금 ${fmtManKor(-diffD)} 증액 → 월세 -${fmtWon(-diffRentWon)}`;
+    summary = `[전월세 전환 계산 · 토박이부동산]\n• 기존: 보증금 ${fmtManKor(oldD)} / 월세 ${fmtWon(oldR*10000)}\n• 변경: 보증금 ${fmtManKor(newD)} / 예상 월세 ${fmtWon(resultRentWon)}\n• 적용 전환율: 연 ${rate}%`;
+  } else {
+    const diffR = oldR - newR; // 만원
+    const diffDepWon = (diffR * 10000 * 12) / rRatio;
+    const resultDepMan = Math.max(0, oldD + diffDepWon / 10000);
+    document.getElementById("resLabel").textContent = "예상 변경 후 보증금";
+    document.getElementById("resVal").textContent = fmtManKor(resultDepMan);
+    document.getElementById("resSub").textContent = diffR >= 0
+      ? `월세 ${fmtWon(diffR*10000)} 감액 → 보증금 +${fmtManKor(diffDepWon/10000)}`
+      : `월세 ${fmtWon(-diffR*10000)} 증액 → 보증금 -${fmtManKor(-diffDepWon/10000)}`;
+    summary = `[전월세 전환 계산 · 토박이부동산]\n• 기존: 보증금 ${fmtManKor(oldD)} / 월세 ${fmtWon(oldR*10000)}\n• 변경: 예상 보증금 ${fmtManKor(resultDepMan)} / 월세 ${fmtWon(newR*10000)}\n• 적용 전환율: 연 ${rate}%`;
+  }
+  document.getElementById("copyBox").textContent = summary;
+}
+
+document.getElementById("tabDepToRent").onclick = () => {
+  mode = "dep2rent";
+  document.getElementById("tabDepToRent").classList.add("active");
+  document.getElementById("tabRentToDep").classList.remove("active");
+  document.getElementById("newDepWrap").style.display = "";
+  document.getElementById("newRentWrap").style.display = "none";
+  calc();
+};
+document.getElementById("tabRentToDep").onclick = () => {
+  mode = "rent2dep";
+  document.getElementById("tabRentToDep").classList.add("active");
+  document.getElementById("tabDepToRent").classList.remove("active");
+  document.getElementById("newDepWrap").style.display = "none";
+  document.getElementById("newRentWrap").style.display = "";
+  calc();
+};
+document.getElementById("rateInput").oninput = (e) => {
+  rate = Math.max(0.1, Number(e.target.value) || 0.1);
+  calc();
+};
+["oldDep", "oldRent", "newDep", "newRent"].forEach(id => {
+  document.getElementById(id).oninput = calc;
+});
+document.getElementById("btnToggleCopy").onclick = () => {
+  document.getElementById("copyBox").classList.toggle("show");
+};
+calc();
+</script>
+</body>
+</html>

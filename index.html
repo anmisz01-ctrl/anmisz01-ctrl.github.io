@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>토박이부동산 스마트 계산기 · 매물 검색</title>
+<meta name="description" content="용인 모현 토박이부동산이 만든 무료 부동산 도구 모음 — 네이버 부동산 조건 검색기, 대출 이자 계산기, 전세·월세 전환 계산기, 취득세 계산기, 경기도 중개수수료 계산기.">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
+<!-- Open Graph: 카카오톡·블로그·리틀리 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="토박이부동산">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="토박이부동산 스마트 계산기 · 매물 검색">
+<meta property="og:description" content="용인 모현 토박이부동산이 만든 무료 부동산 도구 모음 — 네이버 부동산 조건 검색기, 대출 이자 계산기, 전세·월세 전환 계산기, 취득세 계산기, 경기도 중개수수료 계산기.">
+<meta property="og:url" content="https://anmisz01-ctrl.github.io/">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1e3a5f;
+    --primary-soft: #eef3f9;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --surface: #19222c;
+      --surface-sub: #131b23;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a3644;
+      --primary: #7fb0e0;
+      --primary-soft: #1c2a3a;
+      --accent: #4fd1c5;
+      --accent-soft: #14312e;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 22px 16px 28px;
+  }
+
+  /* 헤더 */
+  .hero {
+    background: linear-gradient(135deg, #162238 0%, #1e3a5f 55%, #134e5e 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 26px 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .14);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(22px, 5.2vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+  .hero p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .82);
+    line-height: 1.55;
+  }
+  .hero-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .hero-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    color: #1e3a5f;
+    font-weight: 800;
+    font-size: 14.5px;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 12px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .hero-tel:active { transform: scale(.97); opacity: .9; }
+  .hero-addr {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .75);
+  }
+
+  /* 섹션 제목 */
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 24px 4px 10px;
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-title span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* 도구 카드 */
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .tools { grid-template-columns: 1fr 1fr; }
+    .tools .card:first-child { grid-column: 1 / -1; }
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease-out, border-color 150ms ease-out;
+  }
+  .card:active { transform: scale(.985); }
+  .card:hover { border-color: var(--primary); }
+
+  .card-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    line-height: 1;
+    background: var(--primary-soft);
+  }
+  .card:nth-child(1) .card-icon { background: #e8f8ee; }
+  .card:nth-child(3) .card-icon { background: var(--accent-soft); }
+  @media (prefers-color-scheme: dark) {
+    .card:nth-child(1) .card-icon { background: #143826; }
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .card-desc {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .card-arrow {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* 푸터 */
+  .foot {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding-bottom: 10px;
+  }
+  .foot strong { color: var(--text); font-weight: 700; }
+  .foot a { color: inherit; font-weight: 700; text-decoration: none; }
+  .foot .note {
+    margin: 10px auto 0;
+    max-width: 560px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-badge">🏠 토박이부동산공인중개사사무소</div>
+    <h1>부동산 계산기 · 매물 검색 모음</h1>
+    <p>복잡한 대출 이자, 전세·월세 전환, 취득세, 중개수수료는 버튼 몇 번으로 1초 만에 계산하고, 원하는 조건의 매물은 네이버 부동산에서 바로 찾아보세요.</p>
+    <div class="hero-contact">
+      <a class="hero-tel" href="tel:031-765-0777">📞 031-765-0777 전화 상담</a>
+      <span class="hero-addr">경기도 용인시 처인구 모현읍 문형동림로 53</span>
+    </div>
+  </header>
+
+  <div class="section-title">
+    <h2>무료 스마트 도구 5종</h2>
+    <span>휴대폰·PC에서 바로 사용</span>
+  </div>
+
+  <nav class="tools" aria-label="부동산 도구 목록">
+    <a class="card" href="./naver-land-finder/">
+      <span class="card-icon" aria-hidden="true">🏠</span>
+      <div class="card-body">
+        <div class="card-title">네이버 부동산 조건 검색기</div>
+        <div class="card-desc">지역·매물종류·가격·면적 조건을 고르면 네이버 부동산 매물 화면이 바로 열려요.</div>
+      </div>
+      <span class="card-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="./loan-calculator/">
+      <span class="card-icon" aria-hidden="true">🏦</span>
+      <div class="card-body">
+        <div class="card-title">대출 이자 계산기</div>
+        <div class="card-desc">대출 금액·금리·기간만 고르면 원리금균등·원금균등·만기일시 월 납입액과 총 이자를 비교해 드려요.</div>
+      </div>
+      <span class="card-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="./rent-converter/">
+      <span class="card-icon" aria-hidden="true">🔄</span>
+      <div class="card-body">
+        <div class="card-title">전세·월세 전환 계산기</div>
+        <div class="card-desc">보증금과 월세를 바꿀 때 얼마가 적당한지, 법정 전환율(5.25%)과 시세 기준으로 계산해 드려요.</div>
+      </div>
+      <span class="card-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="./acquisition-tax/">
+      <span class="card-icon" aria-hidden="true">🧾</span>
+      <div class="card-body">
+        <div class="card-title">부동산 취득세 계산기</div>
+        <div class="card-desc">주택·상가·공장·창고·토지 취득세와 지방교육세·농어촌특별세를 2026년 기준으로 계산해 드려요.</div>
+      </div>
+      <span class="card-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="card" href="./brokerage-fee/">
+      <span class="card-icon" aria-hidden="true">🧮</span>
+      <div class="card-body">
+        <div class="card-title">경기도 중개수수료 계산기</div>
+        <div class="card-desc">경기도 조례·공인중개사법 시행규칙 기준으로 매매·전세·월세 중개보수를 계산해 드려요.</div>
+      </div>
+      <span class="card-arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <footer class="foot">
+    <div><strong>토박이부동산공인중개사사무소</strong></div>
+    <div>경기도 용인시 처인구 모현읍 문형동림로 53 · ☎ <a href="tel:031-765-0777">031-765-0777</a></div>
+    <p class="note">※ 각 계산기의 결과는 참고용 추정치이며, 실제 계약 조건·금융기관 약정·과세 기준에 따라 달라질 수 있습니다.</p>
+  </footer>
+
+</div>
+</body>
+</html>
