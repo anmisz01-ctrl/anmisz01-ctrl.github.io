@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>기억력 게임</title>
+  <meta name="description" content="잠깐 보고 기억해서 바구니에 담아 보세요! 4가지 테마 기억력 게임" />
+  <meta name="theme-color" content="#1d7a52" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" />
+  <!-- Open Graph: 카카오톡·블로그·리틀리 링크 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="기억력 게임" />
+  <meta property="og:description" content="잠깐 보고 기억해서 바구니에 담아 보세요! 4가지 테마 기억력 게임" />
+  <meta property="og:url" content="https://anmisz01-ctrl.github.io/memory-game/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="기억력 게임" />
+  <meta name="twitter:description" content="잠깐 보고 기억해서 바구니에 담아 보세요! 4가지 테마 기억력 게임" />
+  <style>
+    :root {
+      --bg: #faf6ed;
+      --bg-card: #ffffff;
+      --bg-soft: #f2ecde;
+      --ink: #1f2421;
+      --ink-sub: #666c68;
+      --line: #e4dcc9;
+      --accent: #1d7a52;
+      --accent-soft: #e6f4ed;
+      --accent-ink: #ffffff;
+      --warm: #df6a28;
+      --warm-soft: #fdf0e7;
+      --danger: #c93b3b;
+      --danger-soft: #fdeaea;
+      --shadow: 0 6px 20px rgba(31, 36, 33, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171816;
+        --bg-card: #222420;
+        --bg-soft: #2b2d28;
+        --ink: #f3f1ea;
+        --ink-sub: #a3a69e;
+        --line: #363932;
+        --accent: #32a873;
+        --accent-soft: rgba(50, 168, 115, 0.16);
+        --accent-ink: #0e1c14;
+        --warm: #f0884b;
+        --warm-soft: rgba(240, 136, 75, 0.16);
+        --danger: #ef6363;
+        --danger-soft: rgba(239, 99, 99, 0.16);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    /* 상단 헤더 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      border: 1px solid var(--line);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-sub);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* 요약 스탯 바 */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-sub);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.warm { color: var(--warm); }
+
+    /* 메인 카드 */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 테마 / 난이도 칩 */
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip-group.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .chip small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-sub);
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .chip.active small {
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* 버튼 */
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 18px;
+      padding: 15px 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 122, 82, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 게임 HUD */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hearts {
+      letter-spacing: 2px;
+      font-size: 15px;
+    }
+
+    /* 타이머 바 */
+    .timer-wrap {
+      margin-bottom: 14px;
+    }
+
+    .timer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .timer-sec {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--warm);
+      font-size: 15px;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    /* 암기 카드 그리드 */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .memo-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: popIn 0.25s ease both;
+    }
+
+    .memo-emoji {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .memo-word {
+      font-size: 16px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 선택 카드 그리드 */
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pick-card {
+      position: relative;
+      background: var(--bg-soft);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .pick-card:active {
+      transform: scale(0.95);
+    }
+
+    .pick-card .emoji {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+
+    .pick-card .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      word-break: keep-all;
+      line-height: 1.25;
+    }
+
+    .pick-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 3px 10px rgba(29, 122, 82, 0.18);
+    }
+
+    .pick-card.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* 채점 결과 상태 */
+    .pick-card.res-hit {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pick-card.res-miss {
+      border-color: var(--warm);
+      border-style: dashed;
+      background: var(--warm-soft);
+    }
+
+    .pick-card.res-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      opacity: 0.85;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .tag-hit { background: var(--accent); color: #fff; }
+    .tag-miss { background: var(--warm); color: #fff; }
+    .tag-wrong { background: var(--danger); color: #fff; }
+
+    /* 결과 배너 */
+    .result-banner {
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .result-banner.good {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+
+    .result-banner.warn {
+      background: var(--warm-soft);
+      border: 1px solid var(--warm);
+    }
+
+    .result-banner.over {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+    }
+
+    .result-banner h2 {
+      margin: 0 0 4px;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .result-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    .tip-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-sub);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🛒</div>
+        <div>
+          <h1>기억력 게임</h1>
+          <p>잠깐 보고 기억해서 바구니에 담아 보세요</p>
+        </div>
+      </div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="효과음 전환">🔊 소리 켜짐</button>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">최고 점수</div>
+        <div id="bestScoreEl" class="stat-value accent">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">최고 라운드</div>
+        <div id="bestRoundEl" class="stat-value warm">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">도전 횟수</div>
+        <div id="totalPlaysEl" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- 시작 화면 -->
+    <main id="startView" class="panel">
+      <div class="section-title">
+        <span>1. 어떤 단어로 해볼까요?</span>
+      </div>
+      <div id="themeGroup" class="chip-group">
+        <button class="chip active" data-theme="mart" type="button">
+          🛒 장보기 물건
+          <small>두부·대파·사과 등</small>
+        </button>
+        <button class="chip" data-theme="nature" type="button">
+          🌸 꽃·자연
+          <small>동백·소나무·별 등</small>
+        </button>
+        <button class="chip" data-theme="office" type="button">
+          🏠 생활·사무소
+          <small>열쇠·도장·계약서 등</small>
+        </button>
+        <button class="chip" data-theme="all" type="button">
+          🎲 전체 섞기
+          <small>모든 단어 랜덤</small>
+        </button>
+      </div>
+
+      <div class="section-title">
+        <span>2. 난이도 선택</span>
+      </div>
+      <div id="diffGroup" class="chip-group cols-3">
+        <button class="chip active" data-diff="easy" type="button">
+          🌱 쉬움
+          <small>3개부터 · 6초</small>
+        </button>
+        <button class="chip" data-diff="normal" type="button">
+          🌿 보통
+          <small>4개부터 · 5초</small>
+        </button>
+        <button class="chip" data-diff="hard" type="button">
+          🔥 도전
+          <small>5개부터 · 4초</small>
+        </button>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">게임 시작하기!</button>
+      <div class="tip-note">
+        라운드가 올라갈수록 외울 물건이 1개씩 늘어나요.<br/>
+        한 번에 다 맞히면 콤보 보너스 점수가 붙습니다!
+      </div>
+    </main>
+
+    <!-- 암기 화면 -->
+    <main id="memoView" class="panel hidden">
+      <div class="hud">
+        <span id="memoRoundPill" class="hud-pill">1라운드 · 3개 외우기</span>
+        <span id="memoHearts" class="hearts">❤️❤️❤️</span>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-head">
+          <span>👀 아래 물건들을 잘 기억해 두세요!</span>
+          <span id="timerSec" class="timer-sec">6.0초</span>
+        </div>
+        <div class="timer-track">
+          <div id="timerFill" class="timer-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div id="memoGrid" class="memo-grid"></div>
+
+      <button id="skipMemoBtn" class="primary-btn" type="button">다 외웠어요! 바로 고르기 →</button>
+    </main>
+
+    <!-- 고르기 화면 -->
+    <main id="pickView" class="panel hidden">
+      <div class="hud">
+        <span id="pickRoundPill" class="hud-pill">1라운드</span>
+        <span id="pickScorePill" class="hud-pill">점수 0점</span>
+        <span id="pickHearts" class="hearts">❤️❤️❤️</span>
+      </div>
+
+      <div class="section-title">
+        <span>방금 봤던 물건을 모두 골라주세요</span>
+        <span id="pickCountEl" style="font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 15px;">0 / 3</span>
+      </div>
+
+      <div id="pickGrid" class="pick-grid"></div>
+
+      <button id="submitPickBtn" class="primary-btn" type="button" disabled>바구니 확인하기</button>
+    </main>
+
+    <!-- 결과 화면 -->
+    <main id="resultView" class="panel hidden">
+      <div class="hud">
+        <span id="resRoundPill" class="hud-pill">1라운드 결과</span>
+        <span id="resScorePill" class="hud-pill">총 0점</span>
+        <span id="resHearts" class="hearts">❤️❤️❤️</span>
+      </div>
+
+      <div id="resultBanner" class="result-banner good">
+        <h2 id="resultTitle">완벽해요!</h2>
+        <p id="resultDesc">모두 정확하게 기억해 내셨어요.</p>
+      </div>
+
+      <div id="resultGrid" class="pick-grid"></div>
+
+      <button id="nextRoundBtn" class="primary-btn" type="button">다음 라운드 도전 →</button>
+      <button id="homeBtn" class="secondary-btn" type="button">처음 화면으로</button>
+    </main>
+  </div>
+
+  <script>
+    const WORD_POOLS = {
+      mart: [
+        { e: "🥛", w: "우유" }, { e: "🥚", w: "계란" }, { e: "🧈", w: "두부" }, { e: "🧅", w: "양파" },
+        { e: "🥬", w: "배추" }, { e: "🍏", w: "사과" }, { e: "🍌", w: "바나나" }, { e: "🍅", w: "토마토" },
+        { e: "🥕", w: "당근" }, { e: "🥔", w: "감자" }, { e: "🍠", w: "고구마" }, { e: "🧄", w: "마늘" },
+        { e: "🌶️", w: "고추" }, { e: "🥒", w: "오이" }, { e: "🍄", w: "버섯" }, { e: "🐟", w: "고등어" },
+        { e: "🥩", w: "삼겹살" }, { e: "🍗", w: "닭고기" }, { e: "🍚", w: "쌀" }, { e: "🍜", w: "라면" },
+        { e: "🍞", w: "식빵" }, { e: "🧀", w: "치즈" }, { e: "🍊", w: "귤" }, { e: "🍐", w: "배" },
+        { e: "🍓", w: "딸기" }, { e: "🍇", w: "포도" }, { e: "🧻", w: "휴지" }, { e: "🧼", w: "비누" },
+        { e: "🪥", w: "칫솔" }, { e: "🧴", w: "샴푸" }, { e: "☕", w: "커피" }, { e: "🍵", w: "녹차" },
+        { e: "🍯", w: "꿀" }, { e: "🧂", w: "소금" }, { e: "🫒", w: "올리브유" }, { e: "🥟", w: "만두" }
+      ],
+      nature: [
+        { e: "🌸", w: "벚꽃" }, { e: "🌻", w: "해바라기" }, { e: "🌹", w: "장미" }, { e: "🌷", w: "튤립" },
+        { e: "🌺", w: "무궁화" }, { e: "🌼", w: "국화" }, { e: "🪻", w: "라벤더" }, { e: "🪷", w: "연꽃" },
+        { e: "🌲", w: "소나무" }, { e: "🍁", w: "단풍잎" }, { e: "🍂", w: "은행잎" }, { e: "🎋", w: "대나무" },
+        { e: "🍀", w: "네잎클로버" }, { e: "🌵", w: "선인장" }, { e: "🌾", w: "갈대" }, { e: "🌿", w: "민트" },
+        { e: "☀️", w: "햇살" }, { e: "🌙", w: "초승달" }, { e: "⭐", w: "별빛" }, { e: "☁️", w: "구름" },
+        { e: "🌈", w: "무지개" }, { e: "❄️", w: "눈꽃" }, { e: "💧", w: "이슬" }, { e: "🌊", w: "파도" },
+        { e: "⛰️", w: "산봉우리" }, { e: "🦋", w: "나비" }, { e: "🐝", w: "꿀벌" }, { e: "🐦", w: "참새" }
+      ],
+      office: [
+        { e: "🔑", w: "열쇠" }, { e: "📄", w: "계약서" }, { e: "📏", w: "줄자" }, { e: "🖊️", w: "볼펜" },
+        { e: "Stamp" === "x" ? "🏷️" : "🟥", w: "도장" }, { e: "📱", w: "휴대폰" }, { e: "💻", w: "노트북" }, { e: "🖨️", w: "프린터" },
+        { e: "📋", w: "메모판" }, { e: "📁", w: "서류철" }, { e: "📅", w: "달력" }, { e: "⏰", w: "시계" },
+        { e: "☂️", w: "우산" }, { e: "👓", w: "안경" }, { e: "👛", w: "지갑" }, { e: "🪪", w: "명함" },
+        { e: "🗺️", w: "지도" }, { e: "🧭", w: "나침반" }, { e: "🔦", w: "손전등" }, { e: "🔋", w: "건전지" },
+        { e: "🪑", w: "의자" }, { e: "🛋️", w: "소파" }, { e: "💡", w: "전구" }, { e: "🧯", w: "소화기" },
+        { e: "📦", w: "택배상자" }, { e: "✂️", w: "가위" }, { e: "📎", w: "클립" }, { e: "🔒", w: "자물쇠" }
+      ]
+    };
+
+    const DIFF_CFG = {
+      easy:   { baseCount: 3, maxCount: 8,  memoSec: 6.0, distractorExtra: 3 },
+      normal: { baseCount: 4, maxCount: 10, memoSec: 5.0, distractorExtra: 5 },
+      hard:   { baseCount: 5, maxCount: 12, memoSec: 4.0, distractorExtra: 7 }
+    };
+
+    const LS_KEYS = {
+      bestScore: "memory_best_score",
+      bestRound: "memory_best_round",
+      totalPlays: "memory_total_plays",
+      soundOn: "memory_sound_on"
+    };
+
+    let state = {
+      theme: "mart",
+      diff: "easy",
+      soundOn: localStorage.getItem(LS_KEYS.soundOn) !== "false",
+      round: 1,
+      score: 0,
+      combo: 0,
+      hearts: 3,
+      targets: [],
+      choices: [],
+      selectedIdx: new Set(),
+      timerId: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadStats() {
+      $("bestScoreEl").textContent = Number(localStorage.getItem(LS_KEYS.bestScore) || 0).toLocaleString();
+      $("bestRoundEl").textContent = Number(localStorage.getItem(LS_KEYS.bestRound) || 0);
+      $("totalPlaysEl").textContent = Number(localStorage.getItem(LS_KEYS.totalPlays) || 0);
+      updateSoundBtn();
+    }
+
+    function updateSoundBtn() {
+      $("soundBtn").textContent = state.soundOn ? "🔊 소리 켜짐" : "🔇 소리 꺼짐";
+    }
+
+    function playTone(freq, dur = 0.08, type = "sine", delay = 0) {
+      if (!state.soundOn) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        if (!playTone.ctx) playTone.ctx = new AudioCtx();
+        const ctx = playTone.ctx;
+        if (ctx.state === "suspended") ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+
+    function playSfx(kind) {
+      if (kind === "tap") playTone(520, 0.05, "triangle");
+      else if (kind === "win") {
+        playTone(523, 0.09, "sine", 0);
+        playTone(659, 0.09, "sine", 0.08);
+        playTone(784, 0.16, "sine", 0.16);
+      } else if (kind === "miss") {
+        playTone(300, 0.12, "sawtooth", 0);
+        playTone(230, 0.16, "sawtooth", 0.11);
+      }
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getPool() {
+      if (state.theme === "all") {
+        return [...WORD_POOLS.mart, ...WORD_POOLS.nature, ...WORD_POOLS.office];
+      }
+      return WORD_POOLS[state.theme];
+    }
+
+    function showView(name) {
+      ["startView", "memoView", "pickView", "resultView"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== name);
+      });
+    }
+
+    function heartsStr() {
+      return "❤️".repeat(state.hearts) + "🤍".repeat(Math.max(0, 3 - state.hearts));
+    }
+
+    function startNewGame() {
+      state.round = 1;
+      state.score = 0;
+      state.combo = 0;
+      state.hearts = 3;
+      const plays = Number(localStorage.getItem(LS_KEYS.totalPlays) || 0) + 1;
+      localStorage.setItem(LS_KEYS.totalPlays, String(plays));
+      loadStats();
+      startRound();
+    }
+
+    function startRound() {
+      clearInterval(state.timerId);
+      const cfg = DIFF_CFG[state.diff];
+      const targetCount = Math.min(cfg.maxCount, cfg.baseCount + (state.round - 1));
+      const pool = shuffle(getPool());
+      state.targets = pool.slice(0, targetCount);
+      const distractors = pool.slice(targetCount, targetCount + cfg.distractorExtra + Math.min(3, Math.floor(state.round / 2)));
+      state.choices = shuffle([...state.targets, ...distractors]);
+      state.selectedIdx = new Set();
+
+      $("memoRoundPill").textContent = `${state.round}라운드 · ${targetCount}개 외우기`;
+      $("memoHearts").textContent = heartsStr();
+
+      const memoGrid = $("memoGrid");
+      memoGrid.innerHTML = "";
+      state.targets.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "memo-card";
+        div.style.animationDelay = `${i * 0.04}s`;
+        div.innerHTML = `<span class="memo-emoji">${item.e}</span><span class="memo-word">${item.w}</span>`;
+        memoGrid.appendChild(div);
+      });
+
+      showView("memoView");
+
+      // 시간 계산 (개수가 늘어나면 약간 여유)
+      const totalSec = cfg.memoSec + Math.max(0, targetCount - cfg.baseCount) * 0.6;
+      const startAt = performance.now();
+      const totalMs = totalSec * 1000;
+      $("timerSec").textContent = `${totalSec.toFixed(1)}초`;
+      $("timerFill").style.width = "100%";
+
+      state.timerId = setInterval(() => {
+        const elapsed = performance.now() - startAt;
+        const left = Math.max(0, totalMs - elapsed);
+        const pct = (left / totalMs) * 100;
+        $("timerSec").textContent = `${(left / 1000).toFixed(1)}초`;
+        $("timerFill").style.width = `${pct}%`;
+        if (left <= 0) {
+          clearInterval(state.timerId);
+          enterPickPhase();
+        }
+      }, 60);
+    }
+
+    function enterPickPhase() {
+      clearInterval(state.timerId);
+      playSfx("tap");
+      $("pickRoundPill").textContent = `${state.round}라운드`;
+      $("pickScorePill").textContent = `점수 ${state.score.toLocaleString()}점`;
+      $("pickHearts").textContent = heartsStr();
+
+      const targetLen = state.targets.length;
+      const pickGrid = $("pickGrid");
+      pickGrid.innerHTML = "";
+
+      state.choices.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pick-card";
+        btn.innerHTML = `<span class="emoji">${item.e}</span><span class="label">${item.w}</span>`;
+        btn.addEventListener("click", () => {
+          playSfx("tap");
+          if (state.selectedIdx.has(idx)) {
+            state.selectedIdx.delete(idx);
+            btn.classList.remove("selected");
+          } else {
+            if (state.selectedIdx.size >= targetLen) return;
+            state.selectedIdx.add(idx);
+            btn.classList.add("selected");
+          }
+          $("pickCountEl").textContent = `${state.selectedIdx.size} / ${targetLen}`;
+          $("submitPickBtn").disabled = state.selectedIdx.size !== targetLen;
+        });
+        pickGrid.appendChild(btn);
+      });
+
+      $("pickCountEl").textContent = `0 / ${targetLen}`;
+      $("submitPickBtn").disabled = true;
+      showView("pickView");
+    }
+
+    function gradeRound() {
+      const targetWords = new Set(state.targets.map((t) => t.w));
+      let hits = 0;
+      let wrongs = 0;
+
+      const resGrid = $("resultGrid");
+      resGrid.innerHTML = "";
+
+      state.choices.forEach((item, idx) => {
+        const isTarget = targetWords.has(item.w);
+        const isPicked = state.selectedIdx.has(idx);
+
+        if (!isTarget && !isPicked) return; // 안 뽑은 오답은 깔끔하게 생략
+
+        const card = document.createElement("div");
+        let cls = "pick-card ";
+        let tag = "";
+        if (isTarget && isPicked) {
+          hits++;
+          cls += "res-hit";
+          tag = `<span class="badge-tag tag-hit">정답</span>`;
+        } else if (isTarget && !isPicked) {
+          cls += "res-miss";
+          tag = `<span class="badge-tag tag-miss">놓침</span>`;
+        } else {
+          wrongs++;
+          cls += "res-wrong";
+          tag = `<span class="badge-tag tag-wrong">함정</span>`;
+        }
+        card.className = cls;
+        card.innerHTML = `<span class="emoji">${item.e}</span><span class="label">${item.w}</span>${tag}`;
+        resGrid.appendChild(card);
+      });
+
+      const perfect = hits === state.targets.length && wrongs === 0;
+      const banner = $("resultBanner");
+      banner.className = "result-banner";
+
+      if (perfect) {
+        state.combo++;
+        const gained = state.targets.length * 100 + (state.combo - 1) * 50;
+        state.score += gained;
+        banner.classList.add("good");
+        $("resultTitle").textContent = state.combo >= 2 ? `🔥 ${state.combo}연속 퍼펙트!` : "🎉 완벽해요!";
+        $("resultDesc").textContent = `${state.targets.length}개 모두 맞혀서 +${gained.toLocaleString()}점 얻었어요.`;
+        playSfx("win");
+      } else {
+        state.combo = 0;
+        state.hearts = Math.max(0, state.hearts - 1);
+        const gained = hits * 30;
+        state.score += gained;
+        playSfx("miss");
+        if (state.hearts === 0) {
+          banner.classList.add("over");
+          $("resultTitle").textContent = "게임 종료! 수고하셨어요";
+          $("resultDesc").textContent = `${state.round}라운드까지 도전해 총 ${state.score.toLocaleString()}점을 기록했어요.`;
+        } else {
+          banner.classList.add("warn");
+          $("resultTitle").textContent = `아쉬워요! (${hits}/${state.targets.length}개 정답)`;
+          $("resultDesc").textContent = `기회 1개가 줄었지만 ${gained}점을 얻었어요. 다시 도전해 봐요!`;
+        }
+      }
+
+      // 최고 기록 갱신
+      const prevBestScore = Number(localStorage.getItem(LS_KEYS.bestScore) || 0);
+      if (state.score > prevBestScore) {
+        localStorage.setItem(LS_KEYS.bestScore, String(state.score));
+      }
+      const prevBestRound = Number(localStorage.getItem(LS_KEYS.bestRound) || 0);
+      if (state.round > prevBestRound) {
+        localStorage.setItem(LS_KEYS.bestRound, String(state.round));
+      }
+      loadStats();
+
+      $("resRoundPill").textContent = `${state.round}라운드 결과`;
+      $("resScorePill").textContent = `총 ${state.score.toLocaleString()}점`;
+      $("resHearts").textContent = heartsStr();
+
+      const nextBtn = $("nextRoundBtn");
+      if (state.hearts === 0) {
+        nextBtn.textContent = "새 게임 다시 시작하기";
+        nextBtn.onclick = startNewGame;
+      } else {
+        nextBtn.textContent = perfect ? `다음 ${state.round + 1}라운드 도전 →` : `다시 ${state.round}라운드 도전 →`;
+        nextBtn.onclick = () => {
+          if (perfect) state.round++;
+          startRound();
+        };
+      }
+
+      showView("resultView");
+    }
+
+    // 이벤트 바인딩
+    $("themeGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      playSfx("tap");
+      $("themeGroup").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      state.theme = btn.dataset.theme;
+    });
+
+    $("diffGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      playSfx("tap");
+      $("diffGroup").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      state.diff = btn.dataset.diff;
+    });
+
+    $("soundBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      localStorage.setItem(LS_KEYS.soundOn, String(state.soundOn));
+      updateSoundBtn();
+      if (state.soundOn) playSfx("tap");
+    });
+
+    $("startBtn").addEventListener("click", () => {
+      playSfx("tap");
+      startNewGame();
+    });
+
+    $("skipMemoBtn").addEventListener("click", enterPickPhase);
+    $("submitPickBtn").addEventListener("click", gradeRound);
+    $("homeBtn").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      playSfx("tap");
+      showView("startView");
+    });
+
+    loadStats();
+  </script>
+</body>
+</html>
