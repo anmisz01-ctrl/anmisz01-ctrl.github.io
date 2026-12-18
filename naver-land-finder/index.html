@@ -973,7 +973,7 @@ document.getElementById("btnSavePreset").onclick = () => {
   showToast("조건을 저장했어요!");
 };
 
-// 일반 웹사이트용: 피클 앱의 prompt: 버튼 대신 현재 조건을 복사하는 기능
+// 현재 검색 조건을 클립보드로 복사하는 기능
 function buildCopyText() {
   const d = describeState(state);
   return [
