@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="night">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>크리스마스 깜짝 선물이 도착했어요</title>
+<meta name="description" content="꼭대기 황금 별을 눌러 따뜻한 축하 메시지와 2027 행운 선물을 열어보세요!" />
+<meta name="theme-color" content="#061a1f" id="metaTheme" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+<!-- Open Graph: 카카오톡·블로그 미리보기 -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:site_name" content="크리스마스 깜짝 선물" />
+<meta property="og:title" content="🎄 크리스마스 깜짝 선물이 도착했어요" />
+<meta property="og:description" content="꼭대기 황금 별을 눌러 따뜻한 축하 메시지와 2027 행운 선물을 열어보세요!" />
+<meta property="og:url" content="https://anmisz01-ctrl.github.io/christmas-card/" />
+<meta property="og:image" content="https://anmisz01-ctrl.github.io/christmas-card/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="🎄 크리스마스 깜짝 선물이 도착했어요" />
+<meta name="twitter:description" content="꼭대기 황금 별을 눌러 따뜻한 축하 메시지와 2027 행운 선물을 열어보세요!" />
+<meta name="twitter:image" content="https://anmisz01-ctrl.github.io/christmas-card/og-image.png" />
+<style>
+/* ─────────────────────────────────────────────────────────────
+   오늘의 카드 — 이 페이지가 될 수 있었던 셋 (재질과 색이 서로 다르게)
+   1) 눈 내리는 겨울 숲속 에메랄드-미드나잇 밤 풍경  (짙은 소나무 초록 + 미드나잇 하늘 + 황금빛)
+   2) 진열장의 샴페인 골드 크리스마스 쇼윈도          (화이트·샴페인·연금색)
+   3) 벽난로 앞 크리스마스 와인 한 잔                (버건디·앰버·촛불빛)
+   고른 것: 1번 — '크리스마스 깜짝 선물'이 도착한 밤 풍경이 화면 전체가 되어야 한다.
+   바탕은 짙은 겨울 숲 초록과 미드나잇 하늘, 그 한가운데 황금 별이 얹힌 소나무 한 그루가 서고,
+   인사말·편지 카드·선물상자·풍등이 모두 그 장면 위에 차례로 놓인다.
+   같은 장면을 '눈꽃 골드(샴페인)'와 '벽난로 와인(버건디)' 두 분위기로 바꿀 수 있다.
+   ───────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+[hidden]{display:none !important;}
+html[data-theme="night"]{background:#06161c;}
+html[data-theme="gold"]{background:#f5e9cf;}
+html[data-theme="wine"]{background:#1e060c;}
+:root{
+  --font-display:"Hahmlet","Nanum Myeongjo",Georgia,"Apple SD Gothic Neo","Malgun Gothic",serif;
+  --font-ui:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-hand:"Gaegu","Nanum Pen","Apple SD Gothic Neo","Malgun Gothic",cursive;
+  --font-round:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html[data-theme="night"]{
+  --ink:#fff8ea; --ink-soft:rgba(255,248,234,.86); --ink-dim:rgba(255,248,234,.72);
+  --gold-ink:#ffdf9a; --gold-deep:#d99a33;
+  --glass:rgba(9,34,32,.46); --glass-brd:rgba(255,220,150,.30);
+  --chip-bg:rgba(255,255,255,.10);
+  --hint:#ffe3a1;
+  --forest-far:#0b2c2a; --forest-near:#05181b;
+  --vignette:rgba(0,0,0,.40);
+  --tree-label:#ffe9b8;
+}
+html[data-theme="gold"]{
+  --ink:#2c2213; --ink-soft:#3f3220; --ink-dim:#5d4a2c;
+  --gold-ink:#8a5a12; --gold-deep:#b07c22;
+  --glass:rgba(255,251,240,.66); --glass-brd:rgba(150,108,40,.36);
+  --chip-bg:rgba(255,255,255,.55);
+  --hint:#7a4a0a;
+  --forest-far:#e7d7b4; --forest-near:#cfb98c;
+  --vignette:rgba(120,90,40,.20);
+  --tree-label:#5b3d10;
+}
+html[data-theme="wine"]{
+  --ink:#fff1e2; --ink-soft:rgba(255,241,226,.86); --ink-dim:rgba(255,241,226,.72);
+  --gold-ink:#ffd28a; --gold-deep:#e09a4a;
+  --glass:rgba(52,12,20,.5); --glass-brd:rgba(255,190,130,.34);
+  --chip-bg:rgba(255,255,255,.10);
+  --hint:#ffcf9a;
+  --forest-far:#3a0d15; --forest-near:#1e060b;
+  --vignette:rgba(0,0,0,.42);
+  --tree-label:#ffe0b4;
+}
+
+body{
+  font-family:var(--font-ui);
+  color:var(--ink);
+  min-height:100dvh;
+  overflow-x:hidden;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+button:focus-visible, .gift:focus-visible, #starBtn:focus-visible, .url-box:focus-visible, .kakao-box:focus-visible{
+  outline:2px solid var(--gold-ink);
+  outline-offset:3px;
+}
+.app{position:relative; min-height:100dvh; overflow-x:hidden;}
+
+/* ── 배경 3분위기 ── */
+.bg{position:fixed; inset:0; opacity:0; transition:opacity .9s ease; z-index:0; pointer-events:none;}
+.bg-night{background:
+  radial-gradient(1050px 540px at 50% -6%, rgba(255,214,120,.22), transparent 62%),
+  radial-gradient(720px 520px at 90% 30%, rgba(30,124,102,.38), transparent 65%),
+  radial-gradient(720px 520px at 6% 44%, rgba(18,84,96,.40), transparent 65%),
+  linear-gradient(180deg,#03121b 0%,#072530 32%,#0a3430 60%,#061a1d 100%);}
+.bg-gold{background:
+  radial-gradient(900px 540px at 50% -8%, rgba(255,249,232,.95), transparent 62%),
+  radial-gradient(720px 520px at 88% 30%, rgba(232,200,132,.55), transparent 66%),
+  radial-gradient(720px 520px at 6% 44%, rgba(246,224,170,.5), transparent 66%),
+  linear-gradient(180deg,#fcf7ec 0%,#f6ebd3 44%,#eddbb4 76%,#e0c692 100%);}
+.bg-wine{background:
+  radial-gradient(900px 500px at 50% -6%, rgba(255,170,90,.24), transparent 62%),
+  radial-gradient(720px 520px at 88% 32%, rgba(160,34,44,.5), transparent 66%),
+  radial-gradient(720px 520px at 6% 44%, rgba(100,18,30,.45), transparent 66%),
+  linear-gradient(180deg,#15040a 0%,#340b15 40%,#4d121d 72%,#1e060c 100%);}
+html[data-theme="night"] .bg-night{opacity:1;}
+html[data-theme="gold"] .bg-gold{opacity:1;}
+html[data-theme="wine"] .bg-wine{opacity:1;}
+
+/* ── 겨울 숲 실루엣·비네트·캔버스 ── */
+.forest{position:fixed; left:0; right:0; bottom:-2px; width:100%; height:clamp(240px,44vh,420px); z-index:1; pointer-events:none; display:block;}
+.forest-far{fill:var(--forest-far);}
+.forest-near{fill:var(--forest-near);}
+.vignette{position:fixed; inset:0; z-index:2; pointer-events:none;
+  background:radial-gradient(115% 78% at 50% 36%, transparent 52%, var(--vignette) 100%);}
+#snow{position:fixed; inset:0; width:100%; height:100%; z-index:3; pointer-events:none;}
+#fx{position:fixed; inset:0; width:100%; height:100%; z-index:55; pointer-events:none;}
+
+/* ── 상단 바 ── */
+.topbar{position:fixed; top:calc(env(safe-area-inset-top, 0px) + 10px); left:12px; right:12px;
+  display:flex; justify-content:space-between; align-items:center; z-index:30; pointer-events:none;}
+.topbar > *{pointer-events:auto;}
+.theme-pill{display:flex; align-items:center; padding:2px 10px 2px 4px; border-radius:999px;
+  background:var(--glass); border:1.5px solid var(--glass-brd);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+.theme-name{font-size:12.5px; font-weight:800; color:var(--ink); margin-left:4px; letter-spacing:-.01em; white-space:nowrap;}
+.sw{width:44px; height:44px; border:0; padding:0; background:transparent; display:grid; place-items:center; cursor:pointer; border-radius:50%;}
+.sw i{display:block; width:22px; height:22px; border-radius:50%; transition:transform .2s ease, box-shadow .2s ease;
+  box-shadow:0 1px 4px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.35);}
+.sw-night i{background:linear-gradient(145deg,#0f4b44,#08222e 55%,#145a45);}
+.sw-gold i{background:linear-gradient(145deg,#fffaf0,#f1dcb0 55%,#d5b169);}
+.sw-wine i{background:linear-gradient(145deg,#7c2030,#3d0b15 60%,#a53b2c);}
+.sw[aria-pressed="true"] i{transform:scale(1.22); box-shadow:0 0 0 2px var(--gold-ink), 0 0 12px rgba(255,210,120,.65);}
+.round-btn{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--glass-brd); background:var(--glass);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0;}
+.round-btn .slash{display:none;}
+.round-btn.muted .wave{display:none;}
+.round-btn.muted .slash{display:block;}
+.round-btn.muted{color:var(--ink-dim);}
+
+/* ── 무대 ── */
+.stage{position:relative; z-index:10; max-width:480px; margin:0 auto;
+  padding:calc(env(safe-area-inset-top, 0px) + 72px) 16px calc(env(safe-area-inset-bottom, 0px) + 30px);
+  display:flex; flex-direction:column; align-items:center; min-height:100dvh;}
+.hero{display:flex; flex-direction:column; align-items:center; text-align:center; width:100%;}
+.hero-title{margin:0 0 12px; font-family:var(--font-display); font-weight:800;
+  font-size:clamp(25px, 6.9vw, 34px); line-height:1.3; letter-spacing:-.01em; color:var(--ink);
+  text-shadow:0 2px 22px rgba(255,206,120,.25); text-wrap:balance; word-break:keep-all;}
+.hero-title .accent{color:var(--gold-ink);}
+html[data-theme="gold"] .hero-title{text-shadow:none;}
+.from-pill, .to-pill{display:inline-flex; align-items:center; gap:4px; margin:0 0 6px; padding:6px 14px;
+  border-radius:999px; background:var(--glass); border:1px solid var(--glass-brd);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  font-size:13.5px; font-weight:600; color:var(--ink-soft); line-height:1.3;}
+.from-pill b, .to-pill b{color:var(--gold-ink); font-weight:800;}
+.hint{margin:10px 0 0; font-family:var(--font-round); font-size:15.5px; color:var(--hint);
+  letter-spacing:.01em; display:inline-flex; align-items:center; gap:7px;
+  text-shadow:0 1px 12px rgba(255,190,80,.25); animation:hintGlow 2.4s ease-in-out infinite;}
+html[data-theme="gold"] .hint{text-shadow:none;}
+@keyframes hintGlow{0%,100%{opacity:.74}50%{opacity:1}}
+.hint-spark{font-size:12px; animation:sparkle 1.9s ease-in-out infinite;}
+.hint-spark:last-child{animation-delay:-.95s;}
+
+.tree-wrap{width:min(100%, 400px); margin:0 auto; position:relative;}
+#tree{display:block; width:100%; height:auto; overflow:visible;
+  -webkit-user-select:none; user-select:none; touch-action:manipulation;
+  filter:drop-shadow(0 16px 26px rgba(0,0,0,.38));}
+html[data-theme="gold"] #tree{filter:drop-shadow(0 16px 26px rgba(110,80,30,.25));}
+
+/* 트리 내부 요소 */
+.tree-aura{opacity:.5; transition:opacity 1s ease;}
+.app.lit .tree-aura{opacity:1;}
+.boughs path{stroke:rgba(5,28,20,.5); stroke-width:1.2; stroke-linejoin:round;}
+.frost circle{pointer-events:none;}
+.garland{fill:none; stroke:#f3cd76; stroke-width:1.3; stroke-opacity:.55; stroke-dasharray:2 3.6;}
+.bulb-halo{opacity:.42; animation:twinkle 2.8s ease-in-out infinite alternate; animation-delay:var(--d, 0s);
+  transform-box:fill-box; transform-origin:center;}
+@keyframes twinkle{from{opacity:.2} to{opacity:.78}}
+@keyframes twinkleLit{from{opacity:.6} to{opacity:1}}
+.bulb-core{fill:#ffe6a1; transition:fill .6s ease;}
+.app.lit .bulb-halo{animation-name:twinkleLit; opacity:.85;}
+.app.lit .bulb-core{fill:#fffbe6;}
+.orn.glint ellipse{animation:ornGlint 3.6s ease-in-out infinite;}
+.orn.glint:nth-child(3n) ellipse{animation-delay:-1.2s;}
+.orn.glint:nth-child(4n) ellipse{animation-delay:-2.3s;}
+@keyframes ornGlint{0%,100%{opacity:.45}50%{opacity:1}}
+
+#starBtn{cursor:pointer; outline:none;}
+.star-pulse{transform-box:view-box; transform-origin:210px 44px; animation:starPulse 1.9s ease-in-out infinite;}
+@keyframes starPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.11)}}
+.star-halo{transform-box:view-box; transform-origin:210px 44px; animation:haloPulse 1.9s ease-in-out infinite;}
+@keyframes haloPulse{0%,100%{transform:scale(.86); opacity:.72}50%{transform:scale(1.12); opacity:1}}
+.app.lit .star-pulse{animation:starLit 3.2s ease-in-out infinite;}
+@keyframes starLit{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.app.lit .star-halo{animation:haloLit 3.2s ease-in-out infinite;}
+@keyframes haloLit{0%,100%{transform:scale(1); opacity:.85}50%{transform:scale(1.08); opacity:1}}
+.spark{transform-box:fill-box; transform-origin:center; animation:sparkle 2.6s ease-in-out infinite;}
+.sp2{animation-delay:-.8s;} .sp3{animation-delay:-1.5s;} .sp4{animation-delay:-2s;}
+@keyframes sparkle{0%,100%{opacity:.25; transform:scale(.7) rotate(0deg)}50%{opacity:.95; transform:scale(1.15) rotate(18deg)}}
+
+.gift{cursor:pointer; outline:none;}
+.gift .gift-lid{transition:transform .45s cubic-bezier(.2,1.4,.4,1); transform-box:fill-box; transform-origin:50% 100%;}
+.gift:hover .gift-lid{transform:translateY(-3px) rotate(-1.5deg);}
+.gift:active .gift-hit{fill:rgba(255,235,170,.14);}
+.gift.shake{transform-box:fill-box; transform-origin:50% 100%; animation:giftShake .55s ease;}
+@keyframes giftShake{0%{transform:rotate(0)}18%{transform:rotate(-4.5deg) translateY(-2px)}36%{transform:rotate(4deg)}
+  54%{transform:rotate(-2.6deg)}72%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}
+.app.lit .gift-hit{animation:giftHint 2.8s ease-in-out infinite;}
+.gift[data-gift="lamp"] .gift-hit{animation-delay:-.9s;}
+.gift[data-gift="music"] .gift-hit{animation-delay:-1.8s;}
+@keyframes giftHint{0%,100%{fill:rgba(255,235,170,0)}50%{fill:rgba(255,235,170,.12)}}
+.gift.playing .gift-hit{fill:rgba(255,225,140,.10); animation:none;}
+.gift-label{font-family:var(--font-round); font-size:12px; fill:var(--tree-label); letter-spacing:.02em; pointer-events:none;}
+
+/* ── 펼쳐지는 편지 카드 ── */
+.card{width:100%; max-width:420px; margin:0 auto; display:grid; grid-template-rows:0fr; opacity:0;
+  transform:translateY(-6px); pointer-events:none;
+  transition:grid-template-rows .75s cubic-bezier(.2,.8,.2,1), opacity .55s ease, transform .6s ease, margin-top .6s ease;}
+.card.open{grid-template-rows:1fr; opacity:1; transform:none; margin-top:16px; pointer-events:auto;}
+.card-clip{min-height:0; overflow:hidden;}
+.card-body{position:relative; padding:26px 20px 22px; text-align:center; border-radius:20px;
+  background:radial-gradient(120% 100% at 15% 0%, #fffefa 0%, #fdf5e3 55%, #f7e9cb 100%);
+  border:1px solid #dcb661; color:#173a2c;
+  box-shadow:0 18px 44px rgba(0,0,0,.38), inset 0 0 0 4px #fffaf0, inset 0 0 0 5.5px rgba(206,163,84,.55);
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+.card:not(.open) .card-body{transform:translateY(-8px) scale(.98);}
+.corner{position:absolute; color:#c8952f; font-size:14px; opacity:.85;}
+.corner.c1{top:12px; left:15px;}
+.corner.c2{bottom:12px; right:15px;}
+.card-to{margin:0 0 4px; font-family:var(--font-hand); font-size:22px; font-weight:700; color:#8a5a1a; line-height:1.25;}
+.card-divider{display:flex; align-items:center; justify-content:center; gap:9px; margin:2px 0 6px;}
+.card-divider span{display:block; width:46px; height:1px; background:linear-gradient(90deg, transparent, #c8952f);}
+.card-divider span:last-child{background:linear-gradient(90deg, #c8952f, transparent);}
+.card-divider i{font-style:normal; color:#b8842a; font-size:13px;}
+.card-title{margin:4px 0 12px; font-family:var(--font-display); font-weight:800;
+  font-size:clamp(28px, 7.6vw, 35px); line-height:1.2; letter-spacing:.005em; color:#143b2c;}
+.card-msg{margin:0 auto 18px; max-width:31ch; font-size:17.5px; line-height:1.7; font-weight:500;
+  color:#204636; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere;}
+.card-sign{margin:0; font-family:var(--font-hand); font-size:23px; color:#173a2c; line-height:1.3;}
+.sign-name{font-weight:700; color:#8a3a12;}
+
+/* ── 선물 패널 ── */
+.gift-panel{width:100%; max-width:420px; margin-top:14px; border-radius:20px; padding:16px 15px 16px;
+  background:var(--glass); border:1.5px solid var(--glass-brd); color:var(--ink);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 16px 40px rgba(0,0,0,.32);
+  animation:panelIn .45s cubic-bezier(.2,.85,.25,1);}
+@keyframes panelIn{from{opacity:0; transform:translateY(14px) scale(.97)}to{opacity:1; transform:none}}
+.panel-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+.panel-title{margin:0; font-family:var(--font-round); font-weight:400; font-size:20px; color:var(--ink);
+  display:flex; align-items:center; gap:7px; letter-spacing:.01em;}
+.panel-close{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--glass-brd);
+  background:var(--chip-bg); color:var(--ink); font-size:17px; cursor:pointer; display:grid; place-items:center; padding:0;}
+.panel-desc{margin:0 0 12px; font-size:14.5px; line-height:1.6; color:var(--ink-dim); word-break:keep-all;}
+
+.fortune-card{position:relative; border-radius:18px; padding:22px 16px 20px; text-align:center; color:#173a2c;
+  background:radial-gradient(120% 100% at 20% 0%, #fffdf8 0%, #fcf2dd 60%, #f6e6c4 100%);
+  border:1.5px solid #d6ae5c;
+  box-shadow:inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgba(206,163,84,.5), 0 10px 24px rgba(0,0,0,.22);}
+.fortune-card.deal{animation:fortuneDeal .5s cubic-bezier(.2,.85,.25,1);}
+@keyframes fortuneDeal{0%{opacity:0; transform:translateY(10px) rotate(-1.5deg) scale(.96)}100%{opacity:1; transform:none}}
+.fortune-seal{position:absolute; top:12px; right:12px; width:46px; height:46px; border-radius:50%;
+  display:grid; place-items:center; text-align:center; line-height:1.05;
+  background:radial-gradient(circle at 35% 30%, #e2475b, #8e1024); color:#ffe9b8;
+  font-family:var(--font-round); font-size:12.5px;
+  box-shadow:0 3px 8px rgba(0,0,0,.3), inset 0 0 0 2px rgba(255,220,150,.55); transform:rotate(8deg);}
+.fortune-ico{font-size:48px; line-height:1; margin:4px 0 8px;}
+.fortune-kicker{margin:0 0 4px; font-size:12.5px; font-weight:800; letter-spacing:.08em; color:#96701f;}
+.fortune-title{margin:0 0 8px; font-family:var(--font-display); font-weight:800; font-size:25px; color:#143b2c;}
+.fortune-text{margin:0; font-size:16px; line-height:1.68; color:#2b4a3c; word-break:keep-all;}
+.fortune-actions{margin-top:14px;}
+.fortune-actions .btn{width:100%;}
+
+.wish-row{display:flex; gap:8px; margin-bottom:10px;}
+.wish-input{flex:1; min-width:0; height:48px; border-radius:12px; border:1.5px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.93); color:#1d2e25; font-size:16px; padding:0 12px; font-family:var(--font-ui); outline:none;}
+.wish-input::placeholder{color:#8c7c66;}
+.wish-input:focus{border-color:#c2922f; box-shadow:0 0 0 3px rgba(226,178,80,.28);}
+.chip-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;}
+.chip{min-height:44px; padding:0 13px; border-radius:999px; border:1.5px solid var(--glass-brd);
+  background:var(--chip-bg); color:var(--ink); font-size:13.5px; font-weight:700; cursor:pointer;}
+.chip:active{transform:scale(.97);}
+.launch-btn{width:100%;}
+
+.carol-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
+.carol-btn{min-height:62px; border-radius:14px; border:1.5px solid var(--glass-brd); background:var(--chip-bg);
+  color:var(--ink); font-weight:800; font-size:14px; cursor:pointer; padding:6px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; line-height:1.2;}
+.carol-ico{font-size:19px;}
+.carol-btn.is-active{background:linear-gradient(180deg,#ffdc82 0%,#f4b644 100%); color:#3d2606; border-color:transparent;
+  box-shadow:0 6px 16px rgba(180,120,20,.35);}
+.carol-status{margin:12px 0 0; font-size:14px; font-weight:700; color:var(--ink-soft); text-align:center; word-break:keep-all;}
+
+/* ── 보내기 버튼·꼬리말 ── */
+.actions{margin-top:18px; width:100%; display:flex; justify-content:center;}
+.send-btn{width:100%; max-width:420px; min-height:54px; font-size:17px; border-radius:18px;}
+.foot{margin:18px 0 0; font-size:12.5px; color:var(--ink-dim); text-align:center; line-height:1.5;}
+
+/* ── 버튼 공통 ── */
+.btn{appearance:none; -webkit-appearance:none; border:0; font-family:var(--font-ui); font-weight:800; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 16px;
+  border-radius:14px; font-size:16px; line-height:1.2;
+  transition:transform .12s ease, filter .15s ease, box-shadow .2s ease;}
+.btn:active{transform:translateY(1px) scale(.99);}
+.btn.primary{background:linear-gradient(180deg,#ffdc82 0%,#f4b644 100%); color:#3d2606;
+  box-shadow:0 8px 20px rgba(180,120,20,.38), inset 0 1px 0 rgba(255,255,255,.55);}
+.btn.soft{background:#fff; color:#3a2c14; border:1.5px solid #d9c39a;}
+.btn.ghost{background:transparent; color:#8a5a12; border:1.5px dashed #d2b57c; width:100%; margin-top:8px;}
+
+/* ── 풍등 ── */
+#lanternLayer{position:fixed; inset:0; pointer-events:none; z-index:45; overflow:hidden;}
+.lantern{position:fixed; width:200px; margin-left:-100px; display:flex; flex-direction:column; align-items:center; will-change:transform, opacity;}
+.lantern-body{position:relative; width:52px; height:66px;
+  border-radius:50% 50% 42% 42% / 58% 58% 42% 42%;
+  background:radial-gradient(62% 70% at 50% 62%, #fff6d0 0%, #ffcb5c 36%, #f08a2a 72%, #b7491a 100%);
+  box-shadow:0 0 22px 8px rgba(255,170,70,.55), 0 0 60px 20px rgba(255,140,50,.25);
+  animation:lanternSway 3.2s ease-in-out infinite alternate;}
+.lantern-body::before{content:""; position:absolute; left:10px; right:10px; top:-3px; height:7px; border-radius:50%;
+  background:linear-gradient(180deg,#7a4a12,#c98a2a); box-shadow:0 1px 0 rgba(255,230,170,.5) inset;}
+.lantern-body::after{content:""; position:absolute; left:14px; right:14px; bottom:-3px; height:6px; border-radius:50%;
+  background:linear-gradient(180deg,#b97a22,#6e3f0e);}
+.lantern-flame{position:absolute; left:50%; bottom:12px; width:12px; height:16px; margin-left:-6px;
+  border-radius:50% 50% 48% 48% / 62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 62%, #fffef2 0%, #ffe07a 55%, rgba(255,150,40,0) 100%);
+  filter:blur(.4px); animation:flameFlick .7s ease-in-out infinite alternate;}
+@keyframes lanternSway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes flameFlick{from{transform:scaleY(.9); opacity:.85}to{transform:scaleY(1.08); opacity:1}}
+.lantern-tag{margin-top:10px; padding:5px 12px; border-radius:999px; max-width:78vw; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; background:rgba(28,14,8,.68); border:1px solid rgba(255,200,120,.5);
+  color:#ffe9c4; font-size:12.5px; font-weight:700; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);}
+
+/* ── 공유 바텀시트 ── */
+.sheet-backdrop{position:fixed; inset:0; background:rgba(5,12,12,.62); z-index:80; opacity:0; transition:opacity .28s ease;
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);}
+.sheet-backdrop.show{opacity:1;}
+.sheet{position:fixed; left:50%; bottom:0; z-index:81; width:min(100%, 560px); max-height:92dvh; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  transform:translate(-50%, 105%); opacity:.5;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1), opacity .25s ease;
+  background:#fffaf0; color:#1e2f26; border-radius:24px 24px 0 0;
+  box-shadow:0 -12px 48px rgba(0,0,0,.45);
+  padding:8px 18px calc(20px + env(safe-area-inset-bottom, 0px));}
+.sheet.show{transform:translate(-50%, 0); opacity:1;}
+.sheet-grip{width:44px; height:5px; border-radius:999px; background:#d9c8a4; margin:4px auto 8px;}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+.sheet-head h2{margin:0; font-family:var(--font-display); font-weight:800; font-size:21px; color:#173a2c; letter-spacing:-.01em;}
+.icon-btn{width:44px; height:44px; border-radius:50%; border:0; background:#f1e6cc; color:#5b4a2c; font-size:18px; cursor:pointer;
+  display:grid; place-items:center; padding:0;}
+.field{display:block; margin-bottom:14px; min-width:0;}
+.f-label{display:block; font-size:13.5px; font-weight:800; color:#5b4a2c; margin-bottom:6px;}
+.f-label em{font-style:normal; font-weight:600; color:#94805c;}
+.field input[type="text"], .field textarea{width:100%; font-family:var(--font-ui); font-size:16px; color:#1e2f26;
+  background:#fff; border:1.5px solid #d9c39a; border-radius:12px; padding:12px 13px; min-height:48px; outline:none;}
+.field input[type="text"]:focus, .field textarea:focus{border-color:#c2922f; box-shadow:0 0 0 3px rgba(226,178,80,.25);}
+.field textarea{resize:vertical; line-height:1.55; min-height:88px;}
+.preset-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
+.preset{min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid #d9c39a; background:#fff;
+  color:#5b4a2c; font-weight:800; font-size:14px; cursor:pointer;}
+.preset.is-active{background:#ffe7ad; border-color:#c2922f; color:#4a2f06;}
+.seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;}
+.seg-btn{min-height:48px; border-radius:12px; border:1.5px solid #d9c39a; background:#fff; color:#4a3a20;
+  font-weight:800; font-size:13.5px; cursor:pointer; padding:0 4px; white-space:nowrap;}
+.seg-btn[aria-checked="true"]{background:#ffe7ad; border-color:#c2922f; box-shadow:0 0 0 2px rgba(226,178,80,.3);}
+.out{margin-top:4px; background:#f6eedb; border-radius:16px; padding:14px;}
+.out-label{margin-bottom:6px; font-size:12.5px; font-weight:800; color:#7a6339;}
+.url-box{background:#fff; border:1.5px solid #e0cfa8; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.5;
+  color:#3a2c14; word-break:break-all; font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-user-select:text; user-select:text; max-height:96px; overflow:auto;}
+.kakao-box{background:#fff; border:1.5px solid #e0cfa8; border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.55;
+  color:#2c2c2c; white-space:pre-wrap; word-break:break-word; -webkit-user-select:text; user-select:text;
+  max-height:150px; overflow:auto;}
+.out-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
+.out-btns .btn{font-size:15px; padding:0 10px;}
+.out-note{margin:10px 0 0; font-size:12.5px; color:#8a7650; text-align:center; line-height:1.5;}
+
+/* ── 토스트 ── */
+.toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom, 0px)); transform:translate(-50%, 12px);
+  width:max-content; max-width:88vw; padding:11px 18px; border-radius:999px;
+  background:rgba(16,28,24,.95); color:#fff6e0; border:1px solid rgba(255,214,130,.45);
+  font-size:14.5px; font-weight:700; text-align:center; line-height:1.45;
+  box-shadow:0 10px 28px rgba(0,0,0,.4); opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease; z-index:95;}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+
+/* ── 넓은 화면 ── */
+@media (min-width:760px){
+  .stage{max-width:540px; padding-top:calc(env(safe-area-inset-top, 0px) + 86px);}
+  .tree-wrap{width:min(100%, 430px);}
+  .hero-title{font-size:38px;}
+  .card, .gift-panel, .send-btn{max-width:460px;}
+}
+@media (max-width:339px){
+  .theme-name{display:none;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .star-pulse, .star-halo, .bulb-halo, .spark, .sparkle, .orn.glint ellipse,
+  .hint, .hint-spark, .fortune-card.deal, .gift-panel, .lantern-body, .lantern-flame{
+    animation:none !important;
+  }
+  .card, .card-body, .bg, .sheet, .sheet-backdrop, .toast{transition-duration:.01ms !important;}
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 배경 3가지 분위기 (겹쳐 두고 opacity로 교차 전환) -->
+  <div class="bg bg-night" aria-hidden="true"></div>
+  <div class="bg bg-gold" aria-hidden="true"></div>
+  <div class="bg bg-wine" aria-hidden="true"></div>
+
+  <!-- 멀리 보이는 겨울 숲 실루엣 -->
+  <svg class="forest" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <path class="forest-far" d="M-50,257 L-30,214 L-10,257 Z M-55,294 L-30,251 L-5,294 Z M-61,330 L-30,287 L1,330 Z M-67,367 L-30,324 L7,367 Z M-34,350 L-34,390 L-26,390 L-26,350 Z M32,271 L51,234 L69,271 Z M26,303 L51,266 L75,303 Z M21,334 L51,297 L80,334 Z M15,366 L51,329 L86,366 Z M47,350 L47,390 L54,390 L54,350 Z M100,272 L119,235 L137,272 Z M95,303 L119,267 L143,303 Z M89,334 L119,298 L148,334 Z M84,366 L119,329 L153,366 Z M115,350 L115,390 L122,390 L122,350 Z M152,251 L172,205 L193,251 Z M146,290 L172,244 L199,290 Z M140,328 L172,283 L205,328 Z M134,367 L172,321 L210,367 Z M169,350 L169,390 L176,390 L176,350 Z M204,251 L228,206 L253,251 Z M196,290 L228,245 L260,290 Z M189,328 L228,283 L268,328 Z M182,367 L228,322 L275,367 Z M224,350 L224,390 L233,390 L233,350 Z M265,263 L286,222 L307,263 Z M259,297 L286,257 L313,297 Z M252,332 L286,291 L319,332 Z M246,366 L286,326 L325,366 Z M282,350 L282,390 L290,390 L290,350 Z M356,243 L380,194 L403,243 Z M349,284 L380,235 L410,284 Z M342,326 L380,277 L417,326 Z M335,367 L380,318 L424,367 Z M375,350 L375,390 L384,390 L384,350 Z M454,273 L474,236 L495,273 Z M449,304 L474,267 L500,304 Z M443,335 L474,298 L506,335 Z M437,366 L474,329 L512,366 Z M471,350 L471,390 L478,390 L478,350 Z M522,267 L539,228 L557,267 Z M517,300 L539,261 L562,300 Z M511,333 L539,294 L567,333 Z M506,366 L539,327 L572,366 Z M536,350 L536,390 L542,390 L542,350 Z M580,229 L605,175 L630,229 Z M572,276 L605,221 L637,276 Z M565,322 L605,267 L645,322 Z M558,368 L605,314 L652,368 Z M600,350 L600,390 L609,390 L609,350 Z M658,239 L682,189 L707,239 Z M651,282 L682,232 L714,282 Z M644,325 L682,274 L721,325 Z M636,368 L682,317 L728,368 Z M678,350 L678,390 L687,390 L687,350 Z M742,272 L758,235 L775,272 Z M737,303 L758,266 L780,303 Z M733,334 L758,297 L784,334 Z M728,366 L758,329 L789,366 Z M756,350 L756,390 L761,390 L761,350 Z M794,237 L820,186 L845,237 Z M787,281 L820,229 L852,281 Z M779,324 L820,273 L860,324 Z M772,368 L820,316 L867,368 Z M815,350 L815,390 L824,390 L824,350 Z M861,242 L885,193 L910,242 Z M854,284 L885,235 L917,284 Z M847,326 L885,277 L924,326 Z M840,368 L885,318 L931,368 Z M881,350 L881,390 L890,390 L890,350 Z M922,231 L951,176 L979,231 Z M914,276 L951,222 L988,276 Z M905,322 L951,268 L996,322 Z M897,368 L951,314 L1004,368 Z M945,350 L945,390 L956,390 L956,350 Z M989,243 L1013,194 L1038,243 Z M981,284 L1013,236 L1045,284 Z M974,326 L1013,277 L1053,326 Z M967,367 L1013,319 L1060,367 Z M1009,350 L1009,390 L1018,390 L1018,350 Z M1079,234 L1104,182 L1129,234 Z M1072,279 L1104,226 L1136,279 Z M1064,323 L1104,271 L1143,323 Z M1057,368 L1104,315 L1151,368 Z M1099,350 L1099,390 L1108,390 L1108,350 Z M1180,269 L1199,231 L1218,269 Z M1175,301 L1199,263 L1223,301 Z M1169,333 L1199,295 L1229,333 Z M1164,366 L1199,328 L1234,366 Z M1196,350 L1196,390 L1202,390 L1202,350 Z M1265,267 L1284,228 L1304,267 Z M1259,300 L1284,261 L1309,300 Z M1253,333 L1284,294 L1315,333 Z M1248,366 L1284,327 L1321,366 Z M1281,350 L1281,390 L1288,390 L1288,350 Z M1311,238 L1338,187 L1365,238 Z M1302,281 L1338,230 L1373,281 Z M1294,324 L1338,273 L1382,324 Z M1286,368 L1338,317 L1390,368 Z M1333,350 L1333,390 L1343,390 L1343,350 Z M1388,226 L1415,170 L1442,226 Z M1381,274 L1415,217 L1450,274 Z M1373,321 L1415,265 L1458,321 Z M1365,369 L1415,312 L1465,369 Z M1410,350 L1410,390 L1420,390 L1420,350 Z"/>
+    <path class="forest-near" d="M-15,189 L20,131 L55,189 Z M-24,239 L20,180 L64,239 Z M-32,289 L20,230 L72,289 Z M-41,339 L20,280 L81,339 Z M-50,389 L20,330 L90,389 Z M13,370 L13,410 L27,410 L27,370 Z M135,171 L177,106 L220,171 Z M124,225 L177,161 L230,225 Z M114,280 L177,216 L241,280 Z M104,335 L177,270 L251,335 Z M93,390 L177,325 L261,390 Z M169,370 L169,410 L185,410 L185,370 Z M305,184 L336,124 L367,184 Z M297,235 L336,175 L375,235 Z M289,287 L336,226 L382,287 Z M282,338 L336,277 L390,338 Z M274,389 L336,329 L397,389 Z M330,370 L330,410 L342,410 L342,370 Z M468,185 L508,125 L548,185 Z M458,236 L508,176 L558,236 Z M448,287 L508,227 L567,287 Z M439,338 L508,278 L577,338 Z M429,389 L508,329 L587,389 Z M500,370 L500,410 L515,410 L515,370 Z M658,213 L687,162 L717,213 Z M651,257 L687,205 L724,257 Z M644,300 L687,249 L731,300 Z M637,344 L687,293 L738,344 Z M629,388 L687,336 L745,388 Z M682,370 L682,410 L693,410 L693,370 Z M831,233 L857,188 L884,233 Z M825,272 L857,226 L890,272 Z M818,310 L857,265 L897,310 Z M812,348 L857,303 L903,348 Z M805,387 L857,342 L909,387 Z M852,370 L852,410 L862,410 L862,370 Z M973,226 L997,178 L1022,226 Z M967,266 L997,219 L1028,266 Z M961,307 L997,259 L1034,307 Z M955,347 L997,299 L1040,347 Z M949,387 L997,340 L1046,387 Z M993,370 L993,410 L1002,410 L1002,370 Z M1147,225 L1174,177 L1200,225 Z M1141,266 L1174,218 L1206,266 Z M1135,306 L1174,258 L1212,306 Z M1128,347 L1174,299 L1219,347 Z M1122,387 L1174,339 L1225,387 Z M1169,370 L1169,410 L1178,410 L1178,370 Z M1293,168 L1327,103 L1361,168 Z M1285,224 L1327,158 L1369,224 Z M1277,279 L1327,214 L1377,279 Z M1268,335 L1327,269 L1386,335 Z M1260,390 L1327,325 L1394,390 Z M1321,370 L1321,410 L1333,410 L1333,370 Z"/>
+  </svg>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 눈발·별빛 캔버스 -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- 상단: 분위기 스위치 + 음소거 -->
+  <header class="topbar">
+    <div class="theme-pill" role="group" aria-label="배경 분위기 바꾸기">
+      <button type="button" class="sw sw-night" data-theme-btn="night" aria-label="밤하늘 분위기" aria-pressed="true" title="밤하늘"><i></i></button>
+      <button type="button" class="sw sw-gold" data-theme-btn="gold" aria-label="눈꽃 골드 분위기" aria-pressed="false" title="눈꽃 골드"><i></i></button>
+      <button type="button" class="sw sw-wine" data-theme-btn="wine" aria-label="벽난로 와인 분위기" aria-pressed="false" title="벽난로 와인"><i></i></button>
+      <span class="theme-name" id="themeName">밤하늘</span>
+    </div>
+    <button type="button" class="round-btn" id="muteBtn" aria-label="캐롤 켜기" aria-pressed="false" title="캐롤 소리">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M4 9.2v5.6h3.9l4.6 3.7V5.5L7.9 9.2H4z" fill="currentColor"/>
+        <path class="wave" d="M15.8 8.6a4.6 4.6 0 0 1 0 6.8M18.2 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path class="slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="stage">
+
+    <!-- 첫 화면 -->
+    <section class="hero" aria-label="크리스마스 깜짝 선물">
+      <h1 class="hero-title"><span class="accent">크리스마스</span> 깜짝 선물이 도착했어요</h1>
+      <p class="from-pill">보내는 사람: <b id="heroFrom">안서빈</b></p>
+      <p class="to-pill" id="heroToPill" hidden>받는 사람: <b id="heroTo">　</b></p>
+      <p class="hint" id="hint"><span class="hint-spark" aria-hidden="true">✦</span> 별을 눌러 열어보세요 <span class="hint-spark" aria-hidden="true">✦</span></p>
+
+      <div class="tree-wrap">
+        <svg id="tree" viewBox="0 -24 420 528" role="img" aria-label="황금 별과 오너먼트, 선물상자로 꾸민 크리스마스 트리" focusable="false">
+          <defs>
+            <radialGradient id="treeAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe6a8" stop-opacity=".34"/>
+              <stop offset="55%" stop-color="#ffd177" stop-opacity=".13"/>
+              <stop offset="100%" stop-color="#ffd177" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="g-bough" x1="0" y1="70" x2="0" y2="392" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#237556"/>
+              <stop offset="38%" stop-color="#175a42"/>
+              <stop offset="100%" stop-color="#0a3528"/>
+            </linearGradient>
+            <linearGradient id="g-trunk" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6b4325"/>
+              <stop offset="55%" stop-color="#4a2a15"/>
+              <stop offset="100%" stop-color="#2f1a0c"/>
+            </linearGradient>
+            <radialGradient id="o-ruby" cx="35%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#ff8b9a"/>
+              <stop offset="42%" stop-color="#e23a52"/>
+              <stop offset="100%" stop-color="#8e1024"/>
+            </radialGradient>
+            <radialGradient id="o-gold" cx="35%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#fff3c2"/>
+              <stop offset="45%" stop-color="#f6c14c"/>
+              <stop offset="100%" stop-color="#b77713"/>
+            </radialGradient>
+            <radialGradient id="o-emerald" cx="35%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#9cf2c4"/>
+              <stop offset="45%" stop-color="#2bb984"/>
+              <stop offset="100%" stop-color="#0c6347"/>
+            </radialGradient>
+            <radialGradient id="g-ruby" cx="30%" cy="20%" r="90%">
+              <stop offset="0%" stop-color="#f4667a"/>
+              <stop offset="55%" stop-color="#c2233a"/>
+              <stop offset="100%" stop-color="#8a1123"/>
+            </radialGradient>
+            <radialGradient id="g-emerald" cx="30%" cy="20%" r="90%">
+              <stop offset="0%" stop-color="#4dd4a4"/>
+              <stop offset="55%" stop-color="#18906a"/>
+              <stop offset="100%" stop-color="#0b5a43"/>
+            </radialGradient>
+            <radialGradient id="g-gold" cx="30%" cy="20%" r="90%">
+              <stop offset="0%" stop-color="#ffe7a6"/>
+              <stop offset="55%" stop-color="#e3b04b"/>
+              <stop offset="100%" stop-color="#a8751c"/>
+            </radialGradient>
+            <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff5cf" stop-opacity=".95"/>
+              <stop offset="30%" stop-color="#ffdc82" stop-opacity=".6"/>
+              <stop offset="62%" stop-color="#ffc85a" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#ffc85a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="starCore" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stop-color="#fffef7"/>
+              <stop offset="42%" stop-color="#ffe58e"/>
+              <stop offset="100%" stop-color="#f0a51d"/>
+            </radialGradient>
+            <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7d4" stop-opacity=".95"/>
+              <stop offset="40%" stop-color="#ffd97a" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#ffd97a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- 트리 뒤 은은한 빛무리 -->
+          <circle class="tree-aura" cx="210" cy="220" r="215" fill="url(#treeAura)"/>
+
+          <!-- 나무줄기 -->
+          <rect x="194" y="366" width="32" height="66" rx="5" fill="url(#g-trunk)"/>
+
+          <!-- 소나무 가지 (아래 단부터 겹쳐 그림) -->
+          <g class="boughs">
+            %<path fill="url(#g-bough)" d="M210,268 Q273.9,323.0 398,370 L398,374 Q374.5,396.0 374.5,391.0 Q374.5,396.0 351.0,374 Q327.5,396.0 327.5,391.0 Q327.5,396.0 304.0,374 Q280.5,396.0 280.5,391.0 Q280.5,396.0 257.0,374 Q233.5,396.0 233.5,391.0 Q233.5,396.0 210.0,374 Q186.5,396.0 186.5,391.0 Q186.5,396.0 163.0,374 Q139.5,396.0 139.5,391.0 Q139.5,396.0 116.0,374 Q92.5,396.0 92.5,391.0 Q92.5,396.0 69.0,374 Q45.5,396.0 45.5,391.0 Q45.5,396.0 22.0,374 Q146.1,323.0 210,268 Z"/>%
+            %<path fill="url(#g-bough)" d="M210,216 Q264.4,267.0 370,310 L370,314 Q350.0,335.0 350.0,330.0 Q350.0,335.0 330.0,314 Q310.0,335.0 310.0,330.0 Q310.0,335.0 290.0,314 Q270.0,335.0 270.0,330.0 Q270.0,335.0 250.0,314 Q230.0,335.0 230.0,330.0 Q230.0,335.0 210.0,314 Q190.0,335.0 190.0,330.0 Q190.0,335.0 170.0,314 Q150.0,335.0 150.0,330.0 Q150.0,335.0 130.0,314 Q110.0,335.0 110.0,330.0 Q110.0,335.0 90.0,314 Q70.0,335.0 70.0,330.0 Q70.0,335.0 50.0,314 Q155.6,267.0 210,216 Z"/>%
+            %<path fill="url(#g-bough)" d="M210,166 Q254.2,214.0 340,254 L340,258 Q321.4,279.0 321.4,274.0 Q321.4,279.0 302.9,258 Q284.3,279.0 284.3,274.0 Q284.3,279.0 265.7,258 Q247.1,279.0 247.1,274.0 Q247.1,279.0 228.6,258 Q210.0,279.0 210.0,274.0 Q210.0,279.0 191.4,258 Q172.9,279.0 172.9,274.0 Q172.9,279.0 154.3,258 Q135.7,279.0 135.7,274.0 Q135.7,279.0 117.1,258 Q98.6,279.0 98.6,274.0 Q98.6,279.0 80.0,258 Q165.8,214.0 210,166 Z"/>%
+            %<path fill="url(#g-bough)" d="M210,116 Q242.6,161.0 306,198 L306,202 Q292.3,222.0 292.3,217.0 Q292.3,222.0 278.6,202 Q264.9,222.0 264.9,217.0 Q264.9,222.0 251.1,202 Q237.4,222.0 237.4,217.0 Q237.4,222.0 223.7,202 Q210.0,222.0 210.0,217.0 Q210.0,222.0 196.3,202 Q182.6,222.0 182.6,217.0 Q182.6,222.0 168.9,202 Q155.1,222.0 155.1,217.0 Q155.1,222.0 141.4,202 Q127.7,222.0 127.7,217.0 Q127.7,222.0 114.0,202 Q177.4,161.0 210,116 Z"/>%
+            %<path fill="url(#g-bough)" d="M210,70 Q231.1,110.0 272,142 L272,146 Q261.7,165.0 261.7,160.0 Q261.7,165.0 251.3,146 Q241.0,165.0 241.0,160.0 Q241.0,165.0 230.7,146 Q220.3,165.0 220.3,160.0 Q220.3,165.0 210.0,146 Q199.7,165.0 199.7,160.0 Q199.7,165.0 189.3,146 Q179.0,165.0 179.0,160.0 Q179.0,165.0 168.7,146 Q158.3,165.0 158.3,160.0 Q158.3,165.0 148.0,146 Q188.9,110.0 210,70 Z"/>%
+          </g>
+
+          <!-- 가지 끝 눈가루 -->
+          <g class="frost"><circle cx="211.5" cy="150.5" r="1.9" fill="#eaf7ee" opacity="0.40"/>
+            <circle cx="188.4" cy="149.3" r="1.8" fill="#eaf7ee" opacity="0.36"/>
+            <circle cx="172.0" cy="150.5" r="1.9" fill="#eaf7ee" opacity="0.61"/>
+            <circle cx="140.9" cy="152.7" r="2.0" fill="#eaf7ee" opacity="0.58"/>
+            <circle cx="313.5" cy="206.2" r="2.3" fill="#eaf7ee" opacity="0.48"/>
+            <circle cx="281.1" cy="205.9" r="1.3" fill="#eaf7ee" opacity="0.52"/>
+            <circle cx="252.6" cy="206.7" r="2.1" fill="#eaf7ee" opacity="0.41"/>
+            <circle cx="220.9" cy="208.9" r="1.5" fill="#eaf7ee" opacity="0.39"/>
+            <circle cx="188.9" cy="205.7" r="2.0" fill="#eaf7ee" opacity="0.64"/>
+            <circle cx="166.8" cy="205.7" r="1.6" fill="#eaf7ee" opacity="0.62"/>
+            <circle cx="137.6" cy="204.6" r="2.3" fill="#eaf7ee" opacity="0.60"/>
+            <circle cx="340.7" cy="265.5" r="2.0" fill="#eaf7ee" opacity="0.68"/>
+            <circle cx="310.5" cy="260.3" r="1.8" fill="#eaf7ee" opacity="0.36"/>
+            <circle cx="236.2" cy="264.8" r="2.5" fill="#eaf7ee" opacity="0.54"/>
+            <circle cx="151.8" cy="265.8" r="1.7" fill="#eaf7ee" opacity="0.42"/>
+            <circle cx="116.6" cy="261.2" r="2.5" fill="#eaf7ee" opacity="0.68"/>
+            <circle cx="73.7" cy="263.2" r="1.4" fill="#eaf7ee" opacity="0.54"/>
+            <circle cx="328.7" cy="321.4" r="1.8" fill="#eaf7ee" opacity="0.47"/>
+            <circle cx="168.6" cy="320.2" r="2.4" fill="#eaf7ee" opacity="0.57"/>
+            <circle cx="126.7" cy="318.5" r="2.3" fill="#eaf7ee" opacity="0.54"/>
+            <circle cx="95.2" cy="316.7" r="2.1" fill="#eaf7ee" opacity="0.47"/>
+            <circle cx="55.4" cy="317.5" r="2.5" fill="#eaf7ee" opacity="0.38"/>
+            <circle cx="398.7" cy="377.4" r="2.0" fill="#eaf7ee" opacity="0.51"/>
+            <circle cx="354.5" cy="376.0" r="1.7" fill="#eaf7ee" opacity="0.62"/>
+            <circle cx="309.9" cy="377.2" r="2.2" fill="#eaf7ee" opacity="0.41"/>
+            <circle cx="255.8" cy="376.5" r="2.2" fill="#eaf7ee" opacity="0.52"/>
+            <circle cx="210.6" cy="379.3" r="1.9" fill="#eaf7ee" opacity="0.45"/>
+            <circle cx="122.0" cy="381.2" r="1.9" fill="#eaf7ee" opacity="0.62"/>
+            <circle cx="70.7" cy="377.7" r="1.6" fill="#eaf7ee" opacity="0.47"/>
+            <circle cx="29.4" cy="378.0" r="1.7" fill="#eaf7ee" opacity="0.50"/></g>
+
+          <!-- 오너먼트 -->
+          <g class="orns"><g class="orn" transform="translate(213.2 113.9)"><circle r="9.0" fill="url(#o-emerald)"/><circle r="8.8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.7" cy="-3.1" rx="2.5" ry="1.8" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.7 -3.1)"/><rect x="-2.2" y="-11.6" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(180.5 124.5)"><circle r="7.2" fill="url(#o-emerald)"/><circle r="7.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.0" ry="1.4" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-9.8" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(245.8 137.2)"><circle r="7.3" fill="url(#o-ruby)"/><circle r="7.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.0" ry="1.5" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-9.9" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(235.8 172.4)"><circle r="7.4" fill="url(#o-ruby)"/><circle r="7.3" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.1" ry="1.5" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-10.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(193.7 150.5)"><circle r="7.2" fill="url(#o-ruby)"/><circle r="7.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.0" ry="1.4" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-9.8" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(161.0 190.3)"><circle r="8.3" fill="url(#o-emerald)"/><circle r="8.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.5" cy="-2.8" rx="2.3" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.5 -2.8)"/><rect x="-2.2" y="-10.9" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(197.5 184.8)"><circle r="9.2" fill="url(#o-gold)"/><circle r="9.0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.8" cy="-3.1" rx="2.6" ry="1.8" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.8 -3.1)"/><rect x="-2.2" y="-11.8" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(223.0 213.2)"><circle r="8.5" fill="url(#o-gold)"/><circle r="8.4" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.6" cy="-2.9" rx="2.4" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.6 -2.9)"/><rect x="-2.2" y="-11.1" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(184.5 208.6)"><circle r="7.4" fill="url(#o-emerald)"/><circle r="7.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.1" ry="1.5" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-10.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(208.6 244.3)"><circle r="9.0" fill="url(#o-ruby)"/><circle r="8.8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.7" cy="-3.1" rx="2.5" ry="1.8" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.7 -3.1)"/><rect x="-2.2" y="-11.6" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(260.2 221.2)"><circle r="8.3" fill="url(#o-gold)"/><circle r="8.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.5" cy="-2.8" rx="2.3" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.5 -2.8)"/><rect x="-2.2" y="-10.9" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(148.4 248.6)"><circle r="7.9" fill="url(#o-ruby)"/><circle r="7.7" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.4" cy="-2.7" rx="2.2" ry="1.6" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.4 -2.7)"/><rect x="-2.2" y="-10.5" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(126.9 304.2)"><circle r="8.7" fill="url(#o-emerald)"/><circle r="8.6" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.6" cy="-3.0" rx="2.4" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.6 -3.0)"/><rect x="-2.2" y="-11.3" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(205.6 249.1)"><circle r="7.9" fill="url(#o-emerald)"/><circle r="7.8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.4" cy="-2.7" rx="2.2" ry="1.6" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.4 -2.7)"/><rect x="-2.2" y="-10.5" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(237.2 261.8)"><circle r="7.4" fill="url(#o-ruby)"/><circle r="7.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.1" ry="1.5" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-10.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(274.1 274.4)"><circle r="7.3" fill="url(#o-emerald)"/><circle r="7.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.2" cy="-2.5" rx="2.0" ry="1.5" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.2 -2.5)"/><rect x="-2.2" y="-9.9" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(156.8 260.6)"><circle r="8.9" fill="url(#o-emerald)"/><circle r="8.7" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.7" cy="-3.0" rx="2.5" ry="1.8" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.7 -3.0)"/><rect x="-2.2" y="-11.5" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(175.6 359.7)"><circle r="9.4" fill="url(#o-emerald)"/><circle r="9.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.8" cy="-3.2" rx="2.6" ry="1.9" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.8 -3.2)"/><rect x="-2.2" y="-12.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(288.1 342.7)"><circle r="8.0" fill="url(#o-ruby)"/><circle r="7.8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.4" cy="-2.7" rx="2.2" ry="1.6" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.4 -2.7)"/><rect x="-2.2" y="-10.6" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(232.0 334.4)"><circle r="8.7" fill="url(#o-ruby)"/><circle r="8.5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.6" cy="-3.0" rx="2.4" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.6 -3.0)"/><rect x="-2.2" y="-11.3" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(133.5 337.1)"><circle r="9.3" fill="url(#o-ruby)"/><circle r="9.1" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.8" cy="-3.2" rx="2.6" ry="1.9" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.8 -3.2)"/><rect x="-2.2" y="-11.9" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn glint" transform="translate(194.8 292.8)"><circle r="9.4" fill="url(#o-emerald)"/><circle r="9.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.8" cy="-3.2" rx="2.6" ry="1.9" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.8 -3.2)"/><rect x="-2.2" y="-12.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g>
+            <g class="orn" transform="translate(253.1 304.6)"><circle r="8.4" fill="url(#o-ruby)"/><circle r="8.2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".8"/><ellipse cx="-2.5" cy="-2.9" rx="2.3" ry="1.7" fill="rgba(255,255,255,.72)" transform="rotate(-32 -2.5 -2.9)"/><rect x="-2.2" y="-11.0" width="4.4" height="3.4" rx="1" fill="#e9c15a"/></g></g>
+
+          <!-- 전구 가랜드 -->
+          <g class="garlands"><path class="garland" d="M158,138 Q210,180 262,138"/>
+            <g class="bulb-g" style="--d:0.00s"><circle class="bulb-halo" cx="165.3" cy="147.0" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="165.3" cy="147.0" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.31s"><circle class="bulb-halo" cx="180.2" cy="155.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="180.2" cy="155.6" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.62s"><circle class="bulb-halo" cx="195.1" cy="160.8" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="195.1" cy="160.8" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.93s"><circle class="bulb-halo" cx="210.0" cy="162.5" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="210.0" cy="162.5" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.24s"><circle class="bulb-halo" cx="224.9" cy="160.8" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="224.9" cy="160.8" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.55s"><circle class="bulb-halo" cx="239.8" cy="155.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="239.8" cy="155.6" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.86s"><circle class="bulb-halo" cx="254.7" cy="147.0" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="254.7" cy="147.0" r="3.1"/></g>
+            <path class="garland" d="M124,198 Q210,250 296,198"/>
+            <g class="bulb-g" style="--d:0.17s"><circle class="bulb-halo" cx="136.0" cy="208.3" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="136.0" cy="208.3" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.48s"><circle class="bulb-halo" cx="157.2" cy="217.7" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="157.2" cy="217.7" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.79s"><circle class="bulb-halo" cx="178.3" cy="224.0" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="178.3" cy="224.0" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.10s"><circle class="bulb-halo" cx="199.4" cy="227.1" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="199.4" cy="227.1" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.41s"><circle class="bulb-halo" cx="220.6" cy="227.1" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="220.6" cy="227.1" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.72s"><circle class="bulb-halo" cx="241.7" cy="224.0" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="241.7" cy="224.0" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.03s"><circle class="bulb-halo" cx="262.8" cy="217.7" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="262.8" cy="217.7" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.34s"><circle class="bulb-halo" cx="284.0" cy="208.3" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="284.0" cy="208.3" r="3.1"/></g>
+            <path class="garland" d="M90,260 Q210,322 330,260"/>
+            <g class="bulb-g" style="--d:0.34s"><circle class="bulb-halo" cx="106.8" cy="271.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="106.8" cy="271.6" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.65s"><circle class="bulb-halo" cx="132.6" cy="281.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="132.6" cy="281.6" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.96s"><circle class="bulb-halo" cx="158.4" cy="288.8" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="158.4" cy="288.8" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.27s"><circle class="bulb-halo" cx="184.2" cy="293.1" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="184.2" cy="293.1" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.58s"><circle class="bulb-halo" cx="210.0" cy="294.5" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="210.0" cy="294.5" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.89s"><circle class="bulb-halo" cx="235.8" cy="293.1" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="235.8" cy="293.1" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.20s"><circle class="bulb-halo" cx="261.6" cy="288.8" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="261.6" cy="288.8" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.51s"><circle class="bulb-halo" cx="287.4" cy="281.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="287.4" cy="281.6" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.22s"><circle class="bulb-halo" cx="313.2" cy="271.6" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="313.2" cy="271.6" r="3.1"/></g>
+            <path class="garland" d="M56,324 Q210,396 364,324"/>
+            <g class="bulb-g" style="--d:0.51s"><circle class="bulb-halo" cx="77.6" cy="336.9" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="77.6" cy="336.9" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.82s"><circle class="bulb-halo" cx="107.0" cy="347.4" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="107.0" cy="347.4" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.13s"><circle class="bulb-halo" cx="136.4" cy="355.3" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="136.4" cy="355.3" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.44s"><circle class="bulb-halo" cx="165.9" cy="360.5" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="165.9" cy="360.5" r="3.1"/></g>
+            <g class="bulb-g" style="--d:1.75s"><circle class="bulb-halo" cx="195.3" cy="363.2" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="195.3" cy="363.2" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.06s"><circle class="bulb-halo" cx="224.7" cy="363.2" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="224.7" cy="363.2" r="3.1"/></g>
+            <g class="bulb-g" style="--d:2.37s"><circle class="bulb-halo" cx="254.1" cy="360.5" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="254.1" cy="360.5" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.08s"><circle class="bulb-halo" cx="283.6" cy="355.3" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="283.6" cy="355.3" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.39s"><circle class="bulb-halo" cx="313.0" cy="347.4" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="313.0" cy="347.4" r="3.1"/></g>
+            <g class="bulb-g" style="--d:0.70s"><circle class="bulb-halo" cx="342.4" cy="336.9" r="9.5" fill="url(#bulbGlow)"/><circle class="bulb-core" cx="342.4" cy="336.9" r="3.1"/></g></g>
+
+          <!-- 꼭대기 황금 별 (터치 버튼) -->
+          <g id="starBtn" role="button" tabindex="0" aria-label="꼭대기 황금 별 — 눌러서 크리스마스 카드 열기">
+            <circle class="star-halo" cx="210" cy="44" r="66" fill="url(#starHalo)"/>
+            <g class="star-sparks" aria-hidden="true">
+              <path class="spark sp1" d="M148,34 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3z" fill="#fff2c4"/>
+              <path class="spark sp2" d="M274,30 l2.4,5.6 5.6,2.4 -5.6,2.4 -2.4,5.6 -2.4,-5.6 -5.6,-2.4 5.6,-2.4z" fill="#ffe29a"/>
+              <path class="spark sp3" d="M133,66 l2,4.6 4.6,2 -4.6,2 -2,4.6 -2,-4.6 -4.6,-2 4.6,-2z" fill="#ffe9b4"/>
+              <path class="spark sp4" d="M292,62 l2,4.6 4.6,2 -4.6,2 -2,4.6 -2,-4.6 -4.6,-2 4.6,-2z" fill="#fff2c4"/>
+            </g>
+            <g class="star-pulse">
+              <path class="star-shape" d="M210.0,12.0 L218.1,32.8 L240.4,34.1 L223.1,48.3 L228.8,69.9 L210.0,57.8 L191.2,69.9 L196.9,48.3 L179.6,34.1 L201.9,32.8 Z" fill="url(#starCore)" stroke="#fff0b8" stroke-width="1.4" stroke-linejoin="round"/>
+              <path class="star-inner" d="M210.0,32.0 L212.5,40.6 L221.4,40.3 L214.0,45.3 L217.1,53.7 L210.0,48.2 L202.9,53.7 L206.0,45.3 L198.6,40.3 L207.5,40.6 Z" fill="#fffdf0" opacity=".82"/>
+            </g>
+            <circle class="star-hit" cx="210" cy="44" r="52" fill="transparent"/>
+          </g>
+
+          <!-- 트리 아래 선물상자 3개 (각각 터치 버튼) -->
+          <g class="gift" data-gift="fortune" role="button" tabindex="0" aria-label="복주머니 운세 열기">
+            <rect class="gift-hit" x="67" y="359" width="98" height="117" fill="transparent"/>
+            <ellipse cx="116" cy="470" rx="49" ry="6" fill="rgba(0,0,0,.35)"/>
+            <rect x="77" y="406" width="78" height="62" rx="4" fill="url(#g-ruby)"/>
+            <rect x="77" y="406" width="17" height="62" rx="3" fill="rgba(255,255,255,.12)"/>
+            <rect x="110" y="406" width="12" height="62" fill="#ffd66e"/>
+            <rect x="110" y="406" width="4.8" height="62" fill="rgba(255,255,255,.35)"/>
+            <g class="gift-lid">
+            <rect x="71" y="389" width="90" height="17" rx="4" fill="url(#g-ruby)"/>
+            <rect x="71" y="389" width="90" height="6.5" rx="3" fill="rgba(255,255,255,.22)"/>
+            <rect x="110" y="389" width="12" height="17" fill="#ffd66e"/>
+            <path d="M116,389 C94,369 90,387 116,385 Z" fill="#ffd66e"/>
+            <path d="M116,389 C138,369 142,387 116,385 Z" fill="#ffd66e"/>
+            <path d="M114,386 C98,373 99,383 114,385 Z" fill="rgba(255,255,255,.3)"/>
+            <path d="M118,386 C134,373 133,383 118,385 Z" fill="rgba(255,255,255,.3)"/>
+            <circle cx="116" cy="385" r="6" fill="#ffd66e"/>
+            <circle cx="114.2" cy="383.2" r="2" fill="rgba(255,255,255,.45)"/>
+            </g>
+            </g>
+            <g class="gift" data-gift="lamp" role="button" tabindex="0" aria-label="소원 풍등 날리기 열기">
+            <rect class="gift-hit" x="157" y="364" width="108" height="122" fill="transparent"/>
+            <ellipse cx="211" cy="480" rx="53" ry="6" fill="rgba(0,0,0,.35)"/>
+            <rect x="168" y="412" width="86" height="66" rx="4" fill="url(#g-emerald)"/>
+            <rect x="168" y="412" width="19" height="66" rx="3" fill="rgba(255,255,255,.12)"/>
+            <rect x="205" y="412" width="12" height="66" fill="#ffd66e"/>
+            <rect x="205" y="412" width="4.8" height="66" fill="rgba(255,255,255,.35)"/>
+            <g class="gift-lid">
+            <rect x="161" y="394" width="100" height="18" rx="4" fill="url(#g-emerald)"/>
+            <rect x="161" y="394" width="100" height="6.8" rx="3" fill="rgba(255,255,255,.22)"/>
+            <rect x="205" y="394" width="12" height="18" fill="#ffd66e"/>
+            <path d="M211,394 C189,374 185,392 211,390 Z" fill="#ffd66e"/>
+            <path d="M211,394 C233,374 237,392 211,390 Z" fill="#ffd66e"/>
+            <path d="M209,391 C193,378 194,388 209,390 Z" fill="rgba(255,255,255,.3)"/>
+            <path d="M213,391 C229,378 228,388 213,390 Z" fill="rgba(255,255,255,.3)"/>
+            <circle cx="211" cy="390" r="6" fill="#ffd66e"/>
+            <circle cx="209.2" cy="388.2" r="2" fill="rgba(255,255,255,.45)"/>
+            </g>
+            </g>
+            <g class="gift" data-gift="music" role="button" tabindex="0" aria-label="캐롤 오르골 열기">
+            <rect class="gift-hit" x="256" y="361" width="96" height="115" fill="transparent"/>
+            <ellipse cx="304" cy="470" rx="48" ry="6" fill="rgba(0,0,0,.35)"/>
+            <rect x="266" y="408" width="76" height="60" rx="4" fill="url(#g-gold)"/>
+            <rect x="266" y="408" width="17" height="60" rx="3" fill="rgba(255,255,255,.12)"/>
+            <rect x="298" y="408" width="12" height="60" fill="#e6505f"/>
+            <rect x="298" y="408" width="4.8" height="60" fill="rgba(255,255,255,.35)"/>
+            <g class="gift-lid">
+            <rect x="260" y="391" width="88" height="17" rx="4" fill="url(#g-gold)"/>
+            <rect x="260" y="391" width="88" height="6.5" rx="3" fill="rgba(255,255,255,.22)"/>
+            <rect x="298" y="391" width="12" height="17" fill="#e6505f"/>
+            <path d="M304,391 C282,371 278,389 304,387 Z" fill="#e6505f"/>
+            <path d="M304,391 C326,371 330,389 304,387 Z" fill="#e6505f"/>
+            <path d="M302,388 C286,375 287,385 302,387 Z" fill="rgba(255,255,255,.3)"/>
+            <path d="M306,388 C322,375 321,385 306,387 Z" fill="rgba(255,255,255,.3)"/>
+            <circle cx="304" cy="387" r="6" fill="#e6505f"/>
+            <circle cx="302.2" cy="385.2" r="2" fill="rgba(255,255,255,.45)"/>
+            </g>
+            </g>
+
+          <!-- 선물상자 이름표 -->
+          <g class="gift-labels" aria-hidden="true">
+            <text class="gift-label" x="116" y="500" text-anchor="middle">복주머니 운세</text>
+            <text class="gift-label" x="211" y="500" text-anchor="middle">소원 풍등</text>
+            <text class="gift-label" x="304" y="500" text-anchor="middle">캐롤 오르골</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 펼쳐지는 크리스마스 편지 카드 -->
+    <section class="card" id="card" aria-hidden="true" aria-live="polite">
+      <div class="card-clip">
+        <div class="card-body">
+          <span class="corner c1" aria-hidden="true">✦</span>
+          <span class="corner c2" aria-hidden="true">✦</span>
+          <p class="card-to" id="cardTo" hidden></p>
+          <div class="card-divider" aria-hidden="true"><span></span><i>❄</i><span></span></div>
+          <h2 class="card-title">메리 크리스마스!</h2>
+          <p class="card-msg" id="cardMsg"></p>
+          <p class="card-sign">사랑을 담아, <span class="sign-name" id="cardFrom"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 선물상자를 누르면 열리는 패널 -->
+    <section class="gift-panel" id="giftPanel" aria-live="polite" hidden></section>
+
+    <!-- 내 이름으로 보내기 -->
+    <div class="actions">
+      <button type="button" class="btn primary send-btn" id="sendBtn">💌 내 이름으로 보내기</button>
+    </div>
+
+    <footer class="foot">
+      <p>2027년 새해에도 빛과 평화, 사랑이 가득하길 ✨</p>
+    </footer>
+  </main>
+
+  <!-- 풍등 레이어 -->
+  <div id="lanternLayer" aria-hidden="true"></div>
+
+  <!-- 컨페티·별빛 폭발 캔버스 -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- 공유 바텀시트 -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">💌 내 이름으로 보내기</h2>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">
+        <span class="f-label">보내는 사람</span>
+        <input id="inFrom" type="text" maxlength="16" value="안서빈" autocomplete="off" placeholder="보내는 사람 이름" />
+      </label>
+      <label class="field">
+        <span class="f-label">받는 사람 <em>(선택)</em></span>
+        <input id="inTo" type="text" maxlength="16" autocomplete="off" placeholder="예: 소중한 친구" />
+      </label>
+      <div class="field">
+        <span class="f-label">메시지</span>
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset" data-preset="0">기본 축하</button>
+          <button type="button" class="preset" data-preset="1">새해 덕담</button>
+          <button type="button" class="preset" data-preset="2">감사 인사</button>
+        </div>
+        <textarea id="inMsg" rows="3" maxlength="140" placeholder="따뜻한 한 마디를 적어 주세요"></textarea>
+      </div>
+      <div class="field">
+        <span class="f-label">배경 분위기</span>
+        <div class="seg" id="inTheme" role="radiogroup" aria-label="배경 분위기">
+          <button type="button" class="seg-btn" data-t="night" role="radio" aria-checked="true">🌌 밤하늘</button>
+          <button type="button" class="seg-btn" data-t="gold" role="radio" aria-checked="false">✨ 눈꽃 골드</button>
+          <button type="button" class="seg-btn" data-t="wine" role="radio" aria-checked="false">🍷 벽난로 와인</button>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="out-label">완성된 카드 링크</div>
+        <div class="url-box" id="urlOut" tabindex="0" aria-label="완성된 카드 링크"></div>
+        <div class="out-label" style="margin-top:12px">카톡에 붙여넣을 문구</div>
+        <div class="kakao-box" id="kakaoOut" tabindex="0" aria-label="카톡 복사용 문구"></div>
+        <div class="out-btns">
+          <button type="button" class="btn primary" id="copyLinkBtn">🔗 링크 복사</button>
+          <button type="button" class="btn soft" id="copyMsgBtn">💬 카톡 문구 복사</button>
+        </div>
+        <button type="button" class="btn ghost" id="applyBtn">✨ 이 카드로 미리보기</button>
+        <p class="out-note">링크를 받은 사람이 꼭대기 황금 별을 누르면 카드가 열려요.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 기본값·상수 ───────────── */
+  const DEFAULT_FROM = '안서빈';
+  const DEFAULT_MSG = '언제나 빛과 평화, 사랑이 가득하길 바라요!';
+  const BASE_URL = 'https://anmisz01-ctrl.github.io/christmas-card/';
+  const PRESETS = [
+    DEFAULT_MSG,
+    '따뜻한 연말 보내시고, 2027년 새해 복 많이 받으세요!',
+    '함께해 준 한 해 감사했어요. 행복한 크리스마스 보내세요!'
+  ];
+  const THEME_KEYS = ['night', 'gold', 'wine'];
+  const THEME_NAMES = { night: '밤하늘', gold: '눈꽃 골드', wine: '벽난로 와인' };
+  const THEME_COLOR = { night: '#06191f', gold: '#f5e9cf', wine: '#260810' };
+  const HINT_DEFAULT = ' 별을 눌러 열어보세요 ';
+
+  const FORTUNES = [
+    { ico: '💰', title: '대박 수입', text: '2027년엔 막혀 있던 물꼬가 터져요. 기다리던 계약이 성사되고 통장에 웃음꽃이 핍니다.' },
+    { ico: '🏡', title: '집·땅 복', text: '좋은 자리, 좋은 인연이 먼저 다가와요. 올해는 부동산 운이 유난히 밝게 비칩니다.' },
+    { ico: '🤝', title: '인복 충만', text: '귀인이 곁에 있어요. 따뜻한 한마디가 큰 기회로 돌아오니 먼저 손 내밀어 보세요.' },
+    { ico: '💪', title: '건강 만세', text: '몸과 마음이 한결 가벼워지는 해예요. 잘 먹고 잘 웃으면 복이 절로 따라옵니다.' },
+    { ico: '🍀', title: '행운의 문', text: '평소와 다른 길로 한 번 가 보세요. 뜻밖의 문이 활짝 열리고 새로운 인연이 기다립니다.' },
+    { ico: '😄', title: '웃음꽃 만발', text: '웃을 일이 유난히 많은 한 해예요. 그 웃음이 주변까지 밝혀 큰 복을 불러옵니다.' },
+    { ico: '✈️', title: '뜻밖의 여행', text: '멀리 떠나고 싶은 마음이 이루어져요. 낯선 풍경에서 오래 간직할 추억을 만납니다.' },
+    { ico: '🎯', title: '소원 성취', text: '마음먹고 시작한 일이 결실을 봐요. 작은 첫걸음이 큰 성공의 씨앗이 됩니다.' },
+    { ico: '🌟', title: '귀인 출현', text: '어려운 순간에 도와줄 사람이 나타나요. 혼자라고 느낄 때 한 번 더 기대어 보세요.' },
+    { ico: '🎁', title: '뜻밖의 선물', text: '생각지 못한 선물이 굴러들어와요. 작은 기쁨도 소중히 받아 두면 복이 커집니다.' },
+    { ico: '📈', title: '재물 상승', text: '차곡차곡 모은 것이 빛을 봐요. 지출을 살피고 저축을 늘리면 든든한 한 해가 됩니다.' },
+    { ico: '☕', title: '마음의 여유', text: '바쁜 하루 속에도 따뜻한 한 잔의 여유가 생겨요. 천천히 쉬어 가면 더 멀리 갑니다.' },
+    { ico: '🧧', title: '복주머니 만복', text: '복이 하나가 아니라 여러 개로 들어와요. 나누면 나눌수록 더욱 커지는 한 해입니다.' },
+    { ico: '🍊', title: '가족 화목', text: '집안에 웃음이 가득해요. 가족과 함께하는 저녁 식사가 큰 행운을 불러옵니다.' },
+    { ico: '📚', title: '지혜 충전', text: '배움의 즐거움이 찾아와요. 새로 익힌 것이 올해 큰 무기가 됩니다.' },
+    { ico: '🎉', title: '경사 연달아', text: '기쁜 소식이 연이어 들려요. 좋은 일은 주변과 나눌수록 기쁨이 두 배가 됩니다.' },
+    { ico: '🌿', title: '무병장수', text: '큰 탈 없이 평안한 한 해예요. 고운 마음과 고운 밥상이 건강을 지켜 줍니다.' },
+    { ico: '🕊️', title: '평화와 사랑', text: '다툼이 사라지고 평화가 머물러요. 사랑하는 사람과 오래오래 행복하게 지냅니다.' }
+  ];
+
+  /* ───────────── 상태 ───────────── */
+  const state = { from: DEFAULT_FROM, to: '', msg: DEFAULT_MSG, theme: 'night' };
+  const ui = {
+    opened: false,
+    muted: false,
+    currentTune: null,
+    lastFortune: -1,
+    activeGift: null,
+    sheetOpen: false,
+    sheetTheme: 'night',
+    toastTimer: null
+  };
+  let cardScrollTimer = null;
+  let resizeTimer = null;
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function cleanText(v, max) {
+    if (typeof v !== 'string') return '';
+    return v.replace(/\r\n?/g, '\n')
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+      .slice(0, max);
+  }
+
+  const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ───────────── 캔버스: 눈발·별빛 ───────────── */
+  const snowCv = $('#snow');
+  const fxCv = $('#fx');
+  const sctx = snowCv.getContext('2d');
+  const fctx = fxCv.getContext('2d');
+  let vw = 0, vh = 0, dpr = 1;
+  let snowFlakes = [], skyStars = [], fxParticles = [];
+  let lastFrame = performance.now();
+
+  const SNOW_PALETTE = {
+    night: ['#ffffff', '#f2f7ff', '#e9f2ff'],
+    gold: ['#c79a3e', '#b3852c', '#f4e6c4', '#d8b26a'],
+    wine: ['#ffeede', '#ffdcc0', '#f5e2d2']
+  };
+  const STAR_COLOR = { night: '#fff3d2', gold: '#c89b45', wine: '#ffd9b0' };
+  const STAR_ALPHA = { night: 1, gold: 0.5, wine: 0.9 };
+  const FX_COLORS = ['#ffd977', '#ffe9b0', '#f4b644', '#e6505f', '#3fcf8e', '#ffffff', '#ffc96a'];
+
+  function makeFlake(initial) {
+    const depth = 0.35 + Math.random() * 0.85;
+    return {
+      x: Math.random() * vw,
+      y: initial ? Math.random() * vh : -14,
+      r: (0.75 + depth * 2.1) * (0.8 + Math.random() * 0.5),
+      depth: depth,
+      vy: (15 + depth * 42) * (0.8 + Math.random() * 0.5),
+      sway: 8 + Math.random() * 26,
+      swaySpeed: 0.35 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.3 + depth * 0.55,
+      pi: Math.floor(Math.random() * 3)
+    };
+  }
+
+  function buildSkyObjects() {
+    const area = vw * vh;
+    const flakeCount = reduceMotion ? 34 : Math.max(42, Math.min(110, Math.round(area / 9000)));
+    snowFlakes = [];
+    for (let i = 0; i < flakeCount; i++) snowFlakes.push(makeFlake(true));
+    const starCount = Math.max(34, Math.min(84, Math.round(vw / 7)));
+    skyStars = [];
+    for (let i = 0; i < starCount; i++) {
+      skyStars.push({
+        x: Math.random() * vw,
+        y: Math.random() * vh * 0.72,
+        r: 0.5 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.5 + Math.random() * 1.6,
+        twinkle: Math.random() < 0.5
+      });
+    }
+  }
+
+  function sizeCanvas() {
+    vw = window.innerWidth || 360;
+    vh = window.innerHeight || 640;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [snowCv, fxCv].forEach((c) => {
+      c.width = Math.round(vw * dpr);
+      c.height = Math.round(vh * dpr);
+      c.style.width = vw + 'px';
+      c.style.height = vh + 'px';
+    });
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildSkyObjects();
+  }
+
+  function drawSnow(dt, now) {
+    sctx.clearRect(0, 0, vw, vh);
+    const theme = state.theme;
+    const starColor = STAR_COLOR[theme] || STAR_COLOR.night;
+    const starA = STAR_ALPHA[theme] == null ? 1 : STAR_ALPHA[theme];
+    for (let i = 0; i < skyStars.length; i++) {
+      const s = skyStars[i];
+      let a;
+      if (s.twinkle && !reduceMotion) a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
+      else a = 0.55;
+      sctx.globalAlpha = a * starA;
+      sctx.fillStyle = starColor;
+      sctx.beginPath();
+      sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      sctx.fill();
+      if (s.twinkle && s.r > 1.35 && theme !== 'gold' && !reduceMotion) {
+        sctx.globalAlpha = a * starA * 0.6;
+        sctx.fillRect(s.x - s.r * 3, s.y - 0.4, s.r * 6, 0.8);
+        sctx.fillRect(s.x - 0.4, s.y - s.r * 3, 0.8, s.r * 6);
+      }
+    }
+    sctx.globalAlpha = 1;
+    const pal = SNOW_PALETTE[theme] || SNOW_PALETTE.night;
+    for (let i = 0; i < snowFlakes.length; i++) {
+      const f = snowFlakes[i];
+      if (!reduceMotion) {
+        f.y += f.vy * dt;
+        f.phase += f.swaySpeed * dt;
+        if (f.y > vh + 14) {
+          const nf = makeFlake(false);
+          f.x = nf.x; f.y = nf.y; f.r = nf.r; f.depth = nf.depth; f.vy = nf.vy;
+          f.sway = nf.sway; f.swaySpeed = nf.swaySpeed; f.phase = nf.phase; f.alpha = nf.alpha; f.pi = nf.pi;
+        }
+      }
+      const x = f.x + Math.sin(f.phase) * f.sway;
+      sctx.globalAlpha = f.alpha;
+      sctx.fillStyle = pal[f.pi % pal.length];
+      sctx.beginPath();
+      sctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+    sctx.globalAlpha = 1;
+  }
+
+  /* ───────────── 캔버스: 별빛 폭발·컨페티 ───────────── */
+  function spawnBurst(cx, cy, count, opts) {
+    opts = opts || {};
+    const spread = opts.spread || 150;
+    const colors = opts.colors || FX_COLORS;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = spread * (0.25 + Math.random() * 0.85);
+      const life = 0.7 + Math.random() * 1.1;
+      fxParticles.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 30,
+        g: 190, drag: 1.8,
+        size: 2 + Math.random() * 3.8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: Math.random() < 0.35 ? 'star' : (Math.random() < 0.5 ? 'circle' : 'ribbon'),
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 9,
+        life: life, maxLife: life,
+        alpha: 0.95
+      });
+    }
+  }
+
+  function spawnConfettiRain(total) {
+    const n = reduceMotion ? Math.round(total * 0.35) : total;
+    for (let i = 0; i < n; i++) {
+      const life = 4.2 + Math.random() * 2.6;
+      fxParticles.push({
+        x: Math.random() * vw,
+        y: -20 - Math.random() * vh * 0.45,
+        vx: (Math.random() - 0.5) * 70,
+        vy: 130 + Math.random() * 170,
+        g: 45, drag: 0.15,
+        size: 4 + Math.random() * 6,
+        color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+        shape: Math.random() < 0.72 ? 'ribbon' : 'star',
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 7,
+        life: life, maxLife: life,
+        alpha: 0.95
+      });
+    }
+  }
+
+  function starPath4(c, r) {
+    c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI / 4) * i - Math.PI / 2;
+      const rr = i % 2 === 0 ? r : r * 0.4;
+      const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+      if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.closePath();
+  }
+
+  function drawFx(dt) {
+    fctx.clearRect(0, 0, vw, vh);
+    if (!fxParticles.length) return;
+    for (let i = fxParticles.length - 1; i >= 0; i--) {
+      const p = fxParticles[i];
+      p.life -= dt;
+      if (p.life <= 0 || p.y > vh + 60) {
+        fxParticles.splice(i, 1);
+        continue;
+      }
+      p.vy += p.g * dt;
+      const dragF = Math.max(0, 1 - p.drag * dt);
+      p.vx *= dragF;
+      if (p.shape !== 'ribbon') p.vy *= dragF;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      const k = Math.min(1, p.life / (p.maxLife * 0.4));
+      fctx.globalAlpha = Math.max(0, Math.min(1, k * p.alpha));
+      fctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+        fctx.fill();
+      } else if (p.shape === 'star') {
+        fctx.save();
+        fctx.translate(p.x, p.y);
+        fctx.rotate(p.rot);
+        starPath4(fctx, p.size * 1.25);
+        fctx.fill();
+        fctx.restore();
+      } else {
+        fctx.save();
+        fctx.translate(p.x, p.y);
+        fctx.rotate(p.rot);
+        fctx.fillRect(-p.size, -p.size * 0.34, p.size * 2, p.size * 0.68);
+        fctx.restore();
+      }
+    }
+    fctx.globalAlpha = 1;
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000 || 0.016);
+    lastFrame = now;
+    drawSnow(dt, now / 1000);
+    drawFx(dt);
+    requestAnimationFrame(frame);
+  }
+
+  function centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r };
+  }
+  function burstFromStar() {
+    const c = centerOf($('#starBtn'));
+    spawnBurst(c.x, c.y, 46, { spread: 210, colors: ['#fff6d4', '#ffe089', '#ffc94e', '#ffb02e', '#ffffff'] });
+  }
+
+  /* ───────────── 오르골 사운드 (Web Audio) ───────────── */
+  const NOTE_HZ = {
+    E4: 329.63, G4: 392.0, A4: 440.0, B4: 493.88,
+    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+  };
+  const TUNES = {
+    jingle: {
+      name: '징글벨', unit: 0.38,
+      notes: [
+        ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['G5', 1], ['C5', 1], ['D5', 1], ['E5', 4],
+        ['F5', 1], ['F5', 1], ['F5', 1], ['F5', 1],
+        ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
+        ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['G5', 1], ['C5', 1], ['D5', 1], ['E5', 4],
+        ['F5', 1], ['F5', 1], ['F5', 1], ['F5', 1],
+        ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 2],
+        ['E5', 1], ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 2], ['C5', 4],
+        ['R', 1]
+      ]
+    },
+    silent: {
+      name: '고요한 밤', unit: 0.42,
+      notes: [
+        ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+        ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+        ['D5', 1.5], ['D5', 0.5], ['B4', 1], ['C5', 3],
+        ['C5', 1.5], ['C5', 0.5], ['G4', 1], ['E4', 3],
+        ['A4', 1.5], ['A4', 0.5], ['C5', 1], ['B4', 3],
+        ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+        ['D5', 1.5], ['D5', 0.5], ['B4', 1], ['C5', 3],
+        ['C5', 1.5], ['C5', 0.5], ['G4', 1], ['E4', 3],
+        ['R', 1.5]
+      ]
+    }
+  };
+  let actx = null, masterGain = null;
+  let tuneToken = 0, tuneTimer = null;
+  const liveOsc = new Set();
+
+  function hasAudio() {
+    return !!(window.AudioContext || window.webkitAudioContext);
+  }
+
+  function ensureAudio() {
+    if (actx) {
+      if (actx.state === 'suspended') actx.resume().catch(function () {});
+      return actx;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      actx = new AC();
+      masterGain = actx.createGain();
+      masterGain.gain.value = ui.muted ? 0 : 0.85;
+      const dry = actx.createGain();
+      dry.gain.value = 1;
+      const dly = actx.createDelay(0.8);
+      dly.delayTime.value = 0.27;
+      const fb = actx.createGain();
+      fb.gain.value = 0.26;
+      const wet = actx.createGain();
+      wet.gain.value = 0.22;
+      masterGain.connect(dry);
+      dry.connect(actx.destination);
+      masterGain.connect(dly);
+      dly.connect(fb);
+      fb.connect(dly);
+      dly.connect(wet);
+      wet.connect(actx.destination);
+      if (actx.state === 'suspended') actx.resume().catch(function () {});
+    } catch (e) {
+      actx = null;
+      return null;
+    }
+    return actx;
+  }
+
+  function trackOsc(o) {
+    liveOsc.add(o);
+    o.onended = function () { liveOsc.delete(o); };
+  }
+
+  function stopAllNotes() {
+    liveOsc.forEach(function (o) { try { o.stop(); } catch (e) {} });
+    liveOsc.clear();
+  }
+
+  function playNote(freq, when, beatsSec) {
+    const ctx = actx;
+    if (!ctx || !masterGain) return;
+    const ring = Math.min(2.4, Math.max(0.65, beatsSec * 1.1 + 0.45));
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.3, when + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + ring);
+    g.connect(masterGain);
+    const o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(freq, when);
+    o.connect(g);
+    o.start(when);
+    o.stop(when + ring + 0.1);
+    trackOsc(o);
+
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, when);
+    g2.gain.exponentialRampToValueAtTime(0.075, when + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, when + Math.min(1.5, ring * 0.7));
+    g2.connect(masterGain);
+    const o2 = ctx.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2, when);
+    o2.connect(g2);
+    o2.start(when);
+    o2.stop(when + 1.7);
+    trackOsc(o2);
+
+    const g3 = ctx.createGain();
+    g3.gain.setValueAtTime(0.0001, when);
+    g3.gain.exponentialRampToValueAtTime(0.04, when + 0.005);
+    g3.gain.exponentialRampToValueAtTime(0.0001, when + 0.32);
+    g3.connect(masterGain);
+    const o3 = ctx.createOscillator();
+    o3.type = 'sine';
+    o3.frequency.setValueAtTime(freq * 3.01, when);
+    o3.connect(g3);
+    o3.start(when);
+    o3.stop(when + 0.45);
+    trackOsc(o3);
+  }
+
+  function scheduleLoop(key, id) {
+    const tune = TUNES[key];
+    if (!tune || !actx) return;
+    const t0 = actx.currentTime + 0.08;
+    let t = 0;
+    for (let i = 0; i < tune.notes.length; i++) {
+      const name = tune.notes[i][0];
+      const dur = tune.notes[i][1] * tune.unit;
+      if (name !== 'R' && NOTE_HZ[name]) playNote(NOTE_HZ[name], t0 + t, dur);
+      t += dur;
+    }
+    const waitMs = Math.max(400, (t - 0.1) * 1000);
+    tuneTimer = setTimeout(function () {
+      if (id !== tuneToken) return;
+      if (ui.muted || ui.currentTune !== key) return;
+      scheduleLoop(key, id);
+    }, waitMs);
+  }
+
+  function startTune(key) {
+    if (!TUNES[key]) return;
+    if (!hasAudio()) {
+      showToast('이 화면에서는 소리를 낼 수 없어요');
+      updateMusicUI();
+      return;
+    }
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    tuneToken++;
+    if (tuneTimer) { clearTimeout(tuneTimer); tuneTimer = null; }
+    stopAllNotes();
+    ui.currentTune = key;
+    if (!ui.muted) {
+      scheduleLoop(key, tuneToken);
+    }
+    updateMusicUI();
+  }
+
+  function stopTune() {
+    tuneToken++;
+    if (tuneTimer) { clearTimeout(tuneTimer); tuneTimer = null; }
+    stopAllNotes();
+    ui.currentTune = null;
+    updateMusicUI();
+  }
+
+  function setMuted(m) {
+    ui.muted = !!m;
+    if (actx && masterGain) {
+      const t = actx.currentTime;
+      try {
+        masterGain.gain.cancelScheduledValues(t);
+        masterGain.gain.setTargetAtTime(ui.muted ? 0 : 0.85, t, 0.06);
+      } catch (e) {}
+    }
+    if (ui.muted) {
+      tuneToken++;
+      if (tuneTimer) { clearTimeout(tuneTimer); tuneTimer = null; }
+      stopAllNotes();
+    } else if (ui.currentTune && !tuneTimer) {
+      tuneToken++;
+      scheduleLoop(ui.currentTune, tuneToken);
+    }
+    updateMusicUI();
+  }
+
+  function selectTune(key) {
+    if (key === null || key === 'off') { stopTune(); return; }
+    if (!hasAudio()) {
+      showToast('이 화면에서는 소리를 낼 수 없어요');
+      return;
+    }
+    if (ui.muted) setMuted(false);
+    startTune(key);
+  }
+
+  function updateMusicUI() {
+    const muteBtn = $('#muteBtn');
+    if (muteBtn) {
+      const playing = ui.currentTune !== null && !ui.muted;
+      muteBtn.classList.toggle('muted', ui.muted);
+      muteBtn.setAttribute('aria-pressed', String(ui.muted));
+      muteBtn.setAttribute('aria-label', ui.muted ? '음악 켜기' : (playing ? '음악 끄기' : '캐롤 켜기'));
+      muteBtn.title = ui.muted ? '음악 켜기' : (playing ? '음악 끄기' : '캐롤 켜기');
+    }
+    $$('.carol-btn').forEach(function (b) {
+      const k = b.dataset.tune;
+      let active;
+      if (k === 'off') active = ui.currentTune === null || ui.muted;
+      else active = ui.currentTune === k && !ui.muted;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    const st = $('#carolStatus');
+    if (st) {
+      if (ui.currentTune === null) st.textContent = '♪ 오르골이 멈춰 있어요 — 캐롤을 골라 보세요';
+      else if (ui.muted) st.textContent = '🔇 음소거 중이에요 — 소리를 켜면 ' + TUNES[ui.currentTune].name + '이 흐릅니다';
+      else st.textContent = '♪ 지금 흐르는 캐롤: ' + TUNES[ui.currentTune].name;
+    }
+    $$('.gift[data-gift="music"]').forEach(function (g) {
+      g.classList.toggle('playing', ui.currentTune !== null && !ui.muted);
+    });
+  }
+
+  /* ───────────── URL 파라미터·테마·카드 렌더 ───────────── */
+  function readParams() {
+    let q = null;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { q = null; }
+    if (!q) return;
+    const f = cleanText(q.get('from') || '', 16);
+    state.from = f || DEFAULT_FROM;
+    state.to = cleanText(q.get('to') || '', 16);
+    const m = cleanText(q.get('msg') || '', 140);
+    state.msg = m || DEFAULT_MSG;
+    const th = String(q.get('t') || q.get('theme') || '').toLowerCase();
+    state.theme = THEME_KEYS.indexOf(th) >= 0 ? th : 'night';
+  }
+
+  function applyTheme(theme) {
+    if (THEME_KEYS.indexOf(theme) < 0) theme = 'night';
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    const mt = $('#metaTheme');
+    if (mt) mt.setAttribute('content', THEME_COLOR[theme]);
+    const tn = $('#themeName');
+    if (tn) tn.textContent = THEME_NAMES[theme];
+    $$('.sw').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.themeBtn === theme));
+    });
+  }
+
+  function renderCard() {
+    $('#heroFrom').textContent = state.from;
+    $('#cardFrom').textContent = state.from;
+    const toEl = $('#cardTo');
+    if (state.to) {
+      toEl.textContent = 'To. ' + state.to + ' 님';
+      toEl.hidden = false;
+    } else {
+      toEl.textContent = '';
+      toEl.hidden = true;
+    }
+    $('#cardMsg').textContent = state.msg;
+    const heroTo = $('#heroTo');
+    const heroToPill = $('#heroToPill');
+    if (state.to) {
+      heroTo.textContent = state.to + ' 님';
+      heroToPill.hidden = false;
+    } else {
+      heroTo.textContent = '　';
+      heroToPill.hidden = true;
+    }
+    document.title = state.to
+      ? state.to + '님께 — 크리스마스 깜짝 선물이 도착했어요'
+      : '크리스마스 깜짝 선물이 도착했어요';
+  }
+
+  function setHintDefault() {
+    const hint = $('#hint');
+    if (!hint) return;
+    hint.textContent = '';
+    const s1 = document.createElement('span');
+    s1.className = 'hint-spark';
+    s1.setAttribute('aria-hidden', 'true');
+    s1.textContent = '✦';
+    hint.appendChild(s1);
+    hint.appendChild(document.createTextNode(HINT_DEFAULT));
+    const s2 = document.createElement('span');
+    s2.className = 'hint-spark';
+    s2.setAttribute('aria-hidden', 'true');
+    s2.textContent = '✦';
+    hint.appendChild(s2);
+  }
+
+  /* ───────────── 별 누르기: 카드 열기 ───────────── */
+  function openCard(opts) {
+    const fromStar = !(opts && opts.fromStar === false);
+    if (ui.opened) {
+      burstFromStar();
+      return;
+    }
+    ui.opened = true;
+    $('#app').classList.add('lit');
+    burstFromStar();
+    spawnConfettiRain(150);
+    if (hasAudio() && !ui.muted && ui.currentTune === null) {
+      startTune('jingle');
+    }
+    const card = $('#card');
+    card.classList.add('open');
+    card.setAttribute('aria-hidden', 'false');
+    const hint = $('#hint');
+    hint.textContent = '🎁 선물상자를 눌러 더 많은 선물을 받아보세요';
+    if (fromStar) {
+      if (cardScrollTimer) clearTimeout(cardScrollTimer);
+      cardScrollTimer = setTimeout(function () {
+        const r = card.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 8) {
+          try { card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+        }
+      }, 760);
+    }
+  }
+
+  function resetCardView() {
+    ui.opened = false;
+    $('#app').classList.remove('lit');
+    const card = $('#card');
+    card.classList.remove('open');
+    card.setAttribute('aria-hidden', 'true');
+    closeGiftPanel();
+    setHintDefault();
+    if (cardScrollTimer) { clearTimeout(cardScrollTimer); cardScrollTimer = null; }
+  }
+
+  /* ───────────── 선물상자 패널 ───────────── */
+  const giftPanel = $('#giftPanel');
+
+  function panelHead(titleText) {
+    const head = document.createElement('div');
+    head.className = 'panel-head';
+    const h = document.createElement('h3');
+    h.className = 'panel-title';
+    h.textContent = titleText;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'panel-close';
+    close.setAttribute('aria-label', '선물 패널 닫기');
+    close.textContent = '✕';
+    close.addEventListener('click', closeGiftPanel);
+    head.appendChild(h);
+    head.appendChild(close);
+    return head;
+  }
+
+  function closeGiftPanel() {
+    giftPanel.hidden = true;
+    giftPanel.innerHTML = '';
+    ui.activeGift = null;
+    updateMusicUI();
+  }
+
+  function pickFortune() {
+    const n = FORTUNES.length;
+    let i = Math.floor(Math.random() * n);
+    if (n > 1 && i === ui.lastFortune) {
+      i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    }
+    ui.lastFortune = i;
+    return FORTUNES[i];
+  }
+
+  function renderFortunePanel(animateDeal) {
+    const f = pickFortune();
+    giftPanel.innerHTML = '';
+    giftPanel.appendChild(panelHead('🎁 2027 복주머니 운세'));
+
+    const card = document.createElement('div');
+    card.className = 'fortune-card' + (animateDeal ? ' deal' : '');
+    const seal = document.createElement('div');
+    seal.className = 'fortune-seal';
+    seal.setAttribute('aria-hidden', 'true');
+    seal.textContent = '2027 복';
+    const ico = document.createElement('div');
+    ico.className = 'fortune-ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = f.ico;
+    const kicker = document.createElement('p');
+    kicker.className = 'fortune-kicker';
+    kicker.textContent = '복주머니에서 나온 오늘의 운세';
+    const title = document.createElement('h4');
+    title.className = 'fortune-title';
+    title.textContent = f.title;
+    const text = document.createElement('p');
+    text.className = 'fortune-text';
+    text.textContent = f.text;
+    card.appendChild(seal);
+    card.appendChild(ico);
+    card.appendChild(kicker);
+    card.appendChild(title);
+    card.appendChild(text);
+
+    const actions = document.createElement('div');
+    actions.className = 'fortune-actions';
+    const again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'btn primary';
+    again.textContent = '🎁 복주머니 한 번 더 흔들기';
+    again.addEventListener('click', function () {
+      animateGift('fortune');
+      burstFromGift('fortune', 16);
+      renderFortunePanel(true);
+    });
+    actions.appendChild(again);
+
+    giftPanel.appendChild(card);
+    giftPanel.appendChild(actions);
+  }
+
+  function renderLampPanel() {
+    giftPanel.innerHTML = '';
+    giftPanel.appendChild(panelHead('🏮 소원 풍등 날리기'));
+
+    const desc = document.createElement('p');
+    desc.className = 'panel-desc';
+    desc.textContent = '한 줄 소원을 적어 풍등에 담아 보세요. 눈 내리는 밤하늘 위로 천천히 떠올라요.';
+
+    const row = document.createElement('div');
+    row.className = 'wish-row';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'wishInput';
+    input.className = 'wish-input';
+    input.maxLength = 40;
+    input.autocomplete = 'off';
+    input.placeholder = '예: 2027년 우리 가족 모두 건강하고 대박나기!';
+    input.setAttribute('enterkeyhint', 'done');
+    input.setAttribute('aria-label', '풍등에 담을 소원');
+    row.appendChild(input);
+
+    const chips = document.createElement('div');
+    chips.className = 'chip-row';
+    ['2027년 대박나기', '가족 모두 건강', '사업 번창', '마음의 평화'].forEach(function (w) {
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = w;
+      c.addEventListener('click', function () {
+        input.value = w;
+      });
+      chips.appendChild(c);
+    });
+
+    const launch = document.createElement('button');
+    launch.type = 'button';
+    launch.className = 'btn primary launch-btn';
+    launch.textContent = '✨ 소원 담아 풍등 띄우기';
+    const fire = function () {
+      const wish = cleanText(input.value, 40) || '2027년 모두 대박나길!';
+      launchLantern(wish);
+      showToast('🏮 소원을 풍등에 담아 밤하늘로 띄웠어요');
+    };
+    launch.addEventListener('click', fire);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fire();
+      }
+    });
+
+    giftPanel.appendChild(desc);
+    giftPanel.appendChild(row);
+    giftPanel.appendChild(chips);
+    giftPanel.appendChild(launch);
+  }
+
+  function renderMusicPanel() {
+    giftPanel.innerHTML = '';
+    giftPanel.appendChild(panelHead('🎵 캐롤 오르골'));
+
+    const desc = document.createElement('p');
+    desc.className = 'panel-desc';
+    desc.textContent = '태엽을 감은 작은 오르골이 크리스마스 캐롤을 연주해요. 원하는 곡을 골라 보세요.';
+    giftPanel.appendChild(desc);
+
+    const grid = document.createElement('div');
+    grid.className = 'carol-grid';
+    const items = [
+      { k: 'jingle', ico: '🔔', label: '징글벨' },
+      { k: 'silent', ico: '🌙', label: '고요한 밤' },
+      { k: 'off', ico: '🤫', label: '끄기' }
+    ];
+    items.forEach(function (it) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'carol-btn';
+      b.dataset.tune = it.k;
+      b.setAttribute('aria-pressed', 'false');
+      const ic = document.createElement('span');
+      ic.className = 'carol-ico';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = it.ico;
+      const lb = document.createElement('span');
+      lb.textContent = it.label;
+      b.appendChild(ic);
+      b.appendChild(lb);
+      b.addEventListener('click', function () {
+        selectTune(it.k === 'off' ? null : it.k);
+      });
+      grid.appendChild(b);
+    });
+    giftPanel.appendChild(grid);
+
+    const status = document.createElement('p');
+    status.className = 'carol-status';
+    status.id = 'carolStatus';
+    giftPanel.appendChild(status);
+    updateMusicUI();
+  }
+
+  function openGiftPanel(kind) {
+    ui.activeGift = kind;
+    giftPanel.hidden = false;
+    if (kind === 'fortune') renderFortunePanel(false);
+    else if (kind === 'lamp') renderLampPanel();
+    else if (kind === 'music') {
+      renderMusicPanel();
+      if (ui.currentTune === null && hasAudio() && !ui.muted) startTune('jingle');
+      updateMusicUI();
+    }
+    giftPanel.style.animation = 'none';
+    void giftPanel.offsetWidth;
+    giftPanel.style.animation = '';
+    setTimeout(function () {
+      try { giftPanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
+    }, 140);
+  }
+
+  function findGift(kind) {
+    return document.querySelector('.gift[data-gift="' + kind + '"]');
+  }
+
+  function animateGift(kind) {
+    const g = findGift(kind);
+    if (!g) return;
+    g.classList.remove('shake');
+    void g.getBoundingClientRect();
+    g.classList.add('shake');
+    setTimeout(function () { g.classList.remove('shake'); }, 640);
+  }
+
+  function burstFromGift(kind, count) {
+    const g = findGift(kind);
+    if (!g) return;
+    const c = centerOf(g);
+    spawnBurst(c.x, c.y - 6, count || 20, { spread: 130 });
+  }
+
+  function tapGift(kind) {
+    animateGift(kind);
+    burstFromGift(kind, 18);
+    if (!ui.opened) openCard({ fromStar: false });
+    setTimeout(function () { openGiftPanel(kind); }, 250);
+  }
+
+  /* ───────────── 소원 풍등 ───────────── */
+  function launchLantern(wish) {
+    const layer = $('#lanternLayer');
+    if (!layer) return;
+    const el = document.createElement('div');
+    el.className = 'lantern';
+    const body = document.createElement('div');
+    body.className = 'lantern-body';
+    const flame = document.createElement('div');
+    flame.className = 'lantern-flame';
+    body.appendChild(flame);
+    const tag = document.createElement('div');
+    tag.className = 'lantern-tag';
+    tag.textContent = wish;
+    el.appendChild(body);
+    el.appendChild(tag);
+
+    const W = vw || window.innerWidth || 360;
+    const H = vh || window.innerHeight || 640;
+    const margin = Math.min(130, Math.max(60, W / 2 - 8));
+    const x = margin + Math.random() * Math.max(1, W - margin * 2);
+    el.style.left = x + 'px';
+    el.style.top = (H - 40) + 'px';
+    layer.appendChild(el);
+
+    const drift = (Math.random() * 2 - 1) * Math.min(110, W * 0.28);
+    const dur = reduceMotion ? 4200 : 8600 + Math.random() * 2600;
+    const removeEl = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+    if (el.animate) {
+      const anim = el.animate([
+        { transform: 'translate(0px, 0px) scale(.82)', opacity: 0 },
+        { offset: 0.07, transform: 'translate(0px, -46px) scale(1)', opacity: 1 },
+        { offset: 0.45, transform: 'translate(' + (drift * 0.4).toFixed(1) + 'px, ' + (-H * 0.5).toFixed(0) + 'px) scale(1)', opacity: 1 },
+        { offset: 0.8, transform: 'translate(' + (drift * 0.85).toFixed(1) + 'px, ' + (-H * 0.85).toFixed(0) + 'px) scale(.8)', opacity: 1 },
+        { transform: 'translate(' + drift.toFixed(1) + 'px, ' + (-(H + 160)).toFixed(0) + 'px) scale(.42)', opacity: 0 }
+      ], { duration: dur, easing: 'cubic-bezier(.3,.35,.4,1)', fill: 'forwards' });
+      anim.onfinish = removeEl;
+      setTimeout(removeEl, dur + 900);
+    } else {
+      setTimeout(removeEl, dur);
+    }
+    spawnBurst(x, H - 60, 10, { spread: 60, colors: ['#ffe089', '#ffb84a', '#fff3c4'] });
+  }
+
+  /* ───────────── 공유 바텀시트 ───────────── */
+  const sheet = $('#sheet');
+  const sheetBackdrop = $('#sheetBackdrop');
+  const inFrom = $('#inFrom');
+  const inTo = $('#inTo');
+  const inMsg = $('#inMsg');
+  const urlOut = $('#urlOut');
+  const kakaoOut = $('#kakaoOut');
+  let lastFocusBeforeSheet = null;
+
+  function syncSheetThemeButtons() {
+    $$('#inTheme .seg-btn').forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.dataset.t === ui.sheetTheme));
+    });
+  }
+
+  function currentSheetValues() {
+    const from = cleanText(inFrom.value, 16) || DEFAULT_FROM;
+    const to = cleanText(inTo.value, 16);
+    const msg = cleanText(inMsg.value, 140) || DEFAULT_MSG;
+    const theme = THEME_KEYS.indexOf(ui.sheetTheme) >= 0 ? ui.sheetTheme : 'night';
+    return { from: from, to: to, msg: msg, theme: theme };
+  }
+
+  function buildShareUrl(v) {
+    const p = new URLSearchParams();
+    p.set('from', v.from);
+    if (v.to) p.set('to', v.to);
+    if (v.msg && v.msg !== DEFAULT_MSG) p.set('msg', v.msg);
+    p.set('t', v.theme);
+    return BASE_URL + '?' + p.toString();
+  }
+
+  function buildKakaoText(v, url) {
+    const lines = [];
+    lines.push('🎄 크리스마스 깜짝 선물이 도착했어요!');
+    lines.push('');
+    lines.push(v.to ? v.to + '님께 마음을 담은 크리스마스 카드를 보냈어요 💌' : '마음을 담은 크리스마스 카드를 보냈어요 💌');
+    lines.push('아래 링크를 누르고 꼭대기 황금 별을 눌러 열어보세요 ✨');
+    lines.push('');
+    lines.push(url);
+    lines.push('');
+    lines.push('— ' + v.from + ' 드림');
+    return lines.join('\n');
+  }
+
+  function updateShareOut() {
+    const v = currentSheetValues();
+    const url = buildShareUrl(v);
+    urlOut.textContent = url;
+    kakaoOut.textContent = buildKakaoText(v, url);
+    const curMsg = cleanText(inMsg.value, 140);
+    $$('#presetRow .preset').forEach(function (b) {
+      const i = Number(b.dataset.preset) || 0;
+      b.classList.toggle('is-active', curMsg === PRESETS[i]);
+    });
+  }
+
+  function openSheet() {
+    ui.sheetOpen = true;
+    ui.sheetTheme = state.theme;
+    inFrom.value = state.from;
+    inTo.value = state.to;
+    inMsg.value = state.msg;
+    syncSheetThemeButtons();
+    updateShareOut();
+    lastFocusBeforeSheet = document.activeElement;
+    sheet.hidden = false;
+    sheetBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () {
+      sheet.classList.add('show');
+      sheetBackdrop.classList.add('show');
+    });
+  }
+
+  function closeSheet() {
+    if (!ui.sheetOpen) return;
+    ui.sheetOpen = false;
+    sheet.classList.remove('show');
+    sheetBackdrop.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      if (!ui.sheetOpen) {
+        sheet.hidden = true;
+        sheetBackdrop.hidden = true;
+      }
+    }, 380);
+    if (lastFocusBeforeSheet && lastFocusBeforeSheet.focus) {
+      try { lastFocusBeforeSheet.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function selectNodeText(el) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      let done = false;
+      const finish = function (ok) {
+        if (!done) { done = true; resolve(ok); }
+      };
+      const fallback = function () {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, text.length); } catch (e) {}
+          let ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          finish(!!ok);
+        } catch (e) {
+          finish(false);
+        }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+          navigator.clipboard.writeText(text).then(function () { finish(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  /* ───────────── 토스트 ───────────── */
+  function showToast(msg, ms) {
+    const t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 2800);
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  function bindEvents() {
+    const starBtn = $('#starBtn');
+    starBtn.addEventListener('click', function () { openCard({ fromStar: !ui.opened }); });
+    starBtn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCard({ fromStar: !ui.opened });
+      }
+    });
+
+    $$('.gift').forEach(function (g) {
+      const kind = g.dataset.gift;
+      g.addEventListener('click', function (e) {
+        e.stopPropagation();
+        tapGift(kind);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tapGift(kind);
+        }
+      });
+    });
+
+    $$('.sw').forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyTheme(b.dataset.themeBtn);
+      });
+    });
+
+    $('#muteBtn').addEventListener('click', function () {
+      if (!hasAudio()) {
+        showToast('이 화면에서는 소리를 낼 수 없어요');
+        return;
+      }
+      if (ui.currentTune === null) {
+        if (ui.muted) setMuted(false);
+        startTune('jingle');
+        showToast('🔊 오르골 캐롤이 흘러요', 1800);
+      } else {
+        setMuted(!ui.muted);
+        showToast(ui.muted ? '🔇 캐롤 소리를 껐어요' : '🔊 캐롤 소리를 켰어요', 1800);
+      }
+    });
+
+    $('#sendBtn').addEventListener('click', openSheet);
+    $('#sheetClose').addEventListener('click', closeSheet);
+    sheetBackdrop.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && ui.sheetOpen) closeSheet();
+    });
+
+    [inFrom, inTo, inMsg].forEach(function (el) {
+      el.addEventListener('input', updateShareOut);
+    });
+    $$('#presetRow .preset').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const i = Number(b.dataset.preset) || 0;
+        inMsg.value = PRESETS[i] || DEFAULT_MSG;
+        updateShareOut();
+      });
+    });
+    $$('#inTheme .seg-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        ui.sheetTheme = b.dataset.t;
+        syncSheetThemeButtons();
+        updateShareOut();
+      });
+    });
+
+    $('#copyLinkBtn').addEventListener('click', function () {
+      const text = urlOut.textContent || '';
+      copyText(text).then(function (ok) {
+        if (ok) {
+          showToast('🔗 링크를 복사했어요! 카톡에 붙여넣어 보내세요');
+        } else {
+          selectNodeText(urlOut);
+          showToast('자동 복사가 안 돼요. 선택된 링크를 길게 눌러 복사해 주세요', 3400);
+        }
+      });
+    });
+    $('#copyMsgBtn').addEventListener('click', function () {
+      const text = kakaoOut.textContent || '';
+      copyText(text).then(function (ok) {
+        if (ok) {
+          showToast('💬 카톡 문구를 복사했어요! 대화방에 붙여넣어 보내세요');
+        } else {
+          selectNodeText(kakaoOut);
+          showToast('자동 복사가 안 돼요. 선택된 문구를 길게 눌러 복사해 주세요', 3400);
+        }
+      });
+    });
+
+    $('#applyBtn').addEventListener('click', function () {
+      const v = currentSheetValues();
+      state.from = v.from;
+      state.to = v.to;
+      state.msg = v.msg;
+      ui.sheetTheme = v.theme;
+      applyTheme(v.theme);
+      renderCard();
+      resetCardView();
+      closeSheet();
+      showToast('✨ 이 카드로 바꿨어요. 꼭대기 황금 별을 눌러 확인해 보세요', 3200);
+      try { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(sizeCanvas, 130);
+    });
+    window.addEventListener('orientationchange', function () {
+      setTimeout(sizeCanvas, 260);
+    });
+  }
+
+  /* ───────────── 시작 ───────────── */
+  function init() {
+    readParams();
+    ui.sheetTheme = state.theme;
+    applyTheme(state.theme);
+    renderCard();
+    sizeCanvas();
+    lastFrame = performance.now();
+    requestAnimationFrame(frame);
+    updateMusicUI();
+    bindEvents();
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
