@@ -190,8 +190,8 @@ html[data-theme="gold"] .app.lit .scene{box-shadow:0 0 0 2px var(--scene-ring), 
 .scene-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;
   transform:translateZ(0); transition:filter .85s ease;}
 html[data-theme="night"] .scene-img{filter:saturate(1.05) contrast(1.02);}
-html[data-theme="gold"] .scene-img{filter:brightness(1.22) saturate(.62) sepia(.30) hue-rotate(-8deg) contrast(.93);}
-html[data-theme="wine"] .scene-img{filter:brightness(.95) saturate(1.22) sepia(.24) hue-rotate(-24deg) contrast(1.06);}
+html[data-theme="gold"] .scene-img{filter:brightness(1.13) saturate(.82) sepia(.24) hue-rotate(-12deg) contrast(.98);}
+html[data-theme="wine"] .scene-img{filter:brightness(.94) saturate(1.18) sepia(.22) hue-rotate(-15deg) contrast(1.05);}
 
 /* 테마 색보정 레이어 */
 .scene-grade{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .85s ease;}
@@ -204,12 +204,12 @@ html[data-theme="gold"] .scene-grade.g-night{opacity:0;}
   radial-gradient(62% 38% at 50% 10%, rgba(255,224,150,.34), transparent 70%),
   radial-gradient(80% 42% at 50% 100%, rgba(255,210,126,.24), transparent 70%);}
 .scene-grade.g-gold{background:
-  linear-gradient(180deg, rgba(255,248,230,.46) 0%, rgba(255,236,196,.14) 40%, rgba(255,244,218,.32) 100%),
-  radial-gradient(70% 36% at 50% 8%, rgba(255,252,238,.55), transparent 70%);}
+  linear-gradient(180deg, rgba(255,248,230,.30) 0%, rgba(255,236,196,.08) 40%, rgba(255,244,218,.22) 100%),
+  radial-gradient(70% 36% at 50% 8%, rgba(255,252,238,.34), transparent 70%);}
 html[data-theme="gold"] .scene-grade.g-gold{opacity:1; mix-blend-mode:screen;}
 .scene-grade.g-wine{background:
-  radial-gradient(95% 55% at 50% 100%, rgba(255,138,58,.30), transparent 68%),
-  linear-gradient(180deg, rgba(78,10,22,.42) 0%, rgba(126,24,34,.24) 48%, rgba(92,16,22,.42) 100%);}
+  radial-gradient(95% 55% at 50% 100%, rgba(255,138,58,.28), transparent 68%),
+  linear-gradient(180deg, rgba(92,14,26,.50) 0%, rgba(132,28,36,.30) 48%, rgba(100,20,24,.46) 100%);}
 html[data-theme="wine"] .scene-grade.g-wine{opacity:1; mix-blend-mode:soft-light;}
 .scene-vignette{position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(120% 86% at 50% 42%, transparent 58%, rgba(2,8,16,.36) 100%);}
@@ -245,7 +245,9 @@ html[data-theme="gold"] .scene-vignette{background:radial-gradient(120% 86% at 5
 .star-hot .spark.sp4{right:0%; bottom:6%; font-size:12px; animation-delay:-2s;}
 @keyframes sparkle{0%,100%{opacity:.2; transform:scale(.7) rotate(0deg)}50%{opacity:.95; transform:scale(1.15) rotate(18deg)}}
 .star-hot:active .halo{transform:scale(1.22);}
-html[data-theme="gold"] .star-hot .halo{background:radial-gradient(circle, rgba(255,252,236,.92) 0%, rgba(255,214,110,.42) 32%, rgba(240,170,50,0) 68%);}
+html[data-theme="gold"] .star-hot .halo{background:radial-gradient(circle, rgba(255,250,228,.66) 0%, rgba(255,208,100,.26) 30%, rgba(240,170,50,0) 64%);}
+html[data-theme="gold"] .star-hot .rays{opacity:.44;}
+html[data-theme="gold"] .app.lit .star-hot .rays{opacity:.56;}
 html[data-theme="gold"] .star-hot .spark{color:#fff8e0; text-shadow:0 0 8px rgba(190,130,40,.8);}
 
 /* 선물상자 터치 핫스팟 3개 */
@@ -263,7 +265,9 @@ html[data-theme="gold"] .star-hot .spark{color:#fff8e0; text-shadow:0 0 8px rgba
 .gift.shake{animation:giftShake .55s ease; transform-origin:50% 100%;}
 @keyframes giftShake{0%{transform:rotate(0)}18%{transform:rotate(-4deg) translateY(-2px)}36%{transform:rotate(3.6deg)}
   54%{transform:rotate(-2.4deg)}72%{transform:rotate(1.4deg)}100%{transform:rotate(0)}}
-.gift .gift-label{position:absolute; left:50%; top:calc(100% + 3px); transform:translateX(-50%); white-space:nowrap; pointer-events:none;
+/* 선물 이름표 — 확대(Ken Burns)와 무관한 층에 두어 가장자리에서 잘리지 않게 */
+.gift-caps{position:absolute; inset:0; pointer-events:none; z-index:5;}
+.gift-cap{position:absolute; transform:translateX(-50%); white-space:nowrap;
   padding:3px 9px; border-radius:999px; font-family:var(--font-round); font-size:11.5px; line-height:1.25; letter-spacing:.01em;
   background:var(--glass); border:1px solid var(--glass-brd); color:var(--ink);
   backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
@@ -532,16 +536,18 @@ html[data-theme="gold"] .card-body{box-shadow:0 16px 36px rgba(110,80,30,.28), i
             <!-- 트리 아래 선물상자 3개 (각각 터치 핫스팟) -->
             <button type="button" class="gift" data-gift="fortune" style="left:13.0%; top:79.3%; width:24.5%; height:13.9%;" aria-label="복주머니 운세 열기">
               <span class="gift-ring" aria-hidden="true"></span>
-              <span class="gift-label" aria-hidden="true">복주머니 운세</span>
             </button>
             <button type="button" class="gift" data-gift="lamp" style="left:45.8%; top:82.0%; width:24.5%; height:12.0%;" aria-label="소원 풍등 날리기 열기">
               <span class="gift-ring" aria-hidden="true"></span>
-              <span class="gift-label" aria-hidden="true">소원 풍등</span>
             </button>
             <button type="button" class="gift" data-gift="music" style="left:65.0%; top:78.6%; width:25.6%; height:11.8%;" aria-label="캐롤 오르골 열기">
               <span class="gift-ring" aria-hidden="true"></span>
-              <span class="gift-label" aria-hidden="true">캐롤 오르골</span>
             </button>
+          </div>
+          <div class="gift-caps" aria-hidden="true">
+            <span class="gift-cap" style="left:25.3%; top:93.4%;">복주머니 운세</span>
+            <span class="gift-cap" style="left:58.1%; top:95.0%;">소원 풍등</span>
+            <span class="gift-cap" style="left:77.8%; top:92.2%;">캐롤 오르골</span>
           </div>
         </div>
       </div>
@@ -927,9 +933,9 @@ html[data-theme="gold"] .card-body{box-shadow:0 16px 36px rgba(110,80,30,.28), i
       if (y > 75 && Math.abs(x - 50) < 13) continue;    // 기둥·상자 사이 비움
       bulbs.push({
         x: x / 100, y: y / 100,
-        size: 0.056 + rnd() * 0.084,          // 씬 너비 대비 글로우 지름
-        base: 0.20 + rnd() * 0.22,
-        amp: 0.34 + rnd() * 0.44,
+        size: 0.046 + Math.pow(rnd(), 1.35) * 0.068,   // 씬 너비 대비 글로우 지름
+        base: 0.16 + rnd() * 0.20,
+        amp: 0.30 + rnd() * 0.42,
         speed: 0.5 + rnd() * 1.7,
         phase: rnd() * Math.PI * 2,
         ci: rnd() < 0.42 ? 0 : (rnd() < 0.5 ? 1 : (rnd() < 0.56 ? 2 : 3)),
@@ -985,8 +991,8 @@ html[data-theme="gold"] .card-body{box-shadow:0 16px 36px rgba(110,80,30,.28), i
     if (!spCtx || !spW || !spH || !bulbs.length) return;
     spCtx.clearRect(0, 0, spW, spH);
     const lit = $('#app').classList.contains('lit');
-    const litMul = lit ? 1.0 : 0.68;
-    const scale = lit ? 1.06 : 0.94;
+    const litMul = lit ? 0.88 : 0.62;
+    const scale = lit ? 1.0 : 0.9;
     spCtx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < bulbs.length; i++) {
       const b = bulbs[i];
